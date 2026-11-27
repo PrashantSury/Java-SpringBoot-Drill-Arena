@@ -1,0 +1,8 @@
+node_modules/
+dist/
+src/data/questions.json
+*.log
+.DS_Store
+.env
+.env.*
+coverage/

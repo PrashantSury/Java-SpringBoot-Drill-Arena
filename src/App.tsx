@@ -1,0 +1,420 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  BookOpenCheck,
+  Download,
+  Flame,
+  LayoutDashboard,
+  Moon,
+  Network,
+  Plus,
+  Search,
+  Sun,
+  Target,
+  Upload,
+  Zap,
+} from 'lucide-react';
+import questionsData from './data/questions.json';
+import rawBankMd from '../QUESTION-BANK.md?raw';
+import { Question } from './types';
+import { LocalProgressStorage, exportUpdatedMarkdown } from './storage/LocalProgressStorage';
+import { EMPTY_STATE, Rating, UserProgressState } from './storage/ProgressStorage';
+import { buildPriorityQueue, isDueForReview } from './utils/queue';
+import { Dashboard } from './components/Dashboard';
+import { DrillView } from './components/DrillView';
+import { TopicMap } from './components/TopicMap';
+import { QuestionDetail } from './components/QuestionDetail';
+import { AddQuestionModal } from './components/AddQuestionModal';
+import { SearchView } from './components/SearchView';
+
+const questions = questionsData as Question[];
+const storage = new LocalProgressStorage();
+const THEME_KEY = 'drill_arena_theme';
+
+type Tab = 'dashboard' | 'drill' | 'topics' | 'search';
+
+const NAV: { id: Tab; label: string; Icon: React.FC<{ className?: string }> }[] = [
+  { id: 'dashboard', label: 'Home', Icon: LayoutDashboard },
+  { id: 'drill', label: 'Drill', Icon: Target },
+  { id: 'topics', label: 'Concepts', Icon: Network },
+  { id: 'search', label: 'Browse', Icon: Search },
+];
+
+function initialDark(): boolean {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) return saved === 'dark';
+  } catch {
+    /* ignore */
+  }
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? true;
+}
+
+export default function App() {
+  const [state, setState] = useState<UserProgressState>(EMPTY_STATE);
+  const [tab, setTab] = useState<Tab>('dashboard');
+  const [dark, setDark] = useState(initialDark);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const [trackFilter, setTrackFilter] = useState('');
+  const [topicFilter, setTopicFilter] = useState('');
+  const [conceptFilter, setConceptFilter] = useState('');
+  const [todaysTen, setTodaysTen] = useState(false);
+  const [sessionNonce, setSessionNonce] = useState(0);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    storage.load().then(setState);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    try {
+      localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+    } catch {
+      /* ignore */
+    }
+  }, [dark]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [tab, selectedKey]);
+
+  const flash = useCallback((msg: string) => {
+    setToast(msg);
+    window.setTimeout(() => setToast(null), 2600);
+  }, []);
+
+  const tracks = useMemo(() => Array.from(new Set(questions.map((q) => q.track))), []);
+  const topicsByTrack = useMemo(() => {
+    const map: Record<string, string[]> = {};
+    for (const q of questions) {
+      map[q.track] ??= [];
+      if (!map[q.track].includes(q.topic)) map[q.track].push(q.topic);
+    }
+    return map;
+  }, []);
+  const allConcepts = useMemo(() => Array.from(new Set(questions.flatMap((q) => q.concepts))).sort(), []);
+  const dueCount = useMemo(() => Object.values(state.records).filter((r) => isDueForReview(r)).length, [state.records]);
+
+  const priorityQueue = useMemo(() => {
+    const base = buildPriorityQueue(questions, state.records).filter((q) => {
+      if (trackFilter && q.track !== trackFilter) return false;
+      if (topicFilter && q.topic !== topicFilter) return false;
+      if (conceptFilter && !q.concepts.includes(conceptFilter)) return false;
+      return true;
+    });
+    return todaysTen ? base.slice(0, 10) : base;
+  }, [state.records, trackFilter, topicFilter, conceptFilter, todaysTen]);
+
+  const sessionKey = `${trackFilter}|${topicFilter}|${conceptFilter}|${todaysTen}|${sessionNonce}`;
+
+  const startDrill = (f?: { track?: string; topic?: string; concept?: string; todaysTen?: boolean }) => {
+    setTrackFilter(f?.track ?? '');
+    setTopicFilter(f?.topic ?? '');
+    setConceptFilter(f?.concept ?? '');
+    setTodaysTen(Boolean(f?.todaysTen));
+    setSessionNonce((n) => n + 1);
+    setSelectedKey(null);
+    setTab('drill');
+  };
+
+  const handleAttempt = async (key: string, answerText: string) => {
+    setState(await storage.saveAttempt(key, answerText));
+  };
+  const handleRate = async (key: string, rating: Rating, answerText: string) => {
+    setState(await storage.saveRating(key, rating, answerText));
+  };
+
+  const downloadFile = (content: string, filename: string, mime: string) => {
+    const url = URL.createObjectURL(new Blob([content], { type: mime }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    // Revoking immediately can cancel the download in some browsers.
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const handleImportJson = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      setState(await storage.importState(await file.text()));
+      flash('Progress imported');
+    } catch (err) {
+      flash(err instanceof Error ? err.message : 'Import failed');
+    }
+  };
+
+  const selectedQuestion = selectedKey ? questions.find((q) => q.key === selectedKey) ?? null : null;
+  const goTab = (id: Tab) => {
+    setSelectedKey(null);
+    setTab(id);
+  };
+
+  return (
+    <div className="min-h-screen lg:flex">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2"
+      >
+        Skip to content
+      </a>
+
+      {/* Sidebar (desktop) */}
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-surface/60 px-4 py-6 backdrop-blur lg:flex">
+        <Brand />
+        <nav className="mt-8 space-y-1" aria-label="Main">
+          {NAV.map(({ id, label, Icon }) => {
+            const active = tab === id && !selectedQuestion;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => goTab(id)}
+                aria-current={active ? 'page' : undefined}
+                className={`flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-sm font-medium transition ${
+                  active ? 'bg-brand-soft text-brand-ink' : 'text-muted hover:bg-raised hover:text-ink'
+                }`}
+              >
+                <Icon className="h-[18px] w-[18px]" />
+                {label}
+                {id === 'search' && <span className="ml-auto text-xs tabular-nums text-subtle">{questions.length}</span>}
+                {id === 'drill' && dueCount > 0 && (
+                  <span className="ml-auto rounded-full bg-warn-soft px-2 text-xs font-semibold text-warn-ink">{dueCount}</span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+        <div className="mt-auto space-y-2">
+          <button type="button" className="btn-primary w-full" onClick={() => startDrill({ todaysTen: true })}>
+            <Zap className="h-4 w-4" /> Today's 10
+          </button>
+          <button type="button" className="btn-outline w-full" onClick={() => setShowAddModal(true)}>
+            <Plus className="h-4 w-4" /> Add question
+          </button>
+        </div>
+      </aside>
+
+      <div className="min-w-0 flex-1 pb-24 lg:pb-12">
+        {/* Top bar */}
+        <header className="sticky top-0 z-30 border-b border-line bg-canvas/80 backdrop-blur-md">
+          <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+            <div className="lg:hidden">
+              <Brand compact />
+            </div>
+            <div className="hidden text-sm font-medium text-muted lg:block">
+              {selectedQuestion ? 'Question' : NAV.find((n) => n.id === tab)?.label}
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="chip min-h-[32px] border border-line bg-surface px-3 text-xs text-muted" title="Day streak">
+                <Flame className="h-3.5 w-3.5 text-bad" aria-hidden />
+                <span className="font-semibold tabular-nums text-ink">{state.streakDays}</span>
+                <span className="hidden sm:inline">day streak</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowAddModal(true)}
+                className="btn-ghost min-w-[44px] px-0 lg:hidden"
+                aria-label="Add question"
+              >
+                <Plus className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setDark((d) => !d)}
+                className="btn-ghost min-w-[44px] px-0"
+                aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+              >
+                {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main id="main" className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 sm:pt-8">
+          {selectedQuestion ? (
+            <QuestionDetail
+              question={selectedQuestion}
+              record={state.records[selectedQuestion.key]}
+              onBack={() => setSelectedKey(null)}
+              onAttempt={handleAttempt}
+              onRate={handleRate}
+            />
+          ) : tab === 'dashboard' ? (
+            <div className="space-y-8">
+              <Dashboard
+                questions={questions}
+                records={state.records}
+                streakDays={state.streakDays}
+                onStartDrill={startDrill}
+                onSelectQuestion={setSelectedKey}
+              />
+              <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-1">
+                  <h3 className="text-sm font-semibold">Back up and sync</h3>
+                  <p className="text-sm text-muted">
+                    Progress lives in this browser. Export it as JSON, or download QUESTION-BANK.md with your ratings and recounted totals.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    className="btn-outline"
+                    onClick={() => downloadFile(exportUpdatedMarkdown(rawBankMd, questions, state), 'QUESTION-BANK.md', 'text/markdown')}
+                  >
+                    <Download className="h-4 w-4" /> QUESTION-BANK.md
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-outline"
+                    onClick={async () => downloadFile(await storage.exportState(), 'drill-arena-progress.json', 'application/json')}
+                  >
+                    <Download className="h-4 w-4" /> JSON
+                  </button>
+                  <button type="button" className="btn-ghost" onClick={() => fileInputRef.current?.click()}>
+                    <Upload className="h-4 w-4" /> Import
+                  </button>
+                  <input ref={fileInputRef} type="file" accept="application/json" onChange={handleImportJson} className="hidden" />
+                </div>
+              </section>
+            </div>
+          ) : tab === 'drill' ? (
+            <div className="space-y-5">
+              <div className="card flex flex-wrap items-center gap-2 p-3">
+                <select
+                  value={trackFilter}
+                  onChange={(e) => {
+                    setTrackFilter(e.target.value);
+                    setTopicFilter('');
+                  }}
+                  aria-label="Filter by track"
+                  className="field w-auto min-w-[140px] flex-1 sm:flex-none"
+                >
+                  <option value="">All tracks</option>
+                  {tracks.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  value={topicFilter}
+                  onChange={(e) => setTopicFilter(e.target.value)}
+                  aria-label="Filter by topic"
+                  className="field w-auto min-w-[140px] flex-1 sm:max-w-[260px]"
+                >
+                  <option value="">All topics</option>
+                  {(trackFilter ? topicsByTrack[trackFilter] ?? [] : Object.values(topicsByTrack).flat()).map((tp) => (
+                    <option key={tp} value={tp}>
+                      {tp}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  value={conceptFilter}
+                  onChange={(e) => setConceptFilter(e.target.value)}
+                  aria-label="Filter by concept"
+                  className="field w-auto min-w-[140px] flex-1 sm:max-w-[240px]"
+                >
+                  <option value="">All concepts</option>
+                  {allConcepts.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={() => setTodaysTen((t) => !t)}
+                  aria-pressed={todaysTen}
+                  className={`btn min-h-[44px] border ${todaysTen ? 'border-brand bg-brand-soft text-brand-ink' : 'border-line text-muted hover:text-ink'}`}
+                >
+                  <Zap className="h-4 w-4" /> Today's 10
+                </button>
+              </div>
+              <DrillView
+                queue={priorityQueue}
+                sessionKey={sessionKey}
+                records={state.records}
+                onAttempt={handleAttempt}
+                onRate={handleRate}
+                onSelectQuestion={setSelectedKey}
+              />
+            </div>
+          ) : tab === 'topics' ? (
+            <TopicMap
+              questions={questions}
+              onDrillConcept={(concept) => startDrill({ concept })}
+              onSelectQuestion={setSelectedKey}
+            />
+          ) : (
+            <SearchView questions={questions} records={state.records} onSelectQuestion={setSelectedKey} />
+          )}
+        </main>
+      </div>
+
+      {/* Bottom tab bar (mobile) */}
+      <nav
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+        aria-label="Main"
+      >
+        <div className="mx-auto grid max-w-md grid-cols-4">
+          {NAV.map(({ id, label, Icon }) => {
+            const active = tab === id && !selectedQuestion;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => goTab(id)}
+                aria-current={active ? 'page' : undefined}
+                className={`relative flex min-h-[60px] flex-col items-center justify-center gap-1 text-[11px] font-medium ${
+                  active ? 'text-brand' : 'text-subtle'
+                }`}
+              >
+                <Icon className="h-5 w-5" />
+                {label}
+                {id === 'drill' && dueCount > 0 && (
+                  <span className="absolute right-[22%] top-2 h-2 w-2 rounded-full bg-warn" aria-label={`${dueCount} due`} />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
+      {showAddModal && (
+        <AddQuestionModal tracks={tracks} topicsByTrack={topicsByTrack} onClose={() => setShowAddModal(false)} />
+      )}
+
+      {toast && (
+        <div
+          role="status"
+          className="fixed bottom-24 left-1/2 z-[70] -translate-x-1/2 animate-fade-up rounded-xl bg-ink px-4 py-2.5 text-sm font-medium text-canvas shadow-pop lg:bottom-8"
+        >
+          {toast}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const Brand: React.FC<{ compact?: boolean }> = ({ compact }) => (
+  <div className="flex items-center gap-2.5">
+    <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="h-9 w-9 rounded-xl" />
+    <div className="leading-tight">
+      <div className="font-semibold tracking-tight">Drill Arena</div>
+      {!compact && (
+        <div className="flex items-center gap-1 text-xs text-muted">
+          <BookOpenCheck className="h-3 w-3" aria-hidden /> attempt first, then learn
+        </div>
+      )}
+    </div>
+  </div>
+);
