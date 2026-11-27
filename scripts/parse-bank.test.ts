@@ -164,8 +164,8 @@ describe('the real question bank', () => {
   const sidecar = parseSidecarAnswers(path.join(ROOT, 'questions/answers'));
   const { questions } = parseQuestionBank(md, concepts, sidecar);
 
-  it('parses all 135 questions', () => {
-    expect(questions).toHaveLength(135);
+  it('parses all 354 questions', () => {
+    expect(questions).toHaveLength(354);
   });
 
   it('has a model answer for every question', () => {

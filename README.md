@@ -1,6 +1,6 @@
 # Drill Arena
 
-A spaced-repetition drill app for Java backend interviews: **DSA, buggy-code rounds, Spring Boot and SQL**. It's built from one Markdown file, `QUESTION-BANK.md` (135 questions), and every question has a model answer that **stays locked until you attempt it**.
+A spaced-repetition drill app for Java backend interviews: **DSA, buggy-code rounds, Spring Boot and SQL**. It's built from one Markdown file, `QUESTION-BANK.md` (354 questions), and every question has a model answer that **stays locked until you attempt it**.
 
 **Live:** https://prashantsury.github.io/drill-arena/ (once GitHub Pages is enabled, see [Deploy](#deploy))
 

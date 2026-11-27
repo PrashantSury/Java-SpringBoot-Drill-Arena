@@ -2,7 +2,7 @@
 
 Questions asked in chat or assigned as “answer in chat / letters only”, through **Day 36** (graded **27 Nov 2026, IST**).
 
-Sources: `PrashantSury/java-switch-journey` `main`, and `PrashantSury/spring-boot-labs` `my-solutions` **Ch 1–3 + L1–L8** only. Labs Ch 4–41 and banking-app Tasks **1.2–1.8** were written into later TASKS files but have **not** been asked yet, so they are out.
+Sources: `PrashantSury/java-switch-journey` `main`, and `PrashantSury/spring-boot-labs` `my-solutions` **Ch 1–3 + L1–L8** only. Labs **Ch 4–41** interview questions and letters-only checks (from each chapter's `TASKS.md` / `interview-answer.md`) are included as `⬜` **not asked yet**, one topic per chapter; items that repeat a question already in this bank are left out. Banking-app Tasks **1.2–1.8** have not been asked yet, so they are out.
 
 Carry-over questions are listed once, at the day they were first asked. Later repeats are noted, not counted again. **No answers in this file.**
 
@@ -16,11 +16,11 @@ Carry-over questions are listed once, at the day they were first asked. Later re
 |---|---:|---:|---:|---:|---:|
 | 🧩 DSA | 5 | 1 | 0 | 44 | **50** |
 | 🐞 Buggy | 3 | 2 | 0 | 12 | **17** |
-| 🌱 Spring Boot | 13 | 5 | 1 | 41 | **60** |
+| 🌱 Spring Boot | 13 | 5 | 1 | 260 | **279** |
 | Other (SQL, retired) | 0 | 0 | 0 | 8 | **8** |
-| **All** | **21** | **8** | **1** | **105** | **135** |
+| **All** | **21** | **8** | **1** | **324** | **354** |
 
-Not yet answered (`⬜`) by track: **DSA 44** · **Buggy 12** · **Spring Boot 41** · **SQL 8**.
+Not yet answered (`⬜`) by track: **DSA 44** · **Buggy 12** · **Spring Boot 260** · **SQL 8**.
 
 ---
 
@@ -294,6 +294,491 @@ Q1 written **20 Nov, 5/10** — re-answer still open. Senior Q2/Q3, L1–L8 (sam
 | K30.2 | Marking `private int count;` as `volatile` makes `count++` safe: A. yes · B. no, `volatile` gives visibility, not an atomic read-modify-write · C. only on one CPU · D. only in Java 21 | Day 30 | | ⬜ |
 | WU | For beans `A` (shared `total += f`), `B` (final `Clock`, only read), `C` (fee computed in a local): does each race or is it safe, and why? | Day 30 / labs TASKS warm-up | Day 33 | ⬜ |
 
+### Labs Chapter 4 — Dependency injection
+
+From `chapters/04-dependency-injection/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | Why is constructor injection preferred over field injection? Give two reasons. | Labs Ch 4 TASKS (not asked yet) | | ⬜ |
+| I2 | There are two FeePolicy beans. How does Spring decide which one to inject, and what happens if it cannot decide? | Labs Ch 4 TASKS (not asked yet) | | ⬜ |
+| I3 | Two services need each other through their constructors. What happens at startup, and how do you fix it properly? | Labs Ch 4 TASKS (not asked yet) | | ⬜ |
+| K1 | Two `FeePolicy` beans, no `@Primary`, no `@Qualifier`, parameter named `fees`. At startup: A. Spring picks the first one registered · B. startup fails with `NoUniqueBeanDefinitionException` · C. `null` is injected | Labs Ch 4 TASKS (not asked yet) | | ⬜ |
+| K2 | A class has exactly one constructor. Does it need `@Autowired`? A. yes, always · B. no, Spring uses the only constructor · C. only if it has 2+ parameters | Labs Ch 4 TASKS (not asked yet) | | ⬜ |
+| K3 | `List<Notifier>` with `@Order(2) Email`, `@Order(1) Sms`, and `Push` with no `@Order`. The list is: A. `[Email, Sms, Push]` · B. `[Sms, Email, Push]` · C. random | Labs Ch 4 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 5 — Configuration and profiles
+
+From `chapters/05-configuration-and-profiles/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | When do you use @Value and when @ConfigurationProperties? What does validation add? | Labs Ch 5 TASKS (not asked yet) | | ⬜ |
+| I2 | How does the same jar use a different database in prod without a code change? Mention profiles and precedence. | Labs Ch 5 TASKS (not asked yet) | | ⬜ |
+| I3 | What does an active profile add, and what does it NOT do? | Labs Ch 5 TASKS (not asked yet) | | ⬜ |
+| K1 | `application.properties` has `ledgerly.transfer.daily-limit=200000`, `application-prod.properties` has `100000`, and you run with `--spring.profiles.active=prod --ledgerly.transfer.daily-limit=150000`. The limit is: A. 200000 · B. 100000 · C. 150000 | Labs Ch 5 TASKS (not asked yet) | | ⬜ |
+| K2 | With `prod` active, a key only in `application.properties` is: A. ignored · B. still used · C. an error | Labs Ch 5 TASKS (not asked yet) | | ⬜ |
+| K3 | `@Value("${ledgerly.bank-nmae:Ledgerly}")` (typo) at startup: A. fails · B. starts with `Ledgerly` and nobody notices · C. starts with `null` | Labs Ch 5 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 6 — How auto-configuration works
+
+From `chapters/06-how-auto-configuration-works/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | Where does Spring Boot find its auto-configuration classes? (Not component scanning: what then?) | Labs Ch 6 TASKS (not asked yet) | | ⬜ |
+| I2 | Which conditions decide whether the DataSource bean is created? Name at least two. | Labs Ch 6 TASKS (not asked yet) | | ⬜ |
+| I3 | What happens when you define your own DataSource bean, and how would you check why a default did or did not apply? | Labs Ch 6 TASKS (not asked yet) | | ⬜ |
+| K1 | You add your own `AuditSink` bean. The starter's `auditSink()`: A. is created too, and startup fails with "found 2" · B. backs off · C. replaces yours | Labs Ch 6 TASKS (not asked yet) | | ⬜ |
+| K2 | Auto-configuration classes are found by: A. component scanning from the main class · B. the `AutoConfiguration.imports` files · C. `application.properties` | Labs Ch 6 TASKS (not asked yet) | | ⬜ |
+| K3 | The config class "did not match". Its `@Bean` methods are: A. matched · B. did not match · C. not evaluated | Labs Ch 6 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 7 — The bean lifecycle
+
+From `chapters/07-the-bean-lifecycle/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | Walk through a singleton bean's life, from creation to destruction. Where do @PostConstruct and @PreDestroy fit, and why not do setup in the constructor? | Labs Ch 7 TASKS (not asked yet) | | ⬜ |
+| I2 | What is a BeanPostProcessor, and how does Spring use one to give you a proxy? Why does calling a proxied method from inside the same class skip the proxy? | Labs Ch 7 TASKS (not asked yet) | | ⬜ |
+| I3 | Does Spring destroy prototype beans? | Labs Ch 7 TASKS (not asked yet) | | ⬜ |
+| K1 | Which runs first? A. `afterPropertiesSet` · B. `@PostConstruct` · C. `initMethod` | Labs Ch 7 TASKS (not asked yet) | | ⬜ |
+| K2 | A prototype bean has a `@PreDestroy` method. On `context.close()` Spring: A. calls it once per instance · B. does not call it · C. calls it once | Labs Ch 7 TASKS (not asked yet) | | ⬜ |
+| K3 | `@Transactional save()` is called from `saveAll()` in the **same** class. The transaction for `save()`: A. starts · B. does not start, the call skips the proxy | Labs Ch 7 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 8 — How Spring handles requests
+
+From `chapters/08-how-spring-handles-requests/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | Walk through what the DispatcherServlet does with one request, from handler mapping to the response body. | Labs Ch 8 TASKS (not asked yet) | | ⬜ |
+| I2 | When several mappings match one URL, how does Spring choose? What do produces, consumes, params and headers add? | Labs Ch 8 TASKS (not asked yet) | | ⬜ |
+| I3 | What do 404, 405, 406 and 415 each tell you, and which one means the path exists? | Labs Ch 8 TASKS (not asked yet) | | ⬜ |
+| K1 | `POST /fee` where only `@GetMapping("/fee")` exists: A. 404 · B. 405 · C. 400 | Labs Ch 8 TASKS (not asked yet) | | ⬜ |
+| K2 | `GET /accounts/dormant` with mappings `/accounts/{number}` and `/accounts/dormant`: A. `{number}` wins, it was declared first · B. `/accounts/dormant` wins, it is more specific · C. startup fails | Labs Ch 8 TASKS (not asked yet) | | ⬜ |
+| K3 | `POST /transfers` with `Content-Type: text/plain` and `consumes = "application/json"`: A. 400 · B. 406 · C. 415 | Labs Ch 8 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 9 — Requests and responses
+
+From `chapters/09-requests-and-responses/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I2 | Which status and headers should 'create', 'delete' and 'read' answer, and why is ResponseEntity useful? | Labs Ch 9 TASKS (not asked yet) | | ⬜ |
+| I3 | What decides whether the request and response are JSON, and what happens when a client sends text/plain or an unknown field? | Labs Ch 9 TASKS (not asked yet) | | ⬜ |
+| K1 | A successful `POST /accounts` should answer: A. 200 + body · B. 201 + `Location` + body · C. 204 | Labs Ch 9 TASKS (not asked yet) | | ⬜ |
+| K3 | A record field `internalRef` with `@JsonIgnore`: A. written as `null` · B. not written at all · C. written as `"***"` | Labs Ch 9 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 10 — Layers and DTOs
+
+From `chapters/10-layers-and-dtos/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | What is each layer's one job: controller, service, repository? | Labs Ch 10 TASKS (not asked yet) | | ⬜ |
+| I3 | Why should a business rule like the PAN check live in the service, and how does that change your tests? | Labs Ch 10 TASKS (not asked yet) | | ⬜ |
+| K1 | A new field `kycScore` is added to `Customer`. With a DTO, the JSON: A. gains `kycScore` · B. stays the same | Labs Ch 10 TASKS (not asked yet) | | ⬜ |
+| K2 | The best place for "PAN must match `[A-Z]{5}[0-9]{4}[A-Z]`": A. controller · B. service · C. repository | Labs Ch 10 TASKS (not asked yet) | | ⬜ |
+| K3 | Testing the duplicate-PAN rule with the rule in the service needs: A. MockMvc · B. a running server · C. plain `new CustomerService(...)` | Labs Ch 10 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 11 — Updating and deleting
+
+From `chapters/11-updating-and-deleting/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I3 | How do you stop one person's update from silently overwriting another's? | Labs Ch 11 TASKS (not asked yet) | | ⬜ |
+| K1 | `PUT /payees/1` with no `nickname` when it was "Landlord": A. stays "Landlord" · B. becomes `null` · C. 400 | Labs Ch 11 TASKS (not asked yet) | | ⬜ |
+| K2 | Which is **not** idempotent? A. PUT · B. DELETE · C. POST | Labs Ch 11 TASKS (not asked yet) | | ⬜ |
+| K3 | The client sends `If-Match: "1"` but the payee is at version 2: A. 409 · B. 412 · C. 200 and overwrite | Labs Ch 11 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 12 — Validating input
+
+From `chapters/12-validating-input/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I2 | Why does a rule inside a nested object (the beneficiary) not run by default, and how do you fix it? | Labs Ch 12 TASKS (not asked yet) | | ⬜ |
+| I3 | How do you validate a path variable or query parameter, and why does a custom validator return true for null? | Labs Ch 12 TASKS (not asked yet) | | ⬜ |
+| K1 | `@Positive long amount` but the parameter has no `@Valid`. `amount: 0` gives: A. 400 · B. the method runs with 0 | Labs Ch 12 TASKS (not asked yet) | | ⬜ |
+| K2 | `@Max(200_000)` and `amount: 200000`: A. valid · B. 400 | Labs Ch 12 TASKS (not asked yet) | | ⬜ |
+| K3 | A body error and a `@RequestParam` error throw: A. the same exception · B. `MethodArgumentNotValidException` vs `HandlerMethodValidationException` | Labs Ch 12 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 13 — Handling errors
+
+From `chapters/13-handling-errors/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | How do you give every failure one error body in Spring, and which status do you use for an unknown account and for insufficient funds? | Labs Ch 13 TASKS (not asked yet) | | ⬜ |
+| I3 | When two handlers could match, which one runs? | Labs Ch 13 TASKS (not asked yet) | | ⬜ |
+| K1 | Handlers exist for `RuntimeException` and `InsufficientFundsException`. Insufficient funds runs: A. `RuntimeException` · B. `InsufficientFundsException` · C. both | Labs Ch 13 TASKS (not asked yet) | | ⬜ |
+| K3 | Valid JSON, but the account is short by ₹8,000. Best status: A. 400 · B. 422 · C. 500 | Labs Ch 13 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 14 — Filters and interceptors
+
+From `chapters/14-filters-and-interceptors/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | Where does a servlet Filter run, where does a HandlerInterceptor run, and which would you use for a correlation id and for a per-endpoint check? | Labs Ch 14 TASKS (not asked yet) | | ⬜ |
+| I2 | How do you put a correlation id on every log line, and why must you clear it? | Labs Ch 14 TASKS (not asked yet) | | ⬜ |
+| I3 | How do you control which filter runs first, and why can't a @RestControllerAdvice handle an exception thrown in a filter? | Labs Ch 14 TASKS (not asked yet) | | ⬜ |
+| K1 | You need the name of the controller method that will run. Use: A. a servlet filter · B. a `HandlerInterceptor` | Labs Ch 14 TASKS (not asked yet) | | ⬜ |
+| K2 | `CorrelationIdFilter` has order 5, `AccessLogFilter` order 2. The access log line shows: A. `cid=r-77` · B. `cid=null` | Labs Ch 14 TASKS (not asked yet) | | ⬜ |
+| K3 | A filter throws `IllegalStateException`. Your `@RestControllerAdvice` catch-all: A. handles it · B. never sees it | Labs Ch 14 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 15 — Plain SQL with JdbcClient
+
+From `chapters/15-plain-sql-with-jdbcclient/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | How do you run a select, an insert and an update with JdbcClient, and how do you get the generated id back? | Labs Ch 15 TASKS (not asked yet) | | ⬜ |
+| I2 | Why is concatenating input into SQL dangerous, and what does a named parameter change? | Labs Ch 15 TASKS (not asked yet) | | ⬜ |
+| I3 | Why check the update count, and how do you make a withdrawal that never overdraws? | Labs Ch 15 TASKS (not asked yet) | | ⬜ |
+| K1 | `update account set balance = balance + 500 where number = 'ACC-9'` (no such row) returns: A. 1 · B. 0 · C. an exception | Labs Ch 15 TASKS (not asked yet) | | ⬜ |
+| K2 | `where owner like '%:pattern%'` with `.param("pattern", "Asha")` finds: A. ACC-1 and ACC-3 · B. nothing | Labs Ch 15 TASKS (not asked yet) | | ⬜ |
+| K3 | Which is safe? A. `"where number = '" + n + "'"` · B. `"where number = :n"` + `.param("n", n)` | Labs Ch 15 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 16 — JPA entities
+
+From `chapters/16-jpa-entities/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | What makes a class a JPA entity, and why does it need a no-arg constructor? | Labs Ch 16 TASKS (not asked yet) | | ⬜ |
+| I2 | Why store an enum with EnumType.STRING and money as BigDecimal? | Labs Ch 16 TASKS (not asked yet) | | ⬜ |
+| I3 | How do you write equals and hashCode for an entity with a generated id? | Labs Ch 16 TASKS (not asked yet) | | ⬜ |
+| K1 | `AccountType { SAVINGS, CURRENT }` with no `@Enumerated`. A CURRENT account's column holds: A. `CURRENT` · B. `1` | Labs Ch 16 TASKS (not asked yet) | | ⬜ |
+| K2 | `hashCode()` returns `Objects.hash(id)`. New account in a `HashSet`, then `persist`. `set.contains(account)`: A. true · B. false | Labs Ch 16 TASKS (not asked yet) | | ⬜ |
+| K3 | Which survives `0.10 + 0.20 == 0.30`? A. `double` · B. `BigDecimal` with `add` | Labs Ch 16 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 17 — Repositories and query methods
+
+From `chapters/17-repositories-and-query-methods/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | What does JpaRepository give you, and how does a derived query method like findByCustomerIdAndBalanceGreaterThan work? | Labs Ch 17 TASKS (not asked yet) | | ⬜ |
+| I2 | When do you switch to @Query, and how is JPQL different from SQL? | Labs Ch 17 TASKS (not asked yet) | | ⬜ |
+| I3 | What do @Modifying and clearAutomatically do for a bulk update? | Labs Ch 17 TASKS (not asked yet) | | ⬜ |
+| K1 | `findByCustomerIdAndBalanceGreaterThan(7, 15000)` with balances 52000, 15000, 900: A. 1 account · B. 2 accounts | Labs Ch 17 TASKS (not asked yet) | | ⬜ |
+| K2 | `@Query("select a from accounts a")`: A. works · B. fails at startup (no entity named `accounts`) | Labs Ch 17 TASKS (not asked yet) | | ⬜ |
+| K3 | ACC-1 is loaded, then `freezeAllOfCustomer(7)` runs with plain `@Modifying`. `findByNumber("ACC-1")` in the same transaction says: A. FROZEN · B. ACTIVE | Labs Ch 17 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 18 — Pagination and sorting
+
+From `chapters/18-pagination-and-sorting/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | How do you page and sort a query in Spring Data, and what do Page and Pageable give you? | Labs Ch 18 TASKS (not asked yet) | | ⬜ |
+| I2 | When is a Slice better than a Page? | Labs Ch 18 TASKS (not asked yet) | | ⬜ |
+| I3 | Why must a user-supplied sort property be checked, and what else do you limit? | Labs Ch 18 TASKS (not asked yet) | | ⬜ |
+| K1 | 45 rows, size 20. `?page=2` returns: A. rows 21–40 · B. rows 41–45 | Labs Ch 18 TASKS (not asked yet) | | ⬜ |
+| K2 | Which runs a `count` query? A. `Page` · B. `Slice` · C. both | Labs Ch 18 TASKS (not asked yet) | | ⬜ |
+| K3 | `?sort=password,asc` on an entity without that field, no whitelist: A. 400 · B. 500 with a "No property" message | Labs Ch 18 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 19 — Projections and aggregations
+
+From `chapters/19-projections-and-aggregations/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | How do you read only a few columns with Spring Data, and what kinds of projections are there? | Labs Ch 19 TASKS (not asked yet) | | ⬜ |
+| I2 | How do you compute totals per category in the database, and what happens with SUM over no rows? | Labs Ch 19 TASKS (not asked yet) | | ⬜ |
+| I3 | When would you use a native query instead of JPQL, and what do you give up? | Labs Ch 19 TASKS (not asked yet) | | ⬜ |
+| K1 | `select sum(t.amount) from Txn t where t.accountNumber = 'ACC-9'` (no rows) returns: A. 0 · B. null | Labs Ch 19 TASKS (not asked yet) | | ⬜ |
+| K2 | `List<TxnLine> findByAccountNumber(...)` selects: A. every column · B. only the getters' columns | Labs Ch 19 TASKS (not asked yet) | | ⬜ |
+| K3 | In a native query you write: A. `Txn` and `accountNumber` · B. `txn` and `account_number` | Labs Ch 19 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 20 — Entity relationships
+
+From `chapters/20-entity-relationships/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | How do you map one customer with many accounts in JPA, and which side owns the relationship? | Labs Ch 20 TASKS (not asked yet) | | ⬜ |
+| I2 | What does mappedBy do, and why do you need a helper method like addAccount? | Labs Ch 20 TASKS (not asked yet) | | ⬜ |
+| I3 | Why does serialising a bidirectional relationship loop, and how do you stop it? | Labs Ch 20 TASKS (not asked yet) | | ⬜ |
+| K1 | Which table holds `customer_id`? A. `customer` · B. `account` | Labs Ch 20 TASKS (not asked yet) | | ⬜ |
+| K2 | `customer.getAccounts().add(acc)` only, then persist `acc`. `customer_id` is: A. set · B. null | Labs Ch 20 TASKS (not asked yet) | | ⬜ |
+| K3 | `@OneToMany` without `mappedBy` next to a `@ManyToOne`: A. one relationship · B. two, plus a join table | Labs Ch 20 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 21 — Cascading and transactions
+
+From `chapters/21-cascading-and-transactions/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | How do cascade and orphanRemoval work on a parent like Customer with its payees? | Labs Ch 21 TASKS (not asked yet) | | ⬜ |
+| I2 | What does @Transactional do for a transfer, and which exceptions roll it back by default? | Labs Ch 21 TASKS (not asked yet) | | ⬜ |
+| I3 | Why does @Transactional on a method called from the same class do nothing, and how do you fix it? | Labs Ch 21 TASKS (not asked yet) | | ⬜ |
+| K1 | `@Transactional` method debits, then throws `IOException` (checked). The debit is: A. rolled back · B. committed | Labs Ch 21 TASKS (not asked yet) | | ⬜ |
+| K2 | `payAll` calls `this.payOne(p)`, and `payOne` is `@Transactional`. `payOne` runs: A. in a new transaction · B. with no transaction | Labs Ch 21 TASKS (not asked yet) | | ⬜ |
+| K3 | A payee is removed from `customer.getPayees()` with `orphanRemoval = true`. At commit the row is: A. deleted · B. kept with `customer_id` null | Labs Ch 21 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 22 — The persistence context
+
+From `chapters/22-the-persistence-context/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | What are the entity states, and why does changing a managed entity update the database without save? | Labs Ch 22 TASKS (not asked yet) | | ⬜ |
+| I2 | What is the first-level cache? | Labs Ch 22 TASKS (not asked yet) | | ⬜ |
+| I3 | What is a detached entity, how do merge and save treat it, and when does a flush happen? | Labs Ch 22 TASKS (not asked yet) | | ⬜ |
+| K1 | In a `@Transactional` method you load ACC-1 and call `setOwner("X")`, no `save`. At commit: A. nothing · B. one `UPDATE` | Labs Ch 22 TASKS (not asked yet) | | ⬜ |
+| K2 | `findById(1)` twice in one transaction sends: A. 1 select · B. 2 selects | Labs Ch 22 TASKS (not asked yet) | | ⬜ |
+| K3 | `Account m = repo.save(detached); detached.setOwner("Y");` in the same transaction. "Y" is: A. saved · B. not saved | Labs Ch 22 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 23 — Fetching and the N+1 problem
+
+From `chapters/23-fetching-and-the-n-plus-1-problem/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | What is the N+1 problem, and how do you spot it? | Labs Ch 23 TASKS (not asked yet) | | ⬜ |
+| I2 | How do JOIN FETCH, @EntityGraph and @BatchSize fix it, and when would you pick each? | Labs Ch 23 TASKS (not asked yet) | | ⬜ |
+| I3 | Why do you get a LazyInitializationException, and why do many teams turn off open-session-in-view instead of relying on it? | Labs Ch 23 TASKS (not asked yet) | | ⬜ |
+| K1 | 200 accounts, each shows its customer's name, no fetch plan. Selects: A. 1 · B. 201 (at most) | Labs Ch 23 TASKS (not asked yet) | | ⬜ |
+| K2 | `@BatchSize(size = 50)`, 200 customers, touch every customer's accounts. Selects: A. 1 + 200 · B. 1 + 4 | Labs Ch 23 TASKS (not asked yet) | | ⬜ |
+| K3 | `getAccounts().size()` after the repository call returned, outside a transaction, OSIV off: A. works · B. `LazyInitializationException` | Labs Ch 23 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 24 — Spring Security basics
+
+From `chapters/24-spring-security-basics/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | What is the difference between authentication and authorization, and between 401 and 403? | Labs Ch 24 TASKS (not asked yet) | | ⬜ |
+| I2 | How do you configure which URLs need which role, and why does the order of requestMatchers matter? | Labs Ch 24 TASKS (not asked yet) | | ⬜ |
+| I3 | Why do you disable CSRF for a stateless token or Basic-auth API, and when must you keep it? | Labs Ch 24 TASKS (not asked yet) | | ⬜ |
+| K1 | asha (USER) calls `/admin/audit`: A. 401 · B. 403 | Labs Ch 24 TASKS (not asked yet) | | ⬜ |
+| K2 | Rules: `/accounts/**` authenticated, then `/accounts/rates` permitAll. Anonymous `/accounts/rates`: A. 200 · B. 401 | Labs Ch 24 TASKS (not asked yet) | | ⬜ |
+| K3 | `hasRole("ADMIN")` matches the authority: A. `ADMIN` · B. `ROLE_ADMIN` | Labs Ch 24 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 25 — Users from the database
+
+From `chapters/25-users-from-the-database/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | How does Spring Security load a user from your database during login? | Labs Ch 25 TASKS (not asked yet) | | ⬜ |
+| I2 | How should passwords be stored, and why BCrypt rather than SHA-256 or plain text? | Labs Ch 25 TASKS (not asked yet) | | ⬜ |
+| I3 | Why is the error for an unknown user the same as for a wrong password, and what must never appear in logs? | Labs Ch 25 TASKS (not asked yet) | | ⬜ |
+| K1 | `encoder.encode("asha-pass")` called twice gives: A. the same string · B. two different strings | Labs Ch 25 TASKS (not asked yet) | | ⬜ |
+| K2 | Unknown username at login, default `DaoAuthenticationProvider`. The caller sees: A. `UsernameNotFoundException` · B. `Bad credentials` | Labs Ch 25 TASKS (not asked yet) | | ⬜ |
+| K3 | Why BCrypt over SHA-256? A. shorter output · B. salted and deliberately slow | Labs Ch 25 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 26 — JWT fundamentals
+
+From `chapters/26-jwt-fundamentals/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | What are the three parts of a JWT, and how is an HS256 token signed and verified? | Labs Ch 26 TASKS (not asked yet) | | ⬜ |
+| I2 | Is a JWT encrypted? What may and may not go in the payload? | Labs Ch 26 TASKS (not asked yet) | | ⬜ |
+| I3 | Which checks must a server always do when it receives a JWT? | Labs Ch 26 TASKS (not asked yet) | | ⬜ |
+| K1 | Someone copies a Ledgerly JWT from a log. Without the secret they can: A. read the claims · B. nothing | Labs Ch 26 TASKS (not asked yet) | | ⬜ |
+| K2 | They change `"sub":"asha"` to `"sub":"ops"` and keep the signature. The server: A. accepts · B. rejects (bad signature) | Labs Ch 26 TASKS (not asked yet) | | ⬜ |
+| K3 | `exp` = 1795515300, now = 1795515300. The token is: A. valid · B. expired | Labs Ch 26 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 27 — JWT login and the JWT filter
+
+From `chapters/27-jwt-login-and-the-jwt-filter/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | Walk through a JWT login: what does /auth/login do, and what does every later request do? | Labs Ch 27 TASKS (not asked yet) | | ⬜ |
+| I2 | Where does the JWT filter go in the security chain, and what does it put in the SecurityContext? | Labs Ch 27 TASKS (not asked yet) | | ⬜ |
+| I3 | How should the filter react to a missing, expired or forged token, and why can't it just throw? | Labs Ch 27 TASKS (not asked yet) | | ⬜ |
+| K1 | Request without `Authorization` reaches the JWT filter. It should: A. answer 401 · B. continue; the rules decide | Labs Ch 27 TASKS (not asked yet) | | ⬜ |
+| K2 | The filter is not in the chain (no `addFilterBefore`), but the token is valid. `/me` returns: A. 200 · B. 401 | Labs Ch 27 TASKS (not asked yet) | | ⬜ |
+| K3 | Where does the user live during a request? A. the HTTP session · B. `SecurityContextHolder` (per request, stateless) | Labs Ch 27 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 28 — Roles and authorities
+
+From `chapters/28-roles-and-authorities/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | What is the difference between a role and an authority in Spring Security, and what does the ROLE_ prefix do? | Labs Ch 28 TASKS (not asked yet) | | ⬜ |
+| I2 | When would you use hasAuthority instead of hasRole? | Labs Ch 28 TASKS (not asked yet) | | ⬜ |
+| I3 | What do you gain and lose by putting authorities into the JWT, and what does a role hierarchy do? | Labs Ch 28 TASKS (not asked yet) | | ⬜ |
+| K1 | User has `ROLE_TELLER`. Which rule lets them in? A. `hasAuthority("TELLER")` · B. `hasRole("TELLER")` | Labs Ch 28 TASKS (not asked yet) | | ⬜ |
+| K2 | Ops (only `ROLE_ADMIN`, hierarchy ADMIN > TELLER) calls a `hasAuthority("report:read")` endpoint: A. 200 · B. 403 | Labs Ch 28 TASKS (not asked yet) | | ⬜ |
+| K3 | You remove `transfer:write` from asha in the database. Her 15-minute token issued a minute ago: A. stops working at once · B. still works until it expires | Labs Ch 28 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 29 — Method security
+
+From `chapters/29-method-security/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | How does method security work in Spring, and what do @PreAuthorize and @PostAuthorize each do? | Labs Ch 29 TASKS (not asked yet) | | ⬜ |
+| I2 | How do you write an ownership rule or a custom permission check, and how do you test it? | Labs Ch 29 TASKS (not asked yet) | | ⬜ |
+| I3 | Why can a @PreAuthorize check be skipped, and how do you avoid that? | Labs Ch 29 TASKS (not asked yet) | | ⬜ |
+| K1 | `@PreAuthorize` is on `close`, but `closeEmptyAccounts()` in the same class calls `this.close(3)` as a USER. Result: A. AccessDeniedException · B. account closed | Labs Ch 29 TASKS (not asked yet) | | ⬜ |
+| K2 | The owner of an account is only known after loading it. Use: A. `@PreAuthorize` · B. `@PostAuthorize` | Labs Ch 29 TASKS (not asked yet) | | ⬜ |
+| K3 | Method security denies a call made from a controller. The client gets: A. 500 · B. 403 | Labs Ch 29 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 30 — Access and refresh tokens
+
+From `chapters/30-access-and-refresh-tokens/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | Why use a short-lived access token together with a refresh token? | Labs Ch 30 TASKS (not asked yet) | | ⬜ |
+| I2 | How do refresh-token rotation and reuse detection work, and how do you store refresh tokens? | Labs Ch 30 TASKS (not asked yet) | | ⬜ |
+| I3 | What does logout mean for a stateless JWT, and how would you cut off a stolen access token? | Labs Ch 30 TASKS (not asked yet) | | ⬜ |
+| K1 | Which token travels with every API call? A. access token · B. refresh token | Labs Ch 30 TASKS (not asked yet) | | ⬜ |
+| K2 | A refresh token that was already used comes in again. Best reaction: A. issue a new pair anyway · B. revoke all the user's refresh tokens | Labs Ch 30 TASKS (not asked yet) | | ⬜ |
+| K3 | After `/auth/logout`, the user's 15-minute access token: A. stops at once · B. works until it expires | Labs Ch 30 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 31 — Security errors
+
+From `chapters/31-security-errors/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | What is the difference between a 401 and a 403, and which Spring Security components produce each? | Labs Ch 31 TASKS (not asked yet) | | ⬜ |
+| I2 | Why does @ControllerAdvice not handle authentication failures, and how do you customise those responses? | Labs Ch 31 TASKS (not asked yet) | | ⬜ |
+| I3 | What goes wrong when a catch-all @ExceptionHandler meets method security, and how do you fix it? | Labs Ch 31 TASKS (not asked yet) | | ⬜ |
+| K1 | A request with no credentials to a protected URL is answered by: A. `@ControllerAdvice` · B. the `AuthenticationEntryPoint` | Labs Ch 31 TASKS (not asked yet) | | ⬜ |
+| K2 | A logged-in user without the role: A. 401 · B. 403 | Labs Ch 31 TASKS (not asked yet) | | ⬜ |
+| K3 | A `@PreAuthorize` denial with a `@ExceptionHandler(Exception.class)` returning 500 and no other handler gives: A. 403 · B. 500 | Labs Ch 31 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 32 — Caching
+
+From `chapters/32-caching/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | How does Spring's cache abstraction work, and what do @Cacheable, @CachePut and @CacheEvict do? | Labs Ch 32 TASKS (not asked yet) | | ⬜ |
+| I2 | How do you choose cache keys and conditions, and what goes wrong with them? | Labs Ch 32 TASKS (not asked yet) | | ⬜ |
+| I3 | How do you keep cached data from going stale, and what are the common caching traps? | Labs Ch 32 TASKS (not asked yet) | | ⬜ |
+| K1 | `rate("USD")` is called 3 times with `@Cacheable`. Upstream calls: A. 3 · B. 1 | Labs Ch 32 TASKS (not asked yet) | | ⬜ |
+| K2 | Which annotation ALWAYS runs the method and stores its result? A. `@Cacheable` · B. `@CachePut` | Labs Ch 32 TASKS (not asked yet) | | ⬜ |
+| K3 | `statement(1, lastMonth, "pdf")` then `("csv")` with the default key: A. one build · B. two builds | Labs Ch 32 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 33 — Transactions and locking
+
+From `chapters/33-transactions-and-locking/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | What is a lost update, and how do optimistic and pessimistic locking each prevent it? | Labs Ch 33 TASKS (not asked yet) | | ⬜ |
+| I2 | When would you choose optimistic over pessimistic locking, and how do you handle an optimistic conflict? | Labs Ch 33 TASKS (not asked yet) | | ⬜ |
+| I3 | Explain isolation levels and propagation, especially REQUIRES_NEW, in plain words. | Labs Ch 33 TASKS (not asked yet) | | ⬜ |
+| K1 | Two transactions read version 3 and both update. With `@Version`: A. both succeed · B. the second gets an optimistic locking exception | Labs Ch 33 TASKS (not asked yet) | | ⬜ |
+| K2 | The busiest account gets 50 updates a second. Better: A. optimistic + retry · B. pessimistic lock | Labs Ch 33 TASKS (not asked yet) | | ⬜ |
+| K3 | The outer transaction rolls back after calling a `REQUIRES_NEW` method that committed. Its work: A. is rolled back too · B. stays | Labs Ch 33 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 34 — AOP
+
+From `chapters/34-aop/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | What are aspects, pointcuts and advice, and when would you use @Around instead of @Before or @AfterReturning? | Labs Ch 34 TASKS (not asked yet) | | ⬜ |
+| I2 | How does Spring AOP apply an aspect at runtime, and what is the difference between JDK and CGLIB proxies? | Labs Ch 34 TASKS (not asked yet) | | ⬜ |
+| I3 | Why does self-invocation or a final method skip the aspect, and which other Spring features have the same limits? | Labs Ch 34 TASKS (not asked yet) | | ⬜ |
+| K1 | Which advice can change the return value or skip the method? A. `@AfterReturning` · B. `@Around` | Labs Ch 34 TASKS (not asked yet) | | ⬜ |
+| K2 | `payroll` calls `this.transfer(...)` and `transfer` is `@Audited`. Audit lines written: A. one per transfer · B. none | Labs Ch 34 TASKS (not asked yet) | | ⬜ |
+| K3 | Spring Boot advises a class with no interface using: A. a CGLIB subclass · B. a JDK dynamic proxy | Labs Ch 34 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 35 — Calling other services with RestClient
+
+From `chapters/35-calling-other-services-with-restclient/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | How do you call another service with RestClient, and how do you turn its error statuses into your own exceptions? | Labs Ch 35 TASKS (not asked yet) | | ⬜ |
+| I2 | Why do timeouts matter, and which calls is it safe to retry? | Labs Ch 35 TASKS (not asked yet) | | ⬜ |
+| I3 | How do you test a client like this without the real partner? | Labs Ch 35 TASKS (not asked yet) | | ⬜ |
+| K1 | The partner answers 503 to a GET `/screen`. Reasonable: A. retry a few times · B. never retry | Labs Ch 35 TASKS (not asked yet) | | ⬜ |
+| K2 | A POST `/reports` times out. Should Ledgerly resend it straight away without a key? A. yes · B. no, it may already have arrived | Labs Ch 35 TASKS (not asked yet) | | ⬜ |
+| K3 | Which test tool fakes the partner without opening a port? A. `MockRestServiceServer` · B. `FakeSanctions` | Labs Ch 35 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 36 — Actuator
+
+From `chapters/36-actuator/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | What does Spring Boot Actuator give you, and how do you expose its endpoints safely? | Labs Ch 36 TASKS (not asked yet) | | ⬜ |
+| I2 | How do you add a custom health check, and what is the difference between liveness and readiness? | Labs Ch 36 TASKS (not asked yet) | | ⬜ |
+| I3 | How do you add your own business metrics with Micrometer? | Labs Ch 36 TASKS (not asked yet) | | ⬜ |
+| K1 | The payments gateway is down. Kubernetes should: A. restart Ledgerly's pods · B. stop sending them traffic until it's back | Labs Ch 36 TASKS (not asked yet) | | ⬜ |
+| K2 | Which endpoint is safe to expose publicly? A. `/actuator/health` (status only) · B. `/actuator/env` | Labs Ch 36 TASKS (not asked yet) | | ⬜ |
+| K3 | Counting transfers by result: A. one counter `ledgerly.transfers` with tag `outcome` · B. a counter per account id | Labs Ch 36 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 37 — Events and scheduling
+
+From `chapters/37-events-and-scheduling/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | How do application events work in Spring, and why would you use @TransactionalEventListener(AFTER_COMMIT) instead of @EventListener? | Labs Ch 37 TASKS (not asked yet) | | ⬜ |
+| I2 | What does @Async do, and what should you watch out for with its thread pool? | Labs Ch 37 TASKS (not asked yet) | | ⬜ |
+| I3 | How do you schedule work with @Scheduled, and what goes wrong when the app runs on several instances? | Labs Ch 37 TASKS (not asked yet) | | ⬜ |
+| K1 | The ledger rolls back after the event was published. With a plain `@EventListener` the SMS: A. is sent anyway · B. is not sent | Labs Ch 37 TASKS (not asked yet) | | ⬜ |
+| K2 | Which waits for the previous run to finish before counting? A. `fixedRate` · B. `fixedDelay` | Labs Ch 37 TASKS (not asked yet) | | ⬜ |
+| K3 | Ledgerly runs 3 pods with a nightly `@Scheduled` interest job. Interest is posted: A. once · B. three times | Labs Ch 37 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 38 — Project: the transfers service
+
+From `chapters/38-project-the-transfers-service/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | How did you design the endpoint, its request and response, and its error statuses? | Labs Ch 38 TASKS (not asked yet) | | ⬜ |
+| I2 | How do you keep a transfer correct when two requests touch the same accounts at once, or when the credit fails after the debit? | Labs Ch 38 TASKS (not asked yet) | | ⬜ |
+| I3 | How do you stop a double-submit from moving the money twice, and how did you test all of this? | Labs Ch 38 TASKS (not asked yet) | | ⬜ |
+| K1 | The credit to ACC-3 throws after ACC-1 was debited, inside one `@Transactional` method. ACC-1 ends at: A. 1000.00 · B. 990.00 | Labs Ch 38 TASKS (not asked yet) | | ⬜ |
+| K2 | Same `Idempotency-Key`, same body, sent twice. The second answer: A. 201, a new transfer · B. 200, the original transfer | Labs Ch 38 TASKS (not asked yet) | | ⬜ |
+| K3 | Transfer A→B locks A then B; B→A locks B then A; under load this can: A. deadlock · B. never deadlock | Labs Ch 38 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 39 — Project: secure transfers
+
+From `chapters/39-project-secure-transfers/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | How do you add JWT login and roles to a REST API like this, and where do you put URL rules versus method security? | Labs Ch 39 TASKS (not asked yet) | | ⬜ |
+| I2 | How do you make sure a customer can only use their own accounts, and why can't you trust the account id in the request? | Labs Ch 39 TASKS (not asked yet) | | ⬜ |
+| I3 | How do you test the security, and what does a 401 mean compared with a 403? | Labs Ch 39 TASKS (not asked yet) | | ⬜ |
+| K1 | Ravi is logged in and sends `"from":"ACC-1"` (Asha's). Without an ownership check: A. 403 · B. the money moves | Labs Ch 39 TASKS (not asked yet) | | ⬜ |
+| K2 | "Only auditors under `/audit/**`" belongs in: A. the URL rules · B. an ownership bean | Labs Ch 39 TASKS (not asked yet) | | ⬜ |
+| K3 | Meera asks for a transfer between Asha and Ravi. Which annotation can decide using the loaded transfer? A. `@PreAuthorize` · B. `@PostAuthorize` | Labs Ch 39 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 40 — Interview: Spring core
+
+From `chapters/40-interview-spring-core/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I2 | How does Spring Boot auto-configuration decide which beans to create, and how do you override them? | Labs Ch 40 TASKS (not asked yet) | | ⬜ |
+| I3 | How do profiles and @ConfigurationProperties work together? | Labs Ch 40 TASKS (not asked yet) | | ⬜ |
+| I4 | In 90 seconds: how does @Transactional work in a transfer, and name two ways it silently doesn't apply. | Labs Ch 40 TASKS (not asked yet) | | ⬜ |
+| K1 | A strong answer starts with: A. a textbook definition · B. the default behaviour plus a concrete example | Labs Ch 40 TASKS (not asked yet) | | ⬜ |
+| K2 | Two ways `@Transactional` silently doesn't apply: A. self-invocation; a checked exception doesn't roll back · B. a public method; an unchecked exception | Labs Ch 40 TASKS (not asked yet) | | ⬜ |
+| K3 | The app defines its own `FxRates` bean and the starter has `@ConditionalOnMissingBean FxRates`. Beans of type `FxRates`: A. 1 · B. 2 | Labs Ch 40 TASKS (not asked yet) | | ⬜ |
+
+### Labs Chapter 41 — Interview: data and web
+
+From `chapters/41-interview-data-and-web/TASKS.md` (🎤 Interview task, ❓ letters-only checks) and `interview-answer.md`. Written into the labs, not asked in chat yet. Items that repeat a question already in this bank are left out.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| I1 | Walk me through what happens to a request from the client to the database and back, and how you choose status codes and error bodies. | Labs Ch 41 TASKS (not asked yet) | | ⬜ |
+| I2 | What are JPA entity states, what is the N+1 problem, and how do transactions and locking fit in? | Labs Ch 41 TASKS (not asked yet) | | ⬜ |
+| I3 | How do you validate input, and how do you test the web layer? | Labs Ch 41 TASKS (not asked yet) | | ⬜ |
+| I4 | Describe JWT login and method security end to end, including the difference between 401 and 403. | Labs Ch 41 TASKS (not asked yet) | | ⬜ |
+| K3 | Asha is logged in and asks for Ravi's customer record: A. 401 · B. 403 | Labs Ch 41 TASKS (not asked yet) | | ⬜ |
+
 ### Banking app — Task 1.1 auth tables (first asked Day 33)
 
 Day 33 numbered these Q8–Q11. From Day 34 they were Q4–Q7. Graded **27 Nov**, all correct. Tasks 1.2–1.8 interview questions have not been assigned yet.
@@ -326,10 +811,11 @@ The SQL track was retired **31 Oct 2026**. Learn lessons 01–02 were completed 
 
 ## Not yet answered (`⬜`), by track
 
-Counts only: **DSA 44** · **Buggy 12** · **Spring Boot 41** · **SQL 8**.
+Counts only: **DSA 44** · **Buggy 12** · **Spring Boot 260** · **SQL 8**.
 
 Highest-priority open items already on the daily backlog:
 
 - 🧩 Two Sum put question (Day 33 Q1); Score of Parentheses Q1–Q3; CarFleet follow-ups (the single-pair prompt is 🔶, the rest ⬜); Daily Temperatures, Generate Parentheses, Contains Duplicate, Valid Anagram, and Group Anagrams follow-ups; frequency-pack `int[26]` vs `HashMap`
 - 🐞 Day04 interview follow-ups and knowledge checks; Day05 Decode String checks; general buggy-method checks
+- 🌱 Labs Ch 4–41 (219 new `⬜` items, one topic per chapter, `I*` = interview task, `K*` = letters-only checks)
 - 🌱 Day 02 Q1 + Q3 and Day 03 Q1 + Q2 re-answers; B2 Q3, Q6 and the catch-all sentence (plus the rest of the B2 set); Ch 3 re-answer (Q1 parts 2–3, Q2, Q3, L1–L8, floor vs cap); Ch 2 extra practice Q1–Q3 and the Ch 2 knowledge checks
