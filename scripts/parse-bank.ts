@@ -7,10 +7,7 @@ import {
   normalizeTrack,
   splitTableRow,
 } from '../src/shared/bankFormat';
-<<<<<<< HEAD
-=======
 import { assignCoverage, CoverageConfig, CoverageRef } from '../src/utils/coverage';
->>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
 
 export { normalizeTrack, splitTableRow };
 
@@ -31,10 +28,7 @@ export interface ParsedQuestion {
   options: { label: string; text: string }[] | null;
   answer?: string;
   explanation?: string;
-<<<<<<< HEAD
-=======
   coverage?: CoverageRef;
->>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
 }
 
 export interface TrackSummary {
@@ -187,11 +181,7 @@ export function parseQuestionBank(
   markdown: string,
   conceptConfig: Record<string, string[]>,
   sidecarAnswers: SidecarMap = {},
-<<<<<<< HEAD
-  options: { strictSidecar?: boolean } = {}
-=======
   options: { strictSidecar?: boolean; coverage?: CoverageConfig } = {}
->>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
 ): {
   questions: ParsedQuestion[];
   countsByTrack: Record<string, TrackSummary>;
@@ -326,12 +316,8 @@ export function parseQuestionBank(
     }
   }
 
-<<<<<<< HEAD
-  return { questions, countsByTrack };
-=======
   const covered = options.coverage ? assignCoverage(questions, options.coverage) : questions;
   return { questions: covered, countsByTrack };
->>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
@@ -339,16 +325,10 @@ if (isMain) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const md = fs.readFileSync(path.join(root, 'QUESTION-BANK.md'), 'utf-8');
   const concepts = JSON.parse(fs.readFileSync(path.join(root, 'config/concepts.json'), 'utf-8'));
-<<<<<<< HEAD
-  const sidecar = parseSidecarAnswers(path.join(root, 'questions/answers'));
-
-  const { questions, countsByTrack } = parseQuestionBank(md, concepts, sidecar);
-=======
   const coverage = JSON.parse(fs.readFileSync(path.join(root, 'config/coverage.json'), 'utf-8')) as CoverageConfig;
   const sidecar = parseSidecarAnswers(path.join(root, 'questions/answers'));
 
   const { questions, countsByTrack } = parseQuestionBank(md, concepts, sidecar, { coverage });
->>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
 
   const outDir = path.join(root, 'src/data');
   fs.mkdirSync(outDir, { recursive: true });

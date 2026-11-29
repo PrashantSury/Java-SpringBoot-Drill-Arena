@@ -5,11 +5,7 @@ import { QuestionProgress } from '../storage/ProgressStorage';
 import { getEffectiveStatus } from '../utils/queue';
 import { hasAttempted } from '../utils/gating';
 import { InlineMarkdown } from './Markdown';
-<<<<<<< HEAD
-import { EmptyState, StatusBadge, TRACK_EMOJI, TrackChip } from './ui';
-=======
 import { EmptyState, StatusBadge, TRACK_EMOJI, TrackChip, trackDisplayName } from './ui';
->>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
 
 interface Props {
   questions: Question[];
@@ -62,11 +58,7 @@ export const SearchView: React.FC<Props> = ({ questions, records, onSelectQuesti
                 track === t ? 'border-brand bg-brand text-white dark:text-canvas' : 'border-line bg-surface text-muted hover:text-ink'
               }`}
             >
-<<<<<<< HEAD
-              {t ? `${TRACK_EMOJI[t] ?? ''} ${t}` : 'All tracks'}
-=======
               {t ? `${TRACK_EMOJI[t] ?? ''} ${trackDisplayName(t)}` : 'All tracks'}
->>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
             </button>
           ))}
         </div>

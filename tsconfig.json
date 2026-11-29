@@ -27,11 +27,7 @@
   },
   "include": [
     "src",
-<<<<<<< HEAD
-    "scripts"
-=======
     "scripts",
     "config"
->>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
   ]
 }
