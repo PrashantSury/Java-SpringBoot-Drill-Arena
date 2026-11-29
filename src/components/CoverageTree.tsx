@@ -18,6 +18,17 @@ import {
 } from '../utils/coverage';
 import { InlineMarkdown } from './Markdown';
 import { EmptyState, SectionHeader, STATUS_META } from './ui';
+import { CoverageVariant, renderOption, VARIANT_INFO } from './CoverageOptions';
+
+function readVariant(): CoverageVariant {
+  try {
+    const v = new URLSearchParams(window.location.search).get('coverage')?.toUpperCase();
+    if (v === 'A' || v === 'B' || v === 'C' || v === 'D') return v;
+  } catch {
+    /* ignore */
+  }
+  return 'current';
+}
 
 const CONFIG = coverageConfig as CoverageConfig;
 const OPEN_KEY = 'drill_arena_coverage_open';
@@ -94,6 +105,14 @@ export const CoverageTree: React.FC<Props> = ({ questions, records, onSelectQues
   const [filter, setFilter] = useState<'all' | 'unanswered'>('all');
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<Set<string>>(() => readOpen());
+  const [variant, setVariant] = useState<CoverageVariant>(() => readVariant());
+  const chooseVariant = (v: CoverageVariant) => {
+    setVariant(v);
+    const url = new URL(window.location.href);
+    if (v === 'current') url.searchParams.delete('coverage');
+    else url.searchParams.set('coverage', v);
+    window.history.replaceState(null, '', url);
+  };
 
   useEffect(() => {
     try {
@@ -174,6 +193,23 @@ export const CoverageTree: React.FC<Props> = ({ questions, records, onSelectQues
         description="DSA and Buggy: pattern → problem → questions. Spring Boot: lab chapters, course practice, or the bank project. PostgreSQL: by topic. Answers stay locked until you attempt the question."
       />
 
+      <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-dashed border-brand/40 bg-brand-soft/40 p-2" role="group" aria-label="Design option (temporary)">
+        <span className="px-1 text-xs font-semibold text-brand-ink">Try a design:</span>
+        {(Object.keys(VARIANT_INFO) as CoverageVariant[]).map((v) => (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={variant === v}
+            onClick={() => chooseVariant(v)}
+            className={`min-h-[32px] rounded-lg px-2.5 text-xs font-medium transition ${
+              variant === v ? 'bg-brand text-white dark:text-canvas' : 'text-muted hover:bg-surface hover:text-ink'
+            }`}
+          >
+            {VARIANT_INFO[v]}
+          </button>
+        ))}
+      </div>
+
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="flex rounded-xl border border-line bg-surface p-1" role="group" aria-label="Filter coverage">
           {([
@@ -216,6 +252,8 @@ export const CoverageTree: React.FC<Props> = ({ questions, records, onSelectQues
               : 'Try a shorter keyword, or switch back to All.'
           }
         />
+      ) : variant !== 'current' ? (
+        renderOption(variant, { visible, records, open, toggle, onSelectQuestion, startFor })
       ) : (
         <div className="card divide-y divide-line overflow-hidden">
           {visible.map((track) => {
