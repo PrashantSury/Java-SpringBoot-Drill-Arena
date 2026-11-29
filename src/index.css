@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens (RGB triplets). Contrast checked against WCAG AA for body text. */
+@layer base {
+  :root {
+    --canvas: 246 246 243;
+    --surface: 255 255 255;
+    --raised: 240 240 236;
+    --line: 226 225 219;
+    --ink: 23 23 28;
+    --muted: 82 82 94;
+    --subtle: 120 120 132;
+    --brand: 79 70 229;
+    --brand-strong: 67 56 202;
+    --brand-soft: 236 235 254;
+    --brand-ink: 55 48 163;
+    --good: 5 150 105;
+    --good-soft: 220 247 235;
+    --good-ink: 6 95 70;
+    --warn: 217 119 6;
+    --warn-soft: 254 243 219;
+    --warn-ink: 146 64 14;
+    --bad: 225 29 72;
+    --bad-soft: 255 228 234;
+    --bad-ink: 159 18 57;
+    color-scheme: light;
+  }
+
+  .dark {
+    --canvas: 11 12 16;
+    --surface: 20 21 27;
+    --raised: 30 31 40;
+    --line: 44 46 58;
+    --ink: 236 236 242;
+    --muted: 168 170 186;
+    --subtle: 128 130 148;
+    --brand: 139 128 255;
+    --brand-strong: 165 156 255;
+    --brand-soft: 37 34 72;
+    --brand-ink: 196 190 255;
+    --good: 52 211 153;
+    --good-soft: 14 46 37;
+    --good-ink: 134 239 192;
+    --warn: 251 191 36;
+    --warn-soft: 51 38 10;
+    --warn-ink: 253 224 138;
+    --bad: 251 113 133;
+    --bad-soft: 56 18 30;
+    --bad-ink: 254 178 192;
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-canvas;
+  }
+
+  ::selection {
+    @apply bg-brand/25;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white hover:bg-brand-strong dark:text-canvas;
+  }
+  .btn-ghost {
+    @apply btn text-muted hover:bg-raised hover:text-ink;
+  }
+  .btn-outline {
+    @apply btn border border-line bg-surface text-ink hover:bg-raised;
+  }
+  .field {
+    @apply min-h-[44px] w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink placeholder:text-subtle
+      focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

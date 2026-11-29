@@ -1,0 +1,13 @@
+{
+  "name": "Drill Arena: Interview Prep",
+  "short_name": "Drill Arena",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0c10",
+  "theme_color": "#4f46e5",
+  "description": "Spaced-repetition interview drills for Java, Spring Boot, DSA and SQL. Answers unlock after you attempt.",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

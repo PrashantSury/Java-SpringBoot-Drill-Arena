@@ -1,0 +1,22 @@
+node_modules/
+dist/
+src/data/questions.json
+*.log
+.DS_Store
+.env
+.env.*
+coverage/
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Vite
+*.local
+.vite/
+
+# Optional
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

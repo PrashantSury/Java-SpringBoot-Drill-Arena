@@ -1,0 +1,90 @@
+import React from 'react';
+import { ArrowLeft, CalendarClock, Info, Repeat, Trophy, Unlock } from 'lucide-react';
+import { Question } from '../types';
+import { QuestionProgress, Rating } from '../storage/ProgressStorage';
+import { getEffectiveStatus } from '../utils/queue';
+import { hasAttempted } from '../utils/gating';
+import { AttemptPanel } from './AttemptPanel';
+import { InlineMarkdown } from './Markdown';
+import { StatusBadge, TrackChip } from './ui';
+
+interface Props {
+  question: Question;
+  record?: QuestionProgress;
+  onBack: () => void;
+  onAttempt: (key: string, answerText: string) => Promise<void>;
+  onRate: (key: string, rating: Rating, answerText: string) => Promise<void>;
+}
+
+const fmt = (iso?: string) =>
+  iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : null;
+
+export const QuestionDetail: React.FC<Props> = ({ question, record, onBack, onAttempt, onRate }) => {
+  const status = getEffectiveStatus(question, record);
+  const meta = [
+    { icon: CalendarClock, label: 'First asked', value: question.firstAsked || '—' },
+    { icon: Repeat, label: 'Repeated', value: question.repeated || 'None' },
+    { icon: Trophy, label: 'Recorded score', value: question.score || '—' },
+    {
+      icon: Unlock,
+      label: 'Your attempts',
+      value: hasAttempted(record)
+        ? `${record?.attempts ?? 1} · next review ${fmt(record?.nextReviewAt) ?? 'after you rate'}`
+        : 'None yet',
+    },
+  ];
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-4">
+      <button type="button" onClick={onBack} className="btn-ghost -ml-2 px-2">
+        <ArrowLeft className="h-4 w-4" /> Back
+      </button>
+
+      <article className="card animate-fade-up space-y-6 p-5 sm:p-7">
+        <header className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <TrackChip track={question.track} />
+            <span className="text-xs text-muted">{question.topic}</span>
+            <span className="font-mono text-xs text-subtle">{question.id}</span>
+            <span className="ml-auto">
+              <StatusBadge status={status} />
+            </span>
+          </div>
+          <h1 className="text-xl font-semibold leading-relaxed tracking-tight">
+            <InlineMarkdown text={question.text} />
+          </h1>
+        </header>
+
+        <dl className="grid grid-cols-2 gap-2">
+          {meta.map((m) => (
+            <div key={m.label} className="flex items-start gap-2.5 rounded-xl bg-raised/70 px-3 py-2.5">
+              <m.icon className="mt-0.5 h-4 w-4 shrink-0 text-subtle" aria-hidden />
+              <div className="min-w-0">
+                <dt className="eyebrow">{m.label}</dt>
+                <dd className="text-sm font-medium">{m.value}</dd>
+              </div>
+            </div>
+          ))}
+        </dl>
+
+        {question.statusNote && (
+          <div className="flex gap-2.5 rounded-xl border border-warn/30 bg-warn-soft/60 p-3.5 text-sm text-warn-ink">
+            <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+            <p>
+              <span className="font-semibold">Grader note: </span>
+              {question.statusNote}
+            </p>
+          </div>
+        )}
+
+        <AttemptPanel
+          key={question.key}
+          question={question}
+          record={record}
+          onAttempt={onAttempt}
+          onRate={onRate}
+        />
+      </article>
+    </div>
+  );
+};
