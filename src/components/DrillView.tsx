@@ -6,6 +6,9 @@ import { getEffectiveStatus } from '../utils/queue';
 import { AttemptPanel } from './AttemptPanel';
 import { InlineMarkdown, Markdown } from './Markdown';
 import { EmptyState, StatusBadge, TrackChip } from './ui';
+import { IdeaOffer } from './IdeaOffer';
+import { cardForQuestion } from '../utils/cards';
+import type { CardIndexEntry } from '../content/types';
 
 interface Props {
   queue: Question[];
@@ -15,6 +18,7 @@ interface Props {
   onAttempt: (key: string, answerText: string) => Promise<void>;
   onRate: (key: string, rating: Rating, answerText: string) => Promise<void>;
   onSelectQuestion: (key: string) => void;
+  onReadIdea?: (cardId: string) => void;
 }
 
 /**
@@ -29,8 +33,11 @@ export const DrillView: React.FC<Props> = ({
   onAttempt,
   onRate,
   onSelectQuestion,
+  onReadIdea,
 }) => {
   const [cards, setCards] = useState<Question[]>(() => queue);
+  /** After a Missed/Shaky rating: a light offer to read the idea behind that question. */
+  const [offer, setOffer] = useState<{ card: CardIndexEntry; rating: Rating } | null>(null);
   const [index, setIndex] = useState(0);
   const [done, setDone] = useState<Record<string, Rating>>({});
 
@@ -38,6 +45,7 @@ export const DrillView: React.FC<Props> = ({
     setCards(queue);
     setIndex(0);
     setDone({});
+    setOffer(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionKey]);
 
@@ -118,6 +126,10 @@ export const DrillView: React.FC<Props> = ({
         </div>
       </div>
 
+      {offer && onReadIdea && (
+        <IdeaOffer card={offer.card} rating={offer.rating} onRead={() => onReadIdea(offer.card.id)} onDismiss={() => setOffer(null)} />
+      )}
+
       <article key={current.key} className="card animate-fade-up space-y-5 p-5 sm:p-7">
         <header className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -151,6 +163,8 @@ export const DrillView: React.FC<Props> = ({
           onRate={onRate}
           timed
           onRated={(rating) => {
+            const card = rating === 'got_it' ? undefined : cardForQuestion(current);
+            setOffer(card ? { card, rating } : null);
             setDone((d) => ({ ...d, [current.key]: rating }));
             setIndex((i) => i + 1);
           }}

@@ -1,0 +1,4354 @@
+{
+ "spring-ch01": {
+  "id": "spring-ch01",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 1 · Maven / pom",
+  "why": "Every Spring Boot project starts from a `pom.xml`. Knowing who picks versions and what each scope means saves hours of classpath errors.",
+  "idea": "The Boot **parent** manages versions, so you add starters without a `<version>`. The **scope** says when a jar is on the classpath: `compile` everywhere, `runtime` only when running, `provided` supplied by the server, `test` only in tests.",
+  "intro": "A library app's pom: the web starter plus the PostgreSQL driver.",
+  "frames": [
+   {
+    "title": "Build",
+    "caption": "Maven reads your pom, the parent fills in versions, and the jar is built.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "pom.xml",
+        "sub": "starters, no versions"
+       },
+       {
+        "who": "spring",
+        "label": "starter parent",
+        "sub": "picks matching versions"
+       },
+       {
+        "who": "spring",
+        "label": "Maven resolves jars",
+        "sub": "compile / runtime / test"
+       },
+       {
+        "who": "result",
+        "label": "library-app.jar"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Scopes",
+    "caption": "The driver is needed only when the app runs; your code talks to JDBC interfaces.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "artifact",
+       "scope",
+       "why"
+      ],
+      "rows": [
+       [
+        "starter-webmvc",
+        "compile",
+        "your code uses it"
+       ],
+       [
+        "postgresql",
+        "runtime",
+        "only loaded at run time"
+       ],
+       [
+        "starter-test",
+        "test",
+        "tests only"
+       ]
+      ],
+      "name": "dependencies",
+      "tones": "gyg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Don't pin versions the parent already manages; mixing versions causes odd runtime errors.",
+   "`provided` is for things the server gives you (a WAR on an external Tomcat). In a Boot jar you rarely need it.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 1 — Maven / pom",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 1 · Maven / pom|C1",
+   "Spring Boot|Concept checks — Ch 1 · Maven / pom|C2"
+  ]
+ },
+ "spring-ch02": {
+  "id": "spring-ch02",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 2 · First Spring Boot app",
+  "why": "The first app shows the whole loop: Boot starts a server, finds your controller and turns return values into JSON. Most early 404s come from one rule about packages.",
+  "idea": "`@SpringBootApplication` turns on configuration, auto-configuration and **component scanning from the main class's package down**. Anything outside that package tree is never found.",
+  "intro": "Main class `com.library.LibraryApp`, controller `com.library.web.BookController` with `@GetMapping(\"/books\")`.",
+  "frames": [
+   {
+    "title": "Request",
+    "caption": "Spring routes the request, calls your method and writes JSON for you.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "GET /books"
+       },
+       {
+        "who": "spring",
+        "label": "DispatcherServlet",
+        "sub": "finds @GetMapping"
+       },
+       {
+        "who": "you",
+        "label": "BookController.all()",
+        "sub": "returns List<Book>"
+       },
+       {
+        "who": "spring",
+        "label": "Jackson",
+        "sub": "list → JSON"
+       },
+       {
+        "who": "result",
+        "label": "200 + JSON"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Out of scan",
+    "caption": "A controller in `com.shelf.web` sits outside `com.library`, so it's never registered.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "GET /shelves"
+       },
+       {
+        "who": "spring",
+        "label": "DispatcherServlet",
+        "sub": "no handler found"
+       },
+       {
+        "who": "missing",
+        "label": "ShelfController",
+        "sub": "not scanned"
+       },
+       {
+        "who": "result",
+        "label": "404"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Keep the main class in the root package so scanning finds everything.",
+   "You don't write JSON code: the web starter brings Jackson and a message converter.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 2 — first Spring Boot app",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 2 · first Spring Boot app|C1",
+   "Spring Boot|Concept checks — Ch 2 · first Spring Boot app|C2"
+  ]
+ },
+ "spring-ch03": {
+  "id": "spring-ch03",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 3 · Beans / singleton",
+  "why": "Spring makes one instance of each bean by default and shares it with every request. Mutable fields in a bean become shared state between threads.",
+  "idea": "Default scope is **singleton**: one object per container. Many request threads call it at once, so keep beans **stateless** or protect shared state.",
+  "intro": "A `BookStats` service with a field `int lookups` that every request increments.",
+  "frames": [
+   {
+    "title": "Shared bean",
+    "caption": "Two requests on two threads get the same `BookStats` object.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "2 requests at once"
+       },
+       {
+        "who": "spring",
+        "label": "one BookStats bean",
+        "sub": "singleton scope"
+       },
+       {
+        "who": "missing",
+        "label": "lookups++",
+        "sub": "not thread-safe"
+       },
+       {
+        "who": "result",
+        "label": "counts can be lost"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Lost update",
+    "caption": "Both threads read 4, both write 5. One increment is lost.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "step",
+       "thread 1",
+       "thread 2",
+       "lookups"
+      ],
+      "rows": [
+       [
+        "read",
+        "4",
+        "4",
+        "4"
+       ],
+       [
+        "add 1",
+        "5",
+        "5",
+        "4"
+       ],
+       [
+        "write",
+        "5",
+        "5",
+        "5"
+       ]
+      ],
+      "tones": "..x"
+     },
+     {
+      "kind": "note",
+      "text": "expected **6**, got **5**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Keep request data in local variables or method parameters, not fields.",
+   "If you need a shared counter, use an `AtomicInteger` or the database.",
+   "Prototype scope gives a new object per lookup, but it is rarely the fix for shared state."
+  ],
+  "samples": [],
+  "leaf": "Chapter 3 — beans / singleton",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 3 · beans / singleton|C1",
+   "Spring Boot|Concept checks — Ch 3 · beans / singleton|C2"
+  ]
+ },
+ "spring-ch04": {
+  "id": "spring-ch04",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 4 · Dependency injection",
+  "why": "Dependency injection is how Spring hands your classes what they need. Interviewers check that you prefer constructors and know what happens with two candidates.",
+  "idea": "Ask for dependencies in the **constructor**. Spring finds a bean of that type and passes it in. With one constructor no `@Autowired` is needed; with two matching beans you must say which one.",
+  "intro": "`HoldService` needs a `BookRepository` and a `Notifier`. Two `Notifier` beans exist: email and SMS.",
+  "frames": [
+   {
+    "title": "Wiring",
+    "caption": "Spring creates the repository, then calls `HoldService`'s constructor with it.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "spring",
+        "label": "creates BookRepository"
+       },
+       {
+        "who": "spring",
+        "label": "calls new HoldService(repo, notifier)",
+        "sub": "constructor injection"
+       },
+       {
+        "who": "you",
+        "label": "HoldService",
+        "sub": "final fields, no @Autowired"
+       },
+       {
+        "who": "result",
+        "label": "ready bean"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Two candidates",
+    "caption": "Email and SMS both match `Notifier`, so Spring can't choose.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "spring",
+        "label": "finds 2 Notifier beans"
+       },
+       {
+        "who": "missing",
+        "label": "no @Primary / @Qualifier"
+       },
+       {
+        "who": "result",
+        "label": "startup fails"
+       }
+      ]
+     },
+     {
+      "kind": "code",
+      "text": "HoldService(BookRepository repo, @Qualifier(\"email\") Notifier n)"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Constructor injection lets fields be `final` and makes the class easy to test with plain `new`.",
+   "Two beans of one type: mark one `@Primary` or use `@Qualifier` at the injection point.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 4 — Dependency injection",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 4 · Dependency injection|C1",
+   "Spring Boot|Concept checks — Ch 4 · Dependency injection|C2"
+  ]
+ },
+ "spring-ch05": {
+  "id": "spring-ch05",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 5 · Configuration and profiles",
+  "why": "The same jar runs on your laptop, in tests and in production. Profiles and external config let each place set its own values without code changes.",
+  "idea": "Spring merges config from many places in a fixed order. `application-{profile}.properties` overrides `application.properties` when that profile is active, and environment variables override both.",
+  "intro": "`library.max-holds` is 3 by default, 10 in the `dev` profile.",
+  "frames": [
+   {
+    "title": "Sources",
+    "caption": "Later sources override earlier ones for the same key.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "spring",
+        "label": "application.properties",
+        "sub": "max-holds = 3"
+       },
+       {
+        "who": "spring",
+        "label": "application-dev.properties",
+        "sub": "max-holds = 10 (dev active)"
+       },
+       {
+        "who": "spring",
+        "label": "environment variable",
+        "sub": "wins if set"
+       },
+       {
+        "who": "you",
+        "label": "@ConfigurationProperties",
+        "sub": "typed LibraryProps"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Bound value",
+    "caption": "With `dev` active and no env var, the bean sees 10.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "source",
+       "value",
+       "used?"
+      ],
+      "rows": [
+       [
+        "application.properties",
+        "3",
+        "no"
+       ],
+       [
+        "application-dev.properties",
+        "10",
+        "yes"
+       ]
+      ],
+      "tones": "xg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Bind groups of settings with `@ConfigurationProperties` instead of many `@Value` fields.",
+   "Never commit real secrets in properties files; read them from the environment.",
+   "Env vars use relaxed names: `LIBRARY_MAXHOLDS` binds to `library.max-holds`."
+  ],
+  "samples": [],
+  "leaf": "Chapter 5 — Configuration and profiles",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 5 · Configuration and profiles|C1",
+   "Spring Boot|Concept checks — Ch 5 · Configuration and profiles|C2"
+  ]
+ },
+ "spring-ch06": {
+  "id": "spring-ch06",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 6 · How auto-configuration works",
+  "why": "Boot creates dozens of beans you never declared. Knowing the rules tells you how to override one and how to debug a missing one.",
+  "idea": "Each auto-configuration is guarded by **conditions**: a class on the classpath, a property, or **no bean of that type yet**. Define your own bean and the default backs off.",
+  "intro": "The library app defines its own `ObjectMapper` with a custom date format.",
+  "frames": [
+   {
+    "title": "Conditions",
+    "caption": "Boot checks each condition before creating its default.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "spring",
+        "label": "Jackson on classpath?",
+        "sub": "yes"
+       },
+       {
+        "who": "you",
+        "label": "your ObjectMapper bean"
+       },
+       {
+        "who": "spring",
+        "label": "@ConditionalOnMissingBean",
+        "sub": "default backs off"
+       },
+       {
+        "who": "result",
+        "label": "your mapper is used"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Class condition",
+    "caption": "No JDBC library on the classpath, so the DataSource default is skipped.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "spring",
+        "label": "DataSource auto-config"
+       },
+       {
+        "who": "spring",
+        "label": "@ConditionalOnClass(spring-jdbc)?",
+        "sub": "not on classpath"
+       },
+       {
+        "who": "result",
+        "label": "skipped, no DataSource bean"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Override by declaring your own bean, not by copying Boot's configuration class.",
+   "A missing bean usually means one of its conditions didn't match.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 6 — How auto-configuration works",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 6 · How auto-configuration works|C1",
+   "Spring Boot|Concept checks — Ch 6 · How auto-configuration works|C2"
+  ]
+ },
+ "spring-ch07": {
+  "id": "spring-ch07",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 7 · The bean lifecycle",
+  "why": "Some work must run once after a bean is ready, or before the app stops: warming a cache, closing a client. The lifecycle tells you where that code goes.",
+  "idea": "For a singleton: **construct → inject → `@PostConstruct` → in use → `@PreDestroy`** when the context closes.",
+  "intro": "A `CoverCache` bean loads popular book covers at start and flushes stats at shutdown.",
+  "frames": [
+   {
+    "title": "Start",
+    "caption": "Spring builds and wires the bean, then calls your init method.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "spring",
+        "label": "new CoverCache(...)"
+       },
+       {
+        "who": "spring",
+        "label": "inject dependencies"
+       },
+       {
+        "who": "you",
+        "label": "@PostConstruct warmUp()"
+       },
+       {
+        "who": "result",
+        "label": "bean in use"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Stop",
+    "caption": "When the application context closes, Spring calls the singleton's `@PreDestroy` method.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "spring",
+        "label": "context closing"
+       },
+       {
+        "who": "you",
+        "label": "@PreDestroy flush()"
+       },
+       {
+        "who": "result",
+        "label": "bean gone"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Don't use field-injected dependencies inside the constructor; they aren't set yet.",
+   "`@PreDestroy` runs only on a graceful shutdown.",
+   "Keep init and destroy methods short; they delay startup and shutdown."
+  ],
+  "samples": [],
+  "leaf": "Chapter 7 — The bean lifecycle",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 7 · The bean lifecycle|C1",
+   "Spring Boot|Concept checks — Ch 7 · The bean lifecycle|C2"
+  ]
+ },
+ "spring-ch08": {
+  "id": "spring-ch08",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 8 · How Spring handles requests",
+  "why": "Every web question builds on this path. If you can name each stop, you can explain 404s, 405s, 415s and where your code fits.",
+  "idea": "`DispatcherServlet` gets every request, asks **handler mappings** for a matching method, resolves its arguments, calls it, and writes the return value with a **message converter**. Errors go to exception resolvers.",
+  "intro": "`GET /books/7` in the library app, and the same path called with `DELETE` when only GET is mapped.",
+  "frames": [
+   {
+    "title": "Happy path",
+    "caption": "Spring does everything except the method body.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "GET /books/7"
+       },
+       {
+        "who": "spring",
+        "label": "DispatcherServlet → handler mapping"
+       },
+       {
+        "who": "spring",
+        "label": "argument resolvers",
+        "sub": "7 → long id"
+       },
+       {
+        "who": "you",
+        "label": "BookController.get(id)"
+       },
+       {
+        "who": "spring",
+        "label": "message converter",
+        "sub": "Book → JSON"
+       },
+       {
+        "who": "result",
+        "label": "200"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "No method match",
+    "caption": "The path exists but not for DELETE, so Spring answers by itself.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "DELETE /books/7"
+       },
+       {
+        "who": "spring",
+        "label": "handler mapping",
+        "sub": "path found, method not"
+       },
+       {
+        "who": "result",
+        "label": "405 Method Not Allowed"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "404 means no path matched; 405 means the path matched but not the HTTP method.",
+   "Content-Type and Accept mismatches (415, 406) are also answered by Spring.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 8 — How Spring handles requests",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 8 · How Spring handles requests|C1",
+   "Spring Boot|Concept checks — Ch 8 · How Spring handles requests|C2"
+  ]
+ },
+ "spring-ch09": {
+  "id": "spring-ch09",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 9 · Requests and responses",
+  "why": "Controllers read data from three places: the path, the query string and the body. Using the wrong annotation gives confusing 400s.",
+  "idea": "`@PathVariable` reads part of the path, `@RequestParam` reads the query string, `@RequestBody` reads JSON. Return a `ResponseEntity` when you need a specific status or headers.",
+  "intro": "`GET /books/7?format=short` and `POST /holds` that should return 201 with a `Location`.",
+  "frames": [
+   {
+    "title": "Reading",
+    "caption": "Spring pulls each value from the right place and converts types.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "GET /books/7?format=short"
+       },
+       {
+        "who": "spring",
+        "label": "@PathVariable id = 7"
+       },
+       {
+        "who": "spring",
+        "label": "@RequestParam format = short"
+       },
+       {
+        "who": "you",
+        "label": "get(id, format)"
+       },
+       {
+        "who": "result",
+        "label": "200 + JSON"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Creating",
+    "caption": "Return 201 and point to the new resource.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "POST /holds + JSON"
+       },
+       {
+        "who": "spring",
+        "label": "@RequestBody → HoldRequest"
+       },
+       {
+        "who": "you",
+        "label": "service.create(...)"
+       },
+       {
+        "who": "you",
+        "label": "ResponseEntity.created(uri)"
+       },
+       {
+        "who": "result",
+        "label": "201 + Location"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Required `@RequestParam` missing → Spring answers 400 for you.",
+   "`ResponseEntity` gives full control over status, headers and body.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 9 — Requests and responses",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 9 · Requests and responses|C1",
+   "Spring Boot|Concept checks — Ch 9 · Requests and responses|C2"
+  ]
+ },
+ "spring-ch10": {
+  "id": "spring-ch10",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 10 · Layers and DTOs",
+  "why": "Layers keep web code, rules and data access apart, so each is easy to change and test. DTOs stop internal fields from leaking out.",
+  "idea": "**Controller** handles HTTP, **service** holds the rules, **repository** talks to the database. Requests and responses use **DTOs**, not entities.",
+  "intro": "`GET /members/3` in the library app, where `Member` has a `passwordHash` field.",
+  "frames": [
+   {
+    "title": "Layers",
+    "caption": "Each layer does one job.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "GET /members/3"
+       },
+       {
+        "who": "you",
+        "label": "MemberController",
+        "sub": "HTTP only"
+       },
+       {
+        "who": "you",
+        "label": "MemberService",
+        "sub": "rules"
+       },
+       {
+        "who": "db",
+        "label": "MemberRepository → members"
+       },
+       {
+        "who": "you",
+        "label": "MemberResponse DTO",
+        "sub": "id, name only"
+       },
+       {
+        "who": "result",
+        "label": "200 + JSON"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Entity out",
+    "caption": "Returning the entity sends every field, including the hash.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "return member entity"
+       },
+       {
+        "who": "missing",
+        "label": "passwordHash in JSON"
+       },
+       {
+        "who": "result",
+        "label": "data leak"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Put rules like \"at most 3 holds\" in the service, not the controller.",
+   "Map entity → DTO explicitly; it also avoids lazy-loading surprises during JSON writing.",
+   "Request DTOs stop clients from setting fields they shouldn't (id, role)."
+  ],
+  "samples": [],
+  "leaf": "Chapter 10 — Layers and DTOs",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 10 · Layers and DTOs|C1",
+   "Spring Boot|Concept checks — Ch 10 · Layers and DTOs|C2"
+  ]
+ },
+ "spring-ch11": {
+  "id": "spring-ch11",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 11 · Updating and deleting",
+  "why": "Updates and deletes are where HTTP semantics matter: idempotency, the right status, and what to do when the item doesn't exist.",
+  "idea": "**PUT** replaces the resource and is idempotent; **PATCH** changes some fields. A successful update or delete with no body returns **204**; a missing id returns **404**.",
+  "intro": "`PUT /books/7` with a new title, sent twice by a retrying client.",
+  "frames": [
+   {
+    "title": "PUT",
+    "caption": "Same body twice → same final state.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "PUT /books/7 {title}"
+       },
+       {
+        "who": "spring",
+        "label": "@RequestBody → BookUpdate"
+       },
+       {
+        "who": "you",
+        "label": "service.replace(7, ...)"
+       },
+       {
+        "who": "result",
+        "label": "204 No Content"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Missing id",
+    "caption": "Your service decides the book doesn't exist; your handler maps it to 404.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "PUT /books/999"
+       },
+       {
+        "who": "you",
+        "label": "BookNotFoundException"
+       },
+       {
+        "who": "you",
+        "label": "@ExceptionHandler → 404"
+       },
+       {
+        "who": "result",
+        "label": "404"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "PUT twice must give the same result as once.",
+   "PATCH bodies need care: \"field missing\" and \"field set to null\" are different.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 11 — Updating and deleting",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 11 · Updating and deleting|C1",
+   "Spring Boot|Concept checks — Ch 11 · Updating and deleting|C2"
+  ]
+ },
+ "spring-ch12": {
+  "id": "spring-ch12",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 12 · Validating input",
+  "why": "Bad input should be rejected at the door with a clear 400, not deep in the service with a 500.",
+  "idea": "Put constraints (`@NotBlank`, `@Size`, `@Email`) on the request DTO and add **`@Valid`** to the parameter. Without `@Valid`, nothing is checked.",
+  "intro": "`POST /books` with an empty title.",
+  "frames": [
+   {
+    "title": "With @Valid",
+    "caption": "Spring validates after converting JSON and answers 400 itself.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "POST /books {title: \"\"}"
+       },
+       {
+        "who": "spring",
+        "label": "JSON → BookRequest"
+       },
+       {
+        "who": "spring",
+        "label": "@Valid → @NotBlank fails"
+       },
+       {
+        "who": "result",
+        "label": "400 Bad Request"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Without @Valid",
+    "caption": "The constraint is never run, so the empty title reaches your service.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "POST /books {title: \"\"}"
+       },
+       {
+        "who": "spring",
+        "label": "JSON → BookRequest"
+       },
+       {
+        "who": "missing",
+        "label": "no @Valid"
+       },
+       {
+        "who": "you",
+        "label": "service saves \"\""
+       },
+       {
+        "who": "result",
+        "label": "bad data stored"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Annotations on the DTO do nothing until something triggers validation.",
+   "Spring already turns validation failures into 400. Customise the body only if you need to.",
+   "Rules that need the database (\"title unique\") belong in the service or a constraint."
+  ],
+  "samples": [],
+  "leaf": "Chapter 12 — Validating input",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 12 · Validating input|C1",
+   "Spring Boot|Concept checks — Ch 12 · Validating input|C2"
+  ]
+ },
+ "spring-ch13": {
+  "id": "spring-ch13",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 13 · Handling errors",
+  "why": "Good errors tell the client what went wrong without leaking internals. One central place keeps them consistent.",
+  "idea": "Throw domain exceptions in the service; map them once in a **`@RestControllerAdvice`**. Spring already answers many errors (404 no route, 405, 415, 400 bad JSON); don't override those.",
+  "intro": "`BookNotFoundException` should become 404 everywhere.",
+  "frames": [
+   {
+    "title": "Your exception",
+    "caption": "You add one handler for the case Spring can't know about.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "GET /books/999"
+       },
+       {
+        "who": "you",
+        "label": "throw BookNotFoundException"
+       },
+       {
+        "who": "you",
+        "label": "@RestControllerAdvice → 404 ProblemDetail"
+       },
+       {
+        "who": "result",
+        "label": "404"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Spring's own",
+    "caption": "Wrong content type: Spring answers 415 without your code.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "POST /books, text/plain"
+       },
+       {
+        "who": "spring",
+        "label": "no converter for text/plain"
+       },
+       {
+        "who": "result",
+        "label": "415 Unsupported Media Type"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Throw specific exceptions from the service, so each maps to one status.",
+   "Return the same error body shape from every handler you write.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 13 — Handling errors",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 13 · Handling errors|C1",
+   "Spring Boot|Concept checks — Ch 13 · Handling errors|C2"
+  ]
+ },
+ "spring-ch14": {
+  "id": "spring-ch14",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 14 · Filters and interceptors",
+  "why": "Some logic must run for every request: logging, request ids, timing. Filters and interceptors are the two places for it, and they sit at different points.",
+  "idea": "A servlet **Filter** wraps the whole request, before `DispatcherServlet`. A **HandlerInterceptor** runs inside Spring MVC, around the controller call.",
+  "intro": "Add an `X-Request-Id` header to every response, and time each controller method.",
+  "frames": [
+   {
+    "title": "Order",
+    "caption": "The filter runs first; the interceptor runs inside Spring MVC.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "GET /books"
+       },
+       {
+        "who": "you",
+        "label": "Filter",
+        "sub": "request id, every request"
+       },
+       {
+        "who": "spring",
+        "label": "DispatcherServlet"
+       },
+       {
+        "who": "you",
+        "label": "Interceptor preHandle",
+        "sub": "inside Spring MVC"
+       },
+       {
+        "who": "you",
+        "label": "BookController"
+       },
+       {
+        "who": "result",
+        "label": "response"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Pick one",
+    "caption": "Use the one that sees what you need.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "need",
+       "use"
+      ],
+      "rows": [
+       [
+        "every request, even static files",
+        "Filter"
+       ],
+       [
+        "request body as an object",
+        "neither: controller"
+       ]
+      ],
+      "tones": "gy"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Filters see requests Spring MVC never routes (errors, static files).",
+   "Interceptors can't change the request body easily; filters can wrap it.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 14 — Filters and interceptors",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 14 · Filters and interceptors|C1",
+   "Spring Boot|Concept checks — Ch 14 · Filters and interceptors|C2"
+  ]
+ },
+ "spring-ch15": {
+  "id": "spring-ch15",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 15 · Plain SQL with JdbcClient",
+  "why": "Sometimes plain SQL is the clearest tool. `JdbcClient` makes it short, but you still must bind values safely.",
+  "idea": "Write the SQL with **named parameters** and bind values with `.param(...)`. Map rows to a record with `.query(Book.class)` and pick `.list()`, `.single()` or `.optional()`.",
+  "intro": "Find books by author with `JdbcClient`.",
+  "frames": [
+   {
+    "title": "Query",
+    "caption": "Values travel as bind parameters, never pasted into the SQL text.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "sql(... where author = :author)"
+       },
+       {
+        "who": "you",
+        "label": ".param(\"author\", a)"
+       },
+       {
+        "who": "spring",
+        "label": "JdbcClient → PreparedStatement"
+       },
+       {
+        "who": "db",
+        "label": "books"
+       },
+       {
+        "who": "result",
+        "label": "List<Book>"
+       }
+      ]
+     },
+     {
+      "kind": "code",
+      "text": "jdbc.sql(\"select id, title from books where author = :author\")\n    .param(\"author\", author)\n    .query(Book.class).list();"
+     }
+    ]
+   },
+   {
+    "title": "Concatenated",
+    "caption": "Pasting input into SQL lets a crafted value change the query.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "missing",
+        "label": "\"... author = '\" + a + \"'\""
+       },
+       {
+        "who": "db",
+        "label": "runs attacker SQL"
+       },
+       {
+        "who": "result",
+        "label": "SQL injection"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Always bind values; never build SQL with string concatenation.",
+   "`.optional()` for zero-or-one rows avoids handling exceptions for \"not found\".",
+   "Spring Boot auto-configures `JdbcClient` when a `DataSource` exists."
+  ],
+  "samples": [],
+  "leaf": "Chapter 15 — Plain SQL with JdbcClient",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 15 · Plain SQL with JdbcClient|C1",
+   "Spring Boot|Concept checks — Ch 15 · Plain SQL with JdbcClient|C2"
+  ]
+ },
+ "spring-ch16": {
+  "id": "spring-ch16",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 16 · JPA entities",
+  "why": "Entities map Java classes to tables. A few rules decide whether Hibernate can create, load and track them.",
+  "idea": "An `@Entity` needs an **`@Id`** and a **no-arg constructor** (it may be protected). With `IDENTITY` ids, the database assigns the id when the row is inserted.",
+  "intro": "A `Book` entity mapped to the `books` table.",
+  "frames": [
+   {
+    "title": "Mapping",
+    "caption": "Hibernate reads the annotations and builds SQL for you.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "@Entity Book",
+        "sub": "@Id, @GeneratedValue(IDENTITY)"
+       },
+       {
+        "who": "spring",
+        "label": "Hibernate mapping"
+       },
+       {
+        "who": "db",
+        "label": "books (id, title, author)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Saving",
+    "caption": "The id is null before saving and set after the insert.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "moment",
+       "book.getId()"
+      ],
+      "rows": [
+       [
+        "new Book(...)",
+        "null"
+       ],
+       [
+        "after save()",
+        "42"
+       ]
+      ],
+      "tones": "yg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Don't base `equals`/`hashCode` on a generated id that is null before saving.",
+   "Keep entities out of your API; map to DTOs.",
+   "Column names follow snake_case by default in Boot (`publishedOn` → `published_on`)."
+  ],
+  "samples": [],
+  "leaf": "Chapter 16 — JPA entities",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 16 · JPA entities|C1",
+   "Spring Boot|Concept checks — Ch 16 · JPA entities|C2"
+  ]
+ },
+ "spring-ch17": {
+  "id": "spring-ch17",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 17 · Repositories and query methods",
+  "why": "Spring Data writes most queries for you from method names. Knowing the rules avoids hand-written SQL and startup surprises.",
+  "idea": "Extend `JpaRepository<Book, Long>` for CRUD. Add methods like `findByAuthor` and Spring Data **derives** the query from the name, checking it at startup.",
+  "intro": "Find a library's books by author, newest first.",
+  "frames": [
+   {
+    "title": "Derived query",
+    "caption": "Spring Data parses the name and builds the JPQL.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "findByAuthorOrderByYearDesc(a)"
+       },
+       {
+        "who": "spring",
+        "label": "parse method name"
+       },
+       {
+        "who": "spring",
+        "label": "JPQL: where author = ?1 order by year desc"
+       },
+       {
+        "who": "db",
+        "label": "books"
+       },
+       {
+        "who": "result",
+        "label": "List<Book>"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Typo",
+    "caption": "A property that doesn't exist fails when the app starts.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "findByAuther(a)"
+       },
+       {
+        "who": "missing",
+        "label": "no property \"auther\""
+       },
+       {
+        "who": "result",
+        "label": "startup fails"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Long names are a sign to switch to `@Query`.",
+   "Return `Optional<Book>` for single results that may be missing.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 17 — Repositories and query methods",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 17 · Repositories and query methods|C1",
+   "Spring Boot|Concept checks — Ch 17 · Repositories and query methods|C2"
+  ]
+ },
+ "spring-ch18": {
+  "id": "spring-ch18",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 18 · Pagination and sorting",
+  "why": "Lists grow. Returning everything is slow and heavy; pages keep responses small and predictable.",
+  "idea": "Accept a `Pageable` in the controller; Spring fills it from `page`, `size` and `sort` query parameters. Pass it to the repository and it adds LIMIT, OFFSET and ORDER BY.",
+  "intro": "Show the catalogue 20 books at a time, sorted by title.",
+  "frames": [
+   {
+    "title": "Request",
+    "caption": "Spring builds the `Pageable` from query parameters.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "GET /books?page=1&size=20&sort=title"
+       },
+       {
+        "who": "spring",
+        "label": "Pageable(1, 20, title)"
+       },
+       {
+        "who": "you",
+        "label": "repo.findAll(pageable)"
+       },
+       {
+        "who": "db",
+        "label": "ORDER BY title LIMIT 20 OFFSET …"
+       },
+       {
+        "who": "result",
+        "label": "one page of 20 books"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Tie-breaker",
+    "caption": "Two books share a title; adding `id` keeps their order fixed.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "title",
+       "id"
+      ],
+      "rows": [
+       [
+        "Dune",
+        "4"
+       ],
+       [
+        "Dune",
+        "9"
+       ],
+       [
+        "Emma",
+        "2"
+       ]
+      ],
+      "name": "books",
+      "tones": "yyg"
+     },
+     {
+      "kind": "note",
+      "text": "sort=title,asc&sort=id,asc"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Sort by a unique column too, so equal values can't swap between pages.",
+   "Return the page details the client needs to show a Next button.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 18 — Pagination and sorting",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 18 · Pagination and sorting|C1",
+   "Spring Boot|Concept checks — Ch 18 · Pagination and sorting|C2"
+  ]
+ },
+ "spring-ch19": {
+  "id": "spring-ch19",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 19 · Projections and aggregations",
+  "why": "Loading whole entities to show two fields, or counting in Java, wastes memory and time. Projections and aggregate queries ask the database for exactly what you need.",
+  "idea": "Use a **projection** (an interface or record with just the needed getters) and let the database do **GROUP BY** counting.",
+  "intro": "Show book titles only, and count books per author.",
+  "frames": [
+   {
+    "title": "Projection",
+    "caption": "Only the selected columns come back.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "List<BookTitle> findByAuthor(a)"
+       },
+       {
+        "who": "spring",
+        "label": "select title only"
+       },
+       {
+        "who": "db",
+        "label": "books"
+       },
+       {
+        "who": "result",
+        "label": "titles"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Count in SQL",
+    "caption": "One row per author instead of loading every book.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "author",
+       "books"
+      ],
+      "rows": [
+       [
+        "Le Guin",
+        "4"
+       ],
+       [
+        "Pratchett",
+        "7"
+       ]
+      ],
+      "name": "result",
+      "tones": "gg"
+     },
+     {
+      "kind": "code",
+      "text": "@Query(\"select b.author as author, count(b) as books from Book b group by b.author\")"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Closed interface projections select only their columns.",
+   "Aggregate in the query, not by streaming all rows into Java.",
+   "Projections are read-only: don't try to save them."
+  ],
+  "samples": [],
+  "leaf": "Chapter 19 — Projections and aggregations",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 19 · Projections and aggregations|C1",
+   "Spring Boot|Concept checks — Ch 19 · Projections and aggregations|C2"
+  ]
+ },
+ "spring-ch20": {
+  "id": "spring-ch20",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 20 · Entity relationships",
+  "why": "Relationships decide foreign keys, joins and what gets loaded. Getting the owning side wrong means updates that never reach the database.",
+  "idea": "`@ManyToOne` is the **owning side**: it holds the foreign key. `@OneToMany(mappedBy = ...)` is the inverse side and only mirrors it.",
+  "intro": "Each `Hold` belongs to one `Member`; a member has many holds.",
+  "frames": [
+   {
+    "title": "Tables",
+    "caption": "The foreign key lives on `holds`.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "id",
+       "name"
+      ],
+      "rows": [
+       [
+        "1",
+        "Mina"
+       ]
+      ],
+      "name": "members",
+      "tones": "g"
+     },
+     {
+      "kind": "table",
+      "cols": [
+       "id",
+       "member_id",
+       "book"
+      ],
+      "rows": [
+       [
+        "10",
+        "1",
+        "Dune"
+       ],
+       [
+        "11",
+        "1",
+        "Emma"
+       ]
+      ],
+      "name": "holds",
+      "tones": "gg"
+     }
+    ]
+   },
+   {
+    "title": "Mapping",
+    "caption": "Set the owning side, or the foreign key isn't written.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "hold.setMember(mina)",
+        "sub": "owning side"
+       },
+       {
+        "who": "you",
+        "label": "mina.getHolds().add(hold)",
+        "sub": "keep both sides in sync"
+       },
+       {
+        "who": "db",
+        "label": "holds.member_id = 1"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Changing only the inverse side (`mappedBy`) does not change the foreign key.",
+   "Add a helper like `member.addHold(h)` that sets both sides.",
+   "Avoid `toString`/JSON that walks both sides forever."
+  ],
+  "samples": [],
+  "leaf": "Chapter 20 — Entity relationships",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 20 · Entity relationships|C1",
+   "Spring Boot|Concept checks — Ch 20 · Entity relationships|C2"
+  ]
+ },
+ "spring-ch21": {
+  "id": "spring-ch21",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 21 · Cascading and transactions",
+  "why": "Saving or deleting a parent together with its children is what cascading is for. It works inside a transaction.",
+  "idea": "A **cascade** passes an operation from the parent to its children: `PERSIST` for saving, `REMOVE` for deleting, `ALL` for everything. The SQL runs when the transaction flushes or commits.",
+  "intro": "A new member signs up with two holds in one request.",
+  "frames": [
+   {
+    "title": "Cascade",
+    "caption": "Persisting the member also persists its holds.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "@Transactional register()"
+       },
+       {
+        "who": "you",
+        "label": "persist(member with 2 holds)"
+       },
+       {
+        "who": "spring",
+        "label": "cascade PERSIST"
+       },
+       {
+        "who": "db",
+        "label": "insert member + 2 holds"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Cascade remove",
+    "caption": "Deleting the member deletes its holds first.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "delete(member)"
+       },
+       {
+        "who": "spring",
+        "label": "cascade REMOVE"
+       },
+       {
+        "who": "db",
+        "label": "delete 2 holds, then member"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Don't cascade REMOVE from a child to its parent.",
+   "Without a transaction, lazy collections and cascades fail or do nothing.",
+   "Set both sides of the relationship before saving."
+  ],
+  "samples": [],
+  "leaf": "Chapter 21 — Cascading and transactions",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 21 · Cascading and transactions|C1",
+   "Spring Boot|Concept checks — Ch 21 · Cascading and transactions|C2"
+  ]
+ },
+ "spring-ch22": {
+  "id": "spring-ch22",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 22 · The persistence context",
+  "why": "Inside a transaction, JPA tracks the entities you loaded. That explains updates without `save()`, and why changes made after the transaction are lost.",
+  "idea": "The **persistence context** holds managed entities. Change a managed entity and **dirty checking** writes an UPDATE at flush or commit. Once the transaction ends, nothing flushes your changes any more; when the persistence context closes, entities are **detached**.",
+  "intro": "Rename book 7 inside a `@Transactional` service method (with `spring.jpa.open-in-view=false`, as most teams set it).",
+  "frames": [
+   {
+    "title": "Dirty checking",
+    "caption": "No `save()` call, but the change is still written.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "@Transactional rename(7, t)"
+       },
+       {
+        "who": "db",
+        "label": "select book 7"
+       },
+       {
+        "who": "you",
+        "label": "book.setTitle(t)"
+       },
+       {
+        "who": "spring",
+        "label": "flush: compare with snapshot"
+       },
+       {
+        "who": "db",
+        "label": "update books set title = ..."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Detached",
+    "caption": "After the transaction, changing the object writes nothing: no transaction is left to flush it.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "service returns book (tx ends)"
+       },
+       {
+        "who": "you",
+        "label": "controller: book.setTitle(...)"
+       },
+       {
+        "who": "missing",
+        "label": "not managed any more"
+       },
+       {
+        "who": "result",
+        "label": "no UPDATE"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Changes to managed entities are saved even if you didn't mean to; copy to DTOs before editing for display.",
+   "Changes made after the transaction has committed are never written.",
+   "Use `readOnly = true` for read-only work."
+  ],
+  "samples": [],
+  "leaf": "Chapter 22 — The persistence context",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 22 · The persistence context|C1",
+   "Spring Boot|Concept checks — Ch 22 · The persistence context|C2"
+  ]
+ },
+ "spring-ch23": {
+  "id": "spring-ch23",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 23 · Fetching and the N+1 problem",
+  "why": "N+1 is the most common JPA performance bug: one query for the list, then one more for every row.",
+  "idea": "Lazy associations load **when touched**. Touching them in a loop runs one query per row. Fetch what you need up front with **`JOIN FETCH`** or `@EntityGraph`.",
+  "intro": "List 20 members with their holds.",
+  "frames": [
+   {
+    "title": "N+1",
+    "caption": "1 query for members, then 20 for holds.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "db",
+        "label": "select members (1)"
+       },
+       {
+        "who": "you",
+        "label": "for each: m.getHolds()"
+       },
+       {
+        "who": "missing",
+        "label": "select holds × 20"
+       },
+       {
+        "who": "result",
+        "label": "21 queries"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Fetch join",
+    "caption": "One query loads both.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "@Query: join fetch m.holds"
+       },
+       {
+        "who": "db",
+        "label": "select members + holds (1)"
+       },
+       {
+        "who": "result",
+        "label": "1 query"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Turn on SQL logging in development and count the queries.",
+   "Making everything EAGER moves the problem, it doesn't fix it.",
+   "Fetch-joining a collection with pagination needs care."
+  ],
+  "samples": [],
+  "leaf": "Chapter 23 — Fetching and the N+1 problem",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 23 · Fetching and the N+1 problem|C1",
+   "Spring Boot|Concept checks — Ch 23 · Fetching and the N+1 problem|C2"
+  ]
+ },
+ "spring-ch24": {
+  "id": "spring-ch24",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 24 · Spring Security basics",
+  "why": "Adding Spring Security changes every endpoint at once. Knowing its defaults avoids panic, and knowing 401 vs 403 is a classic question.",
+  "idea": "Adding the starter **locks everything** behind login by default. You open and close paths with a `SecurityFilterChain` bean. **401** = not logged in; **403** = logged in but not allowed.",
+  "intro": "The library app after adding `spring-boot-starter-security`.",
+  "frames": [
+   {
+    "title": "Default",
+    "caption": "Spring Security's filters check every request before your controller.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "GET /books (no login)"
+       },
+       {
+        "who": "spring",
+        "label": "security filter chain"
+       },
+       {
+        "who": "spring",
+        "label": "not authenticated"
+       },
+       {
+        "who": "result",
+        "label": "401"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Your rules",
+    "caption": "You declare which paths are public.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "SecurityFilterChain bean"
+       },
+       {
+        "who": "spring",
+        "label": "/books/** permitAll"
+       },
+       {
+        "who": "spring",
+        "label": "/admin/** hasRole LIBRARIAN"
+       },
+       {
+        "who": "result",
+        "label": "rules applied"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "401 means \"who are you?\"; 403 means \"I know you, and no\".",
+   "Rules are checked in order; the first match wins.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 24 — Spring Security basics",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 24 · Spring Security basics|C1",
+   "Spring Boot|Concept checks — Ch 24 · Spring Security basics|C2"
+  ]
+ },
+ "spring-ch25": {
+  "id": "spring-ch25",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 25 · Users from the database",
+  "why": "Real apps keep users in a table. Spring Security needs one bean to load them and one to check passwords.",
+  "idea": "Implement **`UserDetailsService.loadUserByUsername`** to read the user, and register a **`PasswordEncoder`** (BCrypt). Store only password hashes.",
+  "intro": "Library members log in with email and password.",
+  "frames": [
+   {
+    "title": "Login",
+    "caption": "Spring Security calls your service and compares the hash for you.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "login mina@lib.test"
+       },
+       {
+        "who": "you",
+        "label": "UserDetailsService",
+        "sub": "load from members"
+       },
+       {
+        "who": "db",
+        "label": "members"
+       },
+       {
+        "who": "spring",
+        "label": "PasswordEncoder.matches"
+       },
+       {
+        "who": "result",
+        "label": "authenticated"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Stored",
+    "caption": "Only the hash is stored.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "email",
+       "password_hash"
+      ],
+      "rows": [
+       [
+        "mina@lib.test",
+        "$2a$10$…"
+       ]
+      ],
+      "name": "members",
+      "tones": "g"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Never store or log plain passwords.",
+   "Throw `UsernameNotFoundException` for unknown users; don't say which part was wrong.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 25 — Users from the database",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 25 · Users from the database|C1",
+   "Spring Boot|Concept checks — Ch 25 · Users from the database|C2"
+  ]
+ },
+ "spring-ch26": {
+  "id": "spring-ch26",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 26 · JWT fundamentals",
+  "why": "JWTs are everywhere in APIs. Knowing what is secret and what isn't stops dangerous designs.",
+  "idea": "A JWT is `header.payload.signature`. The payload is **Base64URL-encoded, not encrypted**: anyone can read it. The **signature** proves it wasn't changed. `exp` sets when it stops working.",
+  "intro": "A token for member Mina with role MEMBER.",
+  "frames": [
+   {
+    "title": "Parts",
+    "caption": "Readable header and payload, plus a signature only the server can make.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "part",
+       "holds",
+       "secret?"
+      ],
+      "rows": [
+       [
+        "header",
+        "alg: HS256",
+        "no"
+       ],
+       [
+        "payload",
+        "sub: mina, role: MEMBER, exp",
+        "no"
+       ],
+       [
+        "signature",
+        "HMAC of both",
+        "key is secret"
+       ]
+      ],
+      "tones": ".yg"
+     }
+    ]
+   },
+   {
+    "title": "Tampered",
+    "caption": "Changing the payload breaks the signature.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "role: LIBRARIAN (edited)"
+       },
+       {
+        "who": "spring",
+        "label": "verify signature"
+       },
+       {
+        "who": "missing",
+        "label": "signature mismatch"
+       },
+       {
+        "who": "result",
+        "label": "401"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Never put secrets in the payload.",
+   "Always verify the signature and `exp`.",
+   "Keep the signing key out of the code."
+  ],
+  "samples": [],
+  "leaf": "Chapter 26 — JWT fundamentals",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 26 · JWT fundamentals|C1",
+   "Spring Boot|Concept checks — Ch 26 · JWT fundamentals|C2"
+  ]
+ },
+ "spring-ch27": {
+  "id": "spring-ch27",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 27 · JWT login and the JWT filter",
+  "why": "This is where JWT meets Spring Security: one endpoint issues tokens, one filter reads them on every request.",
+  "idea": "`POST /auth/login` checks the password and returns a token. A **`OncePerRequestFilter`** reads `Authorization: Bearer …`, verifies it, and puts the user in the **`SecurityContextHolder`**.",
+  "intro": "Mina logs in, then calls `GET /holds` with her token.",
+  "frames": [
+   {
+    "title": "Login",
+    "caption": "Spring authenticates; you issue the token.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "POST /auth/login"
+       },
+       {
+        "who": "spring",
+        "label": "AuthenticationManager"
+       },
+       {
+        "who": "you",
+        "label": "JwtService.issue(mina)"
+       },
+       {
+        "who": "result",
+        "label": "200 {token}"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Each request",
+    "caption": "Your filter turns the token into an authenticated user.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "GET /holds + Bearer"
+       },
+       {
+        "who": "you",
+        "label": "JwtFilter: verify"
+       },
+       {
+        "who": "you",
+        "label": "SecurityContextHolder.set(...)"
+       },
+       {
+        "who": "spring",
+        "label": "authorization rules"
+       },
+       {
+        "who": "you",
+        "label": "HoldController"
+       },
+       {
+        "who": "result",
+        "label": "200"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Register the filter before Spring Security's authentication filter.",
+   "On a bad token, don't throw from the filter; leave the context empty and let security answer 401.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 27 — JWT login and the JWT filter",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 27 · JWT login and the JWT filter|C1",
+   "Spring Boot|Concept checks — Ch 27 · JWT login and the JWT filter|C2"
+  ]
+ },
+ "spring-ch28": {
+  "id": "spring-ch28",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 28 · Roles and authorities",
+  "why": "Roles decide who can do what. Small naming rules (`ROLE_`) and rule order cause most access bugs.",
+  "idea": "`hasRole(\"LIBRARIAN\")` checks the authority **`ROLE_LIBRARIAN`**; `hasAuthority` checks the exact string. URL rules are checked **in order** and the first match wins.",
+  "intro": "Only librarians may add books; anyone may browse.",
+  "frames": [
+   {
+    "title": "Rules",
+    "caption": "Specific rules first, general rules last.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "spring",
+        "label": "GET /books/** → permitAll"
+       },
+       {
+        "who": "spring",
+        "label": "POST /books → hasRole LIBRARIAN"
+       },
+       {
+        "who": "spring",
+        "label": "anyRequest → authenticated"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Check",
+    "caption": "Mina has `ROLE_MEMBER`, so adding a book is forbidden.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "POST /books (Mina)"
+       },
+       {
+        "who": "spring",
+        "label": "needs ROLE_LIBRARIAN"
+       },
+       {
+        "who": "result",
+        "label": "403"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Put broad rules like `/**` last.",
+   "Keep roles in one place; don't hard-code strings everywhere.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 28 — Roles and authorities",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 28 · Roles and authorities|C1",
+   "Spring Boot|Concept checks — Ch 28 · Roles and authorities|C2"
+  ]
+ },
+ "spring-ch29": {
+  "id": "spring-ch29",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 29 · Method security",
+  "why": "Some rules depend on the method or the data, not the URL. Method security puts the rule next to the code it protects.",
+  "idea": "Turn it on with **`@EnableMethodSecurity`**, then use `@PreAuthorize(\"hasRole('LIBRARIAN')\")`. It works through a **proxy**, so calls from inside the same class skip it.",
+  "intro": "Only librarians may cancel any hold.",
+  "frames": [
+   {
+    "title": "Through the proxy",
+    "caption": "The check runs before your method.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "controller → holdService.cancel(55)"
+       },
+       {
+        "who": "spring",
+        "label": "proxy: @PreAuthorize"
+       },
+       {
+        "who": "you",
+        "label": "cancel(55)"
+       },
+       {
+        "who": "result",
+        "label": "done or 403"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Self-call",
+    "caption": "`this.cancel(...)` inside the service bypasses the proxy.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "holdService.cleanup()"
+       },
+       {
+        "who": "missing",
+        "label": "this.cancel(55)",
+        "sub": "no proxy, no check"
+       },
+       {
+        "who": "result",
+        "label": "runs unchecked"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Without `@EnableMethodSecurity`, the annotations do nothing.",
+   "Move secured methods to another bean if you need to call them internally.",
+   "Use URL rules for broad areas, method rules for fine-grained ones."
+  ],
+  "samples": [],
+  "leaf": "Chapter 29 — Method security",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 29 · Method security|C1",
+   "Spring Boot|Concept checks — Ch 29 · Method security|C2"
+  ]
+ },
+ "spring-ch30": {
+  "id": "spring-ch30",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 30 · Access and refresh tokens",
+  "why": "Long-lived tokens are dangerous if stolen; short ones annoy users. Access and refresh tokens give both safety and comfort.",
+  "idea": "Issue a **short access token** (minutes) for API calls and a **longer refresh token** (days) to get new access tokens. Store refresh tokens server-side so you can revoke and **rotate** them.",
+  "intro": "Mina's app keeps her logged in for a week.",
+  "frames": [
+   {
+    "title": "Tokens",
+    "caption": "Each token has one job.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "token",
+       "lives",
+       "stored on server?"
+      ],
+      "rows": [
+       [
+        "access",
+        "15 min",
+        "no"
+       ],
+       [
+        "refresh",
+        "7 days",
+        "yes (hashed)"
+       ]
+      ],
+      "tones": "gy"
+     }
+    ]
+   },
+   {
+    "title": "Refresh",
+    "caption": "Old refresh token in, new pair out; the old one is revoked.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "POST /auth/refresh"
+       },
+       {
+        "who": "you",
+        "label": "check stored token"
+       },
+       {
+        "who": "you",
+        "label": "rotate: revoke old, issue new"
+       },
+       {
+        "who": "result",
+        "label": "new access + refresh"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Access tokens aren't checked against the database, so keep them short.",
+   "Detect reuse of a revoked refresh token and log the user out everywhere.",
+   "Store only a hash of refresh tokens."
+  ],
+  "samples": [],
+  "leaf": "Chapter 30 — Access and refresh tokens",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 30 · Access and refresh tokens|C1",
+   "Spring Boot|Concept checks — Ch 30 · Access and refresh tokens|C2"
+  ]
+ },
+ "spring-ch31": {
+  "id": "spring-ch31",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 31 · Security errors",
+  "why": "Security errors happen in filters, before controllers. That's why your normal error handlers don't see them.",
+  "idea": "**`AuthenticationEntryPoint`** writes the 401 when no one is logged in. **`AccessDeniedHandler`** writes the 403. Both run in the security filter chain, outside `@RestControllerAdvice`.",
+  "intro": "Return the same JSON error shape for 401 and 403 as the rest of the library API.",
+  "frames": [
+   {
+    "title": "401",
+    "caption": "No token: the entry point answers.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "GET /holds (no token)"
+       },
+       {
+        "who": "spring",
+        "label": "security filter chain"
+       },
+       {
+        "who": "you",
+        "label": "AuthenticationEntryPoint",
+        "sub": "ProblemDetail"
+       },
+       {
+        "who": "result",
+        "label": "401"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "403",
+    "caption": "Token but wrong role: the access-denied handler answers.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "POST /books (member)"
+       },
+       {
+        "who": "spring",
+        "label": "authorization fails"
+       },
+       {
+        "who": "you",
+        "label": "AccessDeniedHandler"
+       },
+       {
+        "who": "result",
+        "label": "403"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "`@ExceptionHandler` won't catch failures from URL rules.",
+   "Don't reveal why a token failed in detail.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 31 — Security errors",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 31 · Security errors|C1",
+   "Spring Boot|Concept checks — Ch 31 · Security errors|C2"
+  ]
+ },
+ "spring-ch32": {
+  "id": "spring-ch32",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 32 · Caching",
+  "why": "Some data is read far more than it changes. A cache in front of the service saves database trips, as long as it's cleared when data changes.",
+  "idea": "Turn on caching with `@EnableCaching`; `@Cacheable(\"books\")` stores results by argument. Use `@CacheEvict` or `@CachePut` on updates. Like other annotations, it works through a **proxy**.",
+  "intro": "Cache `findBook(id)`; clear it when a title changes.",
+  "frames": [
+   {
+    "title": "Hit",
+    "caption": "The second call with the same id never reaches the method.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "findBook(7) twice"
+       },
+       {
+        "who": "spring",
+        "label": "cache proxy",
+        "sub": "miss, then hit"
+       },
+       {
+        "who": "you",
+        "label": "findBook runs once"
+       },
+       {
+        "who": "db",
+        "label": "1 select"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Stale",
+    "caption": "After an update the cache still has the old title unless you evict.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "updateTitle(7)"
+       },
+       {
+        "who": "missing",
+        "label": "no @CacheEvict"
+       },
+       {
+        "who": "result",
+        "label": "old title served"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Every write path needs a matching evict or put.",
+   "Self-calls skip the cache proxy.",
+   "Cache DTOs or immutable values, not managed entities."
+  ],
+  "samples": [],
+  "leaf": "Chapter 32 — Caching",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 32 · Caching|C1",
+   "Spring Boot|Concept checks — Ch 32 · Caching|C2"
+  ]
+ },
+ "spring-ch33": {
+  "id": "spring-ch33",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 33 · Transactions and locking",
+  "why": "Two people grab the last copy at once. Transactions alone don't stop both from succeeding; locking does.",
+  "idea": "**Optimistic**: a `@Version` column makes the second save fail if someone changed the row. **Pessimistic**: `@Lock(PESSIMISTIC_WRITE)` runs `SELECT … FOR UPDATE` so others wait.",
+  "intro": "Two members place a hold on the last copy of a book.",
+  "frames": [
+   {
+    "title": "Optimistic",
+    "caption": "Both read version 4; the first save wins and bumps it to 5.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "step",
+       "member A",
+       "member B"
+      ],
+      "rows": [
+       [
+        "read",
+        "v4",
+        "v4"
+       ],
+       [
+        "save",
+        "ok → v5",
+        "fails (still v4)"
+       ]
+      ],
+      "tones": ".y"
+     }
+    ]
+   },
+   {
+    "title": "Pessimistic",
+    "caption": "B waits until A commits, then sees no copies left.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "A: find … for update"
+       },
+       {
+        "who": "db",
+        "label": "row locked"
+       },
+       {
+        "who": "you",
+        "label": "B: waits"
+       },
+       {
+        "who": "result",
+        "label": "B sees 0 copies"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Catch an optimistic failure and retry or report 409.",
+   "Pessimistic locks must be held briefly, inside a transaction.",
+   "Keep the transaction short so locks are released quickly."
+  ],
+  "samples": [],
+  "leaf": "Chapter 33 — Transactions and locking",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 33 · Transactions and locking|C1",
+   "Spring Boot|Concept checks — Ch 33 · Transactions and locking|C2"
+  ]
+ },
+ "spring-ch34": {
+  "id": "spring-ch34",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 34 · AOP",
+  "why": "Transactions, caching and method security all use the same trick: a proxy around your bean. AOP explains why they sometimes silently don't apply.",
+  "idea": "An **aspect** adds behaviour around methods. Spring wraps your bean in a **proxy**; calls through the proxy run the advice, then `proceed()` runs your method. Calls inside the same object skip the proxy.",
+  "intro": "Time every public method of `HoldService`.",
+  "frames": [
+   {
+    "title": "Around advice",
+    "caption": "The proxy runs your timing code around the real call.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "controller → holdService.place()"
+       },
+       {
+        "who": "spring",
+        "label": "proxy"
+       },
+       {
+        "who": "you",
+        "label": "@Around: start timer"
+       },
+       {
+        "who": "you",
+        "label": "joinPoint.proceed()"
+       },
+       {
+        "who": "you",
+        "label": "stop timer"
+       },
+       {
+        "who": "result",
+        "label": "result returned"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Self-call",
+    "caption": "`this.validate()` inside `place()` is not timed.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "place() → this.validate()"
+       },
+       {
+        "who": "missing",
+        "label": "no proxy"
+       },
+       {
+        "who": "result",
+        "label": "advice skipped"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Forgetting `proceed()` means your method never runs.",
+   "Proxies only advise public methods called from outside the bean.",
+   "`@Transactional` follows the same rules."
+  ],
+  "samples": [],
+  "leaf": "Chapter 34 — AOP",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 34 · AOP|C1",
+   "Spring Boot|Concept checks — Ch 34 · AOP|C2"
+  ]
+ },
+ "spring-ch35": {
+  "id": "spring-ch35",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 35 · Calling other services with RestClient",
+  "why": "Services call other services. Errors and slow responses from them must be handled on purpose, or they become your errors.",
+  "idea": "`RestClient` makes calls fluent: `get().uri(...).retrieve().body(Cover.class)`. By default a **4xx or 5xx throws**. Always set **timeouts**.",
+  "intro": "The library app fetches book covers from a cover service.",
+  "frames": [
+   {
+    "title": "Call",
+    "caption": "Spring converts the JSON reply into your class.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "restClient.get().uri(\"/covers/7\")"
+       },
+       {
+        "who": "client",
+        "label": "cover service"
+       },
+       {
+        "who": "spring",
+        "label": "JSON → Cover"
+       },
+       {
+        "who": "result",
+        "label": "Cover"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "404 from them",
+    "caption": "`retrieve()` throws unless you handle the status.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "cover service → 404"
+       },
+       {
+        "who": "spring",
+        "label": "HttpClientErrorException"
+       },
+       {
+        "who": "you",
+        "label": "onStatus(...) → fallback cover"
+       },
+       {
+        "who": "result",
+        "label": "placeholder image"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Set connect and read timeouts so a slow service can't hold your threads.",
+   "Decide what the user sees when the other service fails.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 35 — Calling other services with RestClient",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 35 · Calling other services with RestClient|C1",
+   "Spring Boot|Concept checks — Ch 35 · Calling other services with RestClient|C2"
+  ]
+ },
+ "spring-ch36": {
+  "id": "spring-ch36",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 36 · Actuator",
+  "why": "In production you need to know if the app is alive and healthy. Actuator gives that for free, but some endpoints are dangerous to expose.",
+  "idea": "Add the actuator starter. **Only `/actuator/health` is exposed over HTTP by default**; expose others on purpose with `management.endpoints.web.exposure.include`.",
+  "intro": "The library app behind a load balancer that checks health.",
+  "frames": [
+   {
+    "title": "Health",
+    "caption": "Spring checks the database and disk for you.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "GET /actuator/health"
+       },
+       {
+        "who": "spring",
+        "label": "health indicators",
+        "sub": "db, disk"
+       },
+       {
+        "who": "result",
+        "label": "{\"status\":\"UP\"}"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Expose with care",
+    "caption": "Pick exactly what you need.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "endpoint",
+       "exposed by default",
+       "risk"
+      ],
+      "rows": [
+       [
+        "health",
+        "yes",
+        "low"
+       ],
+       [
+        "metrics",
+        "no",
+        "low"
+       ],
+       [
+        "env",
+        "no",
+        "config values"
+       ],
+       [
+        "heapdump",
+        "no",
+        "memory contents"
+       ]
+      ],
+      "tones": "g.xx"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Never expose `env` or `heapdump` publicly.",
+   "Use liveness and readiness groups for Kubernetes probes.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 36 — Actuator",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 36 · Actuator|C1",
+   "Spring Boot|Concept checks — Ch 36 · Actuator|C2"
+  ]
+ },
+ "spring-ch37": {
+  "id": "spring-ch37",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 37 · Events and scheduling",
+  "why": "Not everything belongs in the request: emails, reminders, nightly jobs. Events and scheduling run them at the right moment.",
+  "idea": "Publish an event with `ApplicationEventPublisher`. A plain `@EventListener` runs **immediately, in the same thread and transaction**. `@TransactionalEventListener` waits for **commit**. `@Scheduled` needs `@EnableScheduling`.",
+  "intro": "Email a member when a held book is ready, and send overdue reminders nightly.",
+  "frames": [
+   {
+    "title": "After commit",
+    "caption": "The email goes only if the hold was really saved.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "markReady(hold)"
+       },
+       {
+        "who": "you",
+        "label": "publish HoldReady"
+       },
+       {
+        "who": "db",
+        "label": "commit"
+       },
+       {
+        "who": "you",
+        "label": "@TransactionalEventListener",
+        "sub": "send email"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Nightly",
+    "caption": "A scheduled method runs on its own thread.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "spring",
+        "label": "@EnableScheduling"
+       },
+       {
+        "who": "you",
+        "label": "@Scheduled(cron = \"0 0 2 * * *\")"
+       },
+       {
+        "who": "you",
+        "label": "sendOverdueReminders()"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Long work in a listener slows the request; make it async if needed.",
+   "A plain listener that throws can roll back the publisher's transaction.",
+   "Scheduled jobs run on every instance unless you add a lock."
+  ],
+  "samples": [],
+  "leaf": "Chapter 37 — Events and scheduling",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 37 · Events and scheduling|C1",
+   "Spring Boot|Concept checks — Ch 37 · Events and scheduling|C2"
+  ]
+ },
+ "spring-ch38": {
+  "id": "spring-ch38",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 38 · Project: one request, end to end",
+  "why": "The project chapters join everything: controller, service rules, transaction, repository, errors. Seeing the whole path makes each part make sense.",
+  "idea": "One request crosses every layer. The **service** method is the unit of work: it checks rules and does all writes inside one **`@Transactional`**, so either everything is saved or nothing is.",
+  "intro": "A library loan: borrowing a book creates a loan row and lowers the copies left.",
+  "frames": [
+   {
+    "title": "Borrow",
+    "caption": "Two writes, one transaction.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "POST /loans"
+       },
+       {
+        "who": "spring",
+        "label": "JSON → LoanRequest, @Valid"
+       },
+       {
+        "who": "you",
+        "label": "LoanService.borrow() @Transactional"
+       },
+       {
+        "who": "db",
+        "label": "insert loan; update copies"
+       },
+       {
+        "who": "result",
+        "label": "201 + Location"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Failure",
+    "caption": "If the second write fails, the first is undone.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "db",
+        "label": "insert loan ✓"
+       },
+       {
+        "who": "missing",
+        "label": "update copies ✗ RuntimeException"
+       },
+       {
+        "who": "spring",
+        "label": "rollback"
+       },
+       {
+        "who": "result",
+        "label": "nothing saved"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Put `@Transactional` on the service method that does the writes.",
+   "Runtime exceptions roll back by default; checked exceptions don't.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 38 — Project: the transfers service",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 38 · Project: the transfers service|C1",
+   "Spring Boot|Concept checks — Ch 38 · Project: the transfers service|C2"
+  ]
+ },
+ "spring-ch39": {
+  "id": "spring-ch39",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 39 · Project: securing it",
+  "why": "Securing a real service means more than login: users must only touch their own data. That check lives in your code, not in the token.",
+  "idea": "Take the user's identity from the **authenticated principal**, never from an id in the request body. Check **ownership** in the service before acting.",
+  "intro": "A member cancels a hold with `DELETE /holds/55`.",
+  "frames": [
+   {
+    "title": "Ownership",
+    "caption": "The token says who; the database says whose hold.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "DELETE /holds/55 + Bearer"
+       },
+       {
+        "who": "spring",
+        "label": "JWT → principal mina"
+       },
+       {
+        "who": "you",
+        "label": "load hold 55"
+       },
+       {
+        "who": "you",
+        "label": "hold.member == mina?"
+       },
+       {
+        "who": "result",
+        "label": "204 or 403"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Trusting the body",
+    "caption": "A `memberId` in the request can be anyone's.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "{\"memberId\": 9}"
+       },
+       {
+        "who": "missing",
+        "label": "trust body id"
+       },
+       {
+        "who": "result",
+        "label": "cancels someone else's hold"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Never trust ids the client sends about who they are.",
+   "Return 403, or 404 to avoid revealing the item exists.",
+   "Test it: log in as one user and try another's data."
+  ],
+  "samples": [],
+  "leaf": "Chapter 39 — Project: secure transfers",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 39 · Project: secure transfers|C1",
+   "Spring Boot|Concept checks — Ch 39 · Project: secure transfers|C2"
+  ]
+ },
+ "spring-ch40": {
+  "id": "spring-ch40",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 40 · Interview: Spring core",
+  "why": "Core interview questions all come back to one picture: the container builds and wires your objects, and proxies add behaviour around them.",
+  "idea": "Spring is an **IoC container**: it reads config, finds bean definitions (your scan plus auto-config), creates and wires beans, wraps some in **proxies**, then serves requests.",
+  "intro": "The library app starting up.",
+  "frames": [
+   {
+    "title": "Startup",
+    "caption": "Each step builds on the one before.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "spring",
+        "label": "SpringApplication.run"
+       },
+       {
+        "who": "spring",
+        "label": "load properties + profiles"
+       },
+       {
+        "who": "spring",
+        "label": "scan + auto-config",
+        "sub": "bean definitions"
+       },
+       {
+        "who": "spring",
+        "label": "create + inject + proxies"
+       },
+       {
+        "who": "result",
+        "label": "ready for requests"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Proxies",
+    "caption": "Some beans are wrapped, so annotations can add behaviour.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "controller calls holdService.place()"
+       },
+       {
+        "who": "spring",
+        "label": "proxy: @Transactional, @Cacheable…"
+       },
+       {
+        "who": "you",
+        "label": "real HoldService.place()"
+       },
+       {
+        "who": "result",
+        "label": "behaviour added around the call"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Start answers with the big picture, then one concrete example.",
+   "Proxies explain most \"why didn't my annotation work?\" bugs.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 40 — Interview: Spring core",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 40 · Interview: Spring core|C1",
+   "Spring Boot|Concept checks — Ch 40 · Interview: Spring core|C2"
+  ]
+ },
+ "spring-ch41": {
+  "id": "spring-ch41",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "title": "Ch 41 · Interview: data and web",
+  "why": "Data-and-web interview answers trace one request end to end. If you can draw it, you can answer most follow-ups.",
+  "idea": "Request → filters and security → `DispatcherServlet` → JSON to DTO → **`@Valid`** → controller → service (`@Transactional`) → repository → database, then back out through a DTO with the right **status**.",
+  "intro": "`POST /books` that creates a book.",
+  "frames": [
+   {
+    "title": "In",
+    "caption": "Each step checks or converts before your code runs.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "POST /books + JSON"
+       },
+       {
+        "who": "spring",
+        "label": "security filters"
+       },
+       {
+        "who": "spring",
+        "label": "JSON → BookRequest"
+       },
+       {
+        "who": "spring",
+        "label": "@Valid"
+       },
+       {
+        "who": "you",
+        "label": "BookController → BookService"
+       },
+       {
+        "who": "db",
+        "label": "insert"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Out",
+    "caption": "The new resource goes back as a DTO with 201.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "BookResponse DTO"
+       },
+       {
+        "who": "spring",
+        "label": "JSON"
+       },
+       {
+        "who": "result",
+        "label": "201 + Location"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "201 for creates, 204 for empty success, 404 missing, 409 conflicts with current state.",
+   "Test the web layer with a slice test (`@WebMvcTest`) and mock the service.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [],
+  "leaf": "Chapter 41 — Interview: data and web",
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 41 · Interview: data and web|C1",
+   "Spring Boot|Concept checks — Ch 41 · Interview: data and web|C2"
+  ]
+ },
+ "spring-course-practice": {
+  "id": "spring-course-practice",
+  "track": "Spring Boot",
+  "group": "Course Practice",
+  "title": "Course practice · Let Spring answer first",
+  "why": "Course practice is about HTTP mapping, semantics and errors. The common trap: writing code for things Spring already does correctly.",
+  "idea": "Before adding an error handler or a check, **send the request and see what Spring already answers**. Add code only for what is missing: your own domain errors and a consistent body.",
+  "intro": "The library API gets an unmapped HTTP method, a wrong content type, and a book that doesn't exist.",
+  "frames": [
+   {
+    "title": "Spring's answers",
+    "caption": "No code from you: Spring returns the right 4xx.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "request",
+       "Spring answers"
+      ],
+      "rows": [
+       [
+        "PATCH on a GET-only path",
+        "405"
+       ],
+       [
+        "text/plain to a JSON endpoint",
+        "415"
+       ],
+       [
+        "broken JSON body",
+        "400"
+       ]
+      ],
+      "tones": "ggg"
+     }
+    ]
+   },
+   {
+    "title": "What you add",
+    "caption": "Only your domain case needs a handler.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "GET /books/999"
+       },
+       {
+        "who": "you",
+        "label": "BookNotFoundException"
+       },
+       {
+        "who": "you",
+        "label": "@ExceptionHandler → 404"
+       },
+       {
+        "who": "result",
+        "label": "404 ProblemDetail"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Check what Spring already handles for this case, and add only what's missing.",
+   "Return the same error body shape from every handler you write.",
+   "Send a real request and read the status before writing code for it."
+  ],
+  "samples": [
+   "PATCH on a GET-only path"
+  ],
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Course Practice|C1",
+   "Spring Boot|Concept checks — Course Practice|C2"
+  ]
+ },
+ "spring-bank-project": {
+  "id": "spring-bank-project",
+  "track": "Spring Boot",
+  "group": "Bank Project",
+  "title": "Bank project · Tables that protect themselves",
+  "why": "The project's first task is the auth tables. A clean schema for users and roles makes every later security feature simpler.",
+  "idea": "Write the schema as a **versioned migration**. Keep users, roles and the link between them in **separate tables**, and let **foreign keys** keep them consistent.",
+  "intro": "A library's `members`, `roles` and `member_roles` tables.",
+  "frames": [
+   {
+    "title": "Migration",
+    "caption": "Flyway runs each version once, in order.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "V1__members.sql"
+       },
+       {
+        "who": "spring",
+        "label": "Flyway at startup"
+       },
+       {
+        "who": "db",
+        "label": "create table + unique index"
+       },
+       {
+        "who": "result",
+        "label": "schema v1"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Many to many",
+    "caption": "A member can have several roles; the join table links them.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "id",
+       "email"
+      ],
+      "rows": [
+       [
+        "1",
+        "mina@lib.test"
+       ]
+      ],
+      "name": "members",
+      "tones": "g"
+     },
+     {
+      "kind": "table",
+      "cols": [
+       "id",
+       "name"
+      ],
+      "rows": [
+       [
+        "1",
+        "MEMBER"
+       ],
+       [
+        "2",
+        "LIBRARIAN"
+       ]
+      ],
+      "name": "roles"
+     },
+     {
+      "kind": "table",
+      "cols": [
+       "member_id",
+       "role_id"
+      ],
+      "rows": [
+       [
+        "1",
+        "1"
+       ],
+       [
+        "1",
+        "2"
+       ]
+      ],
+      "name": "member_roles",
+      "tones": "gg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Store only password hashes.",
+   "Give the join table a primary key on both columns.",
+   "Check what Spring already handles for this case, and add only what's missing."
+  ],
+  "samples": [
+   "mina@lib.test",
+   "member_roles"
+  ],
+  "legend": [
+   {
+    "tone": "client",
+    "label": "client"
+   },
+   {
+    "tone": "spring",
+    "label": "Spring already does"
+   },
+   {
+    "tone": "you",
+    "label": "you add"
+   },
+   {
+    "tone": "missing",
+    "label": "missing / wrong"
+   },
+   {
+    "tone": "db",
+    "label": "database"
+   }
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Bank Project|C1",
+   "Spring Boot|Concept checks — Bank Project|C2"
+  ]
+ }
+}

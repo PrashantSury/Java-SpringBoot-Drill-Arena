@@ -919,3 +919,139 @@ Use a long mask: `(x & (1L << i)) != 0`. Even better: `Long.bitCount(x)`, or shi
 ## Buggy|Bit Manipulation — Midpoint with + and >> precedence|B3
 ### Answer
 `int mid = lo + ((hi - lo) >> 1);` or simply `(lo + hi) >>> 1`. Rule: whenever a shift sits next to `+` or `-`, parenthesise it.
+
+## Buggy|Concept checks — Method|C1
+### Answer
+**B.** Only an input where x appears more than once tells the first match from the last one. The others give the same answer either way.
+
+## Buggy|Concept checks — Method|C2
+### Answer
+**A.** Planted bugs are usually placed where typical inputs never reach: empty input, one item, duplicates, ties or limits.
+
+## Buggy|Concept checks — Arrays & Hashing|C1
+### Answer
+**C.** `get` returns `null` for a missing key, and unboxing `null` to do `+ 1` throws a NullPointerException at runtime.
+
+## Buggy|Concept checks — Arrays & Hashing|C2
+### Answer
+**B.** `merge` puts 1 for a new key and otherwise adds 1 to the old value. A throws on a new key, C never goes past 1, and D doesn't compile.
+
+## Buggy|Concept checks — Two Pointers|C1
+### Answer
+**B.** "rhythm" has no a, e, i, o or u, so l keeps moving until `charAt(6)` throws.
+
+## Buggy|Concept checks — Two Pointers|C2
+### Answer
+**B.** The inner loop can run past the other pointer, or off the array, unless it re-checks the bound itself.
+
+## Buggy|Concept checks — Sliding Window|C1
+### Answer
+**B.** The first sum is 2 + 8 + 1 = 11. Sliding adds 5 without removing 2, giving 16. The right value is 8 + 1 + 5 = 14.
+
+## Buggy|Concept checks — Sliding Window|C2
+### Answer
+**A.** A short hand trace shows the moment the running state and the real window stop matching.
+
+## Buggy|Concept checks — Stack|C1
+### Answer
+**B.** `peek` doesn't remove the item, so `isEmpty()` stays false and the loop runs forever (until memory runs out).
+
+## Buggy|Concept checks — Stack|C2
+### Answer
+**B.** `push` and `pop` work on the head of the deque, which is the stack's top. `peek` only reads it, and `getLast` reads the bottom.
+
+## Buggy|Concept checks — Binary Search|C1
+### Answer
+**C.** mid = 1 (3 < 7) sets hi = 0. mid = 0 (1 < 7) sets hi = -1. The loop ends without finding 7, so it returns -1.
+
+## Buggy|Concept checks — Binary Search|C2
+### Answer
+**A.** Ends and missing targets are where bound and direction mistakes show up; the middle value usually passes anyway.
+
+## Buggy|Concept checks — Linked List|C1
+### Answer
+**B.** It counts 6, moves to 1, then stops because 1 has no next node. n = 1.
+
+## Buggy|Concept checks — Linked List|C2
+### Answer
+**B.** `cur.next` is read on a null reference before the loop body ever runs.
+
+## Buggy|Concept checks — Trees|C1
+### Answer
+**C.** The node adds 1 and each of its two null children adds 1 more, so it reports 3 instead of 1.
+
+## Buggy|Concept checks — Trees|C2
+### Answer
+**A.** An empty tree has no nodes. Returning anything else adds a wrong amount at every missing child.
+
+## Buggy|Concept checks — Heap / Priority Queue|C1
+### Answer
+**B.** The heap compares items only when they are added or removed, so an in-place change leaves the order stale.
+
+## Buggy|Concept checks — Heap / Priority Queue|C2
+### Answer
+**B.** Removing and re-adding lets the heap place the item correctly. (Adding a new entry and skipping stale ones later also works.)
+
+## Buggy|Concept checks — Backtracking|C1
+### Answer
+**B.** The path keeps growing past the target length, the recursion never ends, and the call stack overflows.
+
+## Buggy|Concept checks — Backtracking|C2
+### Answer
+**A.** Only the current call ends; the parent call carries on with its next choice.
+
+## Buggy|Concept checks — Tries|C1
+### Answer
+**B.** g and o both hang off the root. Search goes to g and finds no child o, so it returns false.
+
+## Buggy|Concept checks — Tries|C2
+### Answer
+**A.** One short word makes the wrong shape visible in seconds.
+
+## Buggy|Concept checks — Graphs|C1
+### Answer
+**C.** {0,1} is right, {1,0} is down, {-1,0} is up. Nothing moves the column by -1, so left is missing.
+
+## Buggy|Concept checks — Graphs|C2
+### Answer
+**B.** The start cell and the cell to its right are filled. The left cell is never reached.
+
+## Buggy|Concept checks — 1-D Dynamic Programming|C1
+### Answer
+**A.** Java arrays have no negative indexes. Reading `dp[-2]` throws at once.
+
+## Buggy|Concept checks — 1-D Dynamic Programming|C2
+### Answer
+**B.** 1+1+1, or one 3-step. That is dp[3] = dp[2] + dp[0] = 1 + 1 = 2.
+
+## Buggy|Concept checks — 2-D Dynamic Programming|C1
+### Answer
+**A.** Down then right is 1 + 1 + 1 = 3. Right then down is 1 + 3 + 1 = 5.
+
+## Buggy|Concept checks — 2-D Dynamic Programming|C2
+### Answer
+**B.** Each first-row cell forgets the costs to its left, so paths through it look cheaper than they are.
+
+## Buggy|Concept checks — Greedy|C1
+### Answer
+**B.** Y and Z give 3 per kg, X gives 2.5 per kg. Taking Y and Z fills 2 kg for a value of 6.
+
+## Buggy|Concept checks — Greedy|C2
+### Answer
+**A.** One small case where the rule loses proves it wrong; a few failed attempts build real confidence.
+
+## Buggy|Concept checks — Intervals|C1
+### Answer
+**B.** They merge into [20, 28], which has length 8. Summing 3 + 6 = 9 counts [22, 23] twice.
+
+## Buggy|Concept checks — Intervals|C2
+### Answer
+**B.** Every overlap is inside two intervals, so it is added twice.
+
+## Buggy|Concept checks — Bit Manipulation|C1
+### Answer
+**A.** 6 & 1 = 0, so the buggy test says false. 6 & 2 = 2, so the right test says true.
+
+## Buggy|Concept checks — Bit Manipulation|C2
+### Answer
+**B.** Shifting 1 left by k places gives 2^k: a single 1 at position k.

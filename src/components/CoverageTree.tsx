@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronRight, Lock, Play, Search, Unlock } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronRight, Lock, Play, Search, Unlock } from 'lucide-react';
 import coverageConfig from '../../config/coverage.json';
 import { Question } from '../types';
 import { QuestionProgress } from '../storage/ProgressStorage';
@@ -18,6 +18,8 @@ import {
 } from '../utils/coverage';
 import { InlineMarkdown } from './Markdown';
 import { EmptyState, SectionHeader, STATUS_META } from './ui';
+import { cardForGroup, cardForLeaf } from '../utils/cards';
+import type { CardIndexEntry } from '../content/types';
 
 const CONFIG = coverageConfig as CoverageConfig;
 
@@ -35,6 +37,10 @@ interface Props {
   records: Record<string, QuestionProgress>;
   onSelectQuestion: (key: string) => void;
   onStartDrill: (filter?: CoverageDrillFilter) => void;
+  /** Opens a concept card ("Read the idea"). */
+  onReadIdea?: (cardId: string) => void;
+  /** Where the drill-down starts (track key, group label, leaf label), e.g. when coming back from a card. */
+  initialPath?: { track?: string; group?: string; leaf?: string };
 }
 
 interface CardsProps {
@@ -42,6 +48,33 @@ interface CardsProps {
   records: Record<string, QuestionProgress>;
   onSelectQuestion: (key: string) => void;
   startFor: (track: CoverageTrackNode, group?: CoverageGroupNode, leaf?: CoverageLeafNode) => void;
+  onReadIdea?: (cardId: string) => void;
+  initialPath?: { track?: string; group?: string; leaf?: string };
+}
+
+/** "Read the idea" banner shown above a pattern's or chapter's questions. */
+export function IdeaBanner({ card, onRead }: { card: CardIndexEntry; onRead: () => void }) {
+  return (
+    <div className="card overflow-hidden border-brand/40">
+      <div className="flex items-start gap-3 bg-brand-soft/50 p-4">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand text-white dark:text-canvas">
+          <BookOpen className="h-5 w-5" aria-hidden />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="font-semibold">Read the idea first</div>
+          <p className="mt-0.5 text-sm text-muted">
+            {card.title} in about 2 minutes: why it matters, the idea, one picture, the gotcha, {card.checkKeys.length} locked checks.
+          </p>
+        </div>
+      </div>
+      <div className="flex flex-col gap-2 border-t border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <span className="text-xs text-subtle">Reading never unlocks an answer.</span>
+        <button type="button" onClick={onRead} className="btn-primary">
+          Read the idea <ArrowRight className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  );
 }
 
 const KINDS = ['right', 'partial', 'wrong', 'unanswered'] as const;
@@ -161,14 +194,22 @@ function Ring({ value, size = 64, stroke = 7 }: { value: number; size?: number; 
   );
 }
 
-function CoverageCards({ visible, records, onSelectQuestion, startFor }: CardsProps) {
-  const [path, setPath] = useState<{ track?: string; group?: string; leaf?: string }>({});
+function CoverageCards({ visible, records, onSelectQuestion, startFor, onReadIdea, initialPath }: CardsProps) {
+  const [path, setPath] = useState<{ track?: string; group?: string; leaf?: string }>(() => {
+    const t = initialPath?.track;
+    if (!t) return {};
+    const g = initialPath?.group ? `${t}|${initialPath.group}` : undefined;
+    const l = g && initialPath?.leaf ? `${g}|${initialPath.leaf}` : undefined;
+    return { track: t, group: g, leaf: l };
+  });
   const topRef = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
   // After drilling in or out, bring the breadcrumb back into view if it scrolled off the top.
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
+      // Coming back from a concept card: show the drill-down the user came from.
+      if (initialPath?.track) topRef.current?.scrollIntoView({ block: 'start' });
       return;
     }
     const el = topRef.current;
@@ -254,10 +295,12 @@ function CoverageCards({ visible, records, onSelectQuestion, startFor }: CardsPr
 
   if (leaf) {
     const lc = countStatuses(leaf.questions, records);
+    const leafCard = cardForLeaf(track.id, leaf.group, leaf.label);
     return (
       <div className="space-y-3">
         {anchor}
         {Breadcrumb}
+        {leafCard && onReadIdea && <IdeaBanner card={leafCard} onRead={() => onReadIdea(leafCard.id)} />}
         <div className="card overflow-hidden">
           <div className="flex items-center gap-3 border-b border-line p-4">
             <div className="min-w-0 flex-1 space-y-2">
@@ -277,30 +320,56 @@ function CoverageCards({ visible, records, onSelectQuestion, startFor }: CardsPr
     <div className="space-y-3">
       {anchor}
       {Breadcrumb}
-      {groups.map((g) => (
+      {groups.map((g) => {
+        const groupCard = cardForGroup(track.id, g.label);
+        return (
         <div key={g.id} className="space-y-2">
-          {!group && <div className="eyebrow pt-1">{g.label}</div>}
+          {!group && (
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <div className="eyebrow">{g.label}</div>
+              {groupCard && onReadIdea && (
+                <button type="button" onClick={() => onReadIdea(groupCard.id)} className="btn-ghost min-h-[36px] px-2 text-xs text-brand-ink">
+                  <BookOpen className="h-3.5 w-3.5" aria-hidden /> Read the idea
+                </button>
+              )}
+            </div>
+          )}
+          {group && groupCard && onReadIdea && <IdeaBanner card={groupCard} onRead={() => onReadIdea(groupCard.id)} />}
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {g.leaves.map((l) => {
               const lc = countStatuses(l.questions, records);
+              const chapterCard = groupCard ? undefined : cardForLeaf(track.id, g.label, l.label);
               return (
-                <button
-                  key={l.id}
-                  type="button"
-                  onClick={() => setPath({ track: track.id, group: g.id, leaf: l.id })}
-                  className="card flex items-center gap-3 p-3 text-left transition hover:border-brand/50"
-                >
-                  <Ring value={pct(lc)} size={44} stroke={5} />
-                  <span className="min-w-0 flex-1">
-                    <span className="line-clamp-2 text-sm font-medium leading-snug">{shortLeaf(l.label)}</span>
-                    <span className="text-xs text-muted">{lc.answered}/{lc.total} answered</span>
-                  </span>
-                </button>
+                <div key={l.id} className="card flex items-center transition hover:border-brand/50">
+                  <button
+                    type="button"
+                    onClick={() => setPath({ track: track.id, group: g.id, leaf: l.id })}
+                    className="flex min-w-0 flex-1 items-center gap-3 p-3 text-left"
+                  >
+                    <Ring value={pct(lc)} size={44} stroke={5} />
+                    <span className="min-w-0 flex-1">
+                      <span className="line-clamp-2 text-sm font-medium leading-snug">{shortLeaf(l.label)}</span>
+                      <span className="text-xs text-muted">{lc.answered}/{lc.total} answered</span>
+                    </span>
+                  </button>
+                  {chapterCard && onReadIdea && (
+                    <button
+                      type="button"
+                      onClick={() => onReadIdea(chapterCard.id)}
+                      aria-label={`Read the idea: ${chapterCard.title}`}
+                      title="Read the idea"
+                      className="btn-ghost mr-2 h-10 w-10 shrink-0 px-0 text-brand-ink"
+                    >
+                      <BookOpen className="h-4 w-4" aria-hidden />
+                    </button>
+                  )}
+                </div>
               );
             })}
           </div>
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -310,7 +379,7 @@ function CoverageCards({ visible, records, onSelectQuestion, startFor }: CardsPr
  * Coverage map: one card per track (progress ring + group chips). Tapping a chip drills down
  * with breadcrumbs: track › group › problem/chapter/topic › questions.
  */
-export const CoverageTree: React.FC<Props> = ({ questions, records, onSelectQuestion, onStartDrill }) => {
+export const CoverageTree: React.FC<Props> = ({ questions, records, onSelectQuestion, onStartDrill, onReadIdea, initialPath }) => {
   const [filter, setFilter] = useState<'all' | 'unanswered'>('all');
   const [query, setQuery] = useState('');
 
@@ -399,7 +468,14 @@ export const CoverageTree: React.FC<Props> = ({ questions, records, onSelectQues
         />
       ) : (
         <>
-          <CoverageCards visible={visible} records={records} onSelectQuestion={onSelectQuestion} startFor={startFor} />
+          <CoverageCards
+            visible={visible}
+            records={records}
+            onSelectQuestion={onSelectQuestion}
+            startFor={startFor}
+            onReadIdea={onReadIdea}
+            initialPath={initialPath}
+          />
           {term && (
             <div className="card overflow-hidden">
               <div className="border-b border-line px-4 py-2.5 text-sm font-semibold">

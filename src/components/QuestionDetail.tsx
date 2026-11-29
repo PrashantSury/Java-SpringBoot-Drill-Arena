@@ -7,6 +7,8 @@ import { hasAttempted } from '../utils/gating';
 import { AttemptPanel } from './AttemptPanel';
 import { InlineMarkdown, Markdown } from './Markdown';
 import { StatusBadge, TrackChip } from './ui';
+import { IdeaOffer } from './IdeaOffer';
+import { cardForQuestion } from '../utils/cards';
 
 interface Props {
   question: Question;
@@ -14,12 +16,14 @@ interface Props {
   onBack: () => void;
   onAttempt: (key: string, answerText: string) => Promise<void>;
   onRate: (key: string, rating: Rating, answerText: string) => Promise<void>;
+  onReadIdea?: (cardId: string) => void;
 }
 
 const fmt = (iso?: string) =>
   iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : null;
 
-export const QuestionDetail: React.FC<Props> = ({ question, record, onBack, onAttempt, onRate }) => {
+export const QuestionDetail: React.FC<Props> = ({ question, record, onBack, onAttempt, onRate, onReadIdea }) => {
+  const card = cardForQuestion(question);
   const status = getEffectiveStatus(question, record);
   const meta = [
     { icon: CalendarClock, label: 'First asked', value: question.firstAsked || '—' },
@@ -85,6 +89,9 @@ export const QuestionDetail: React.FC<Props> = ({ question, record, onBack, onAt
           onAttempt={onAttempt}
           onRate={onRate}
         />
+        {card && onReadIdea && (record?.rating === 'missed' || record?.rating === 'shaky') && (
+          <IdeaOffer card={card} rating={record.rating} onRead={() => onReadIdea(card.id)} />
+        )}
       </article>
     </div>
   );

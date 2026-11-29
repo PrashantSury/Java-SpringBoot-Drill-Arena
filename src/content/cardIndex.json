@@ -1,0 +1,1416 @@
+[
+ {
+  "id": "dsa-arrays-hashing",
+  "track": "DSA",
+  "group": "Arrays & Hashing",
+  "title": "Arrays & Hashing",
+  "file": "dsa",
+  "concepts": [
+   "Hashing & Frequency Maps"
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Arrays & Hashing|C1",
+   "DSA|Concept checks — Arrays & Hashing|C2"
+  ]
+ },
+ {
+  "id": "dsa-two-pointers",
+  "track": "DSA",
+  "group": "Two Pointers",
+  "title": "Two Pointers",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — Two Pointers|C1",
+   "DSA|Concept checks — Two Pointers|C2"
+  ]
+ },
+ {
+  "id": "dsa-sliding-window",
+  "track": "DSA",
+  "group": "Sliding Window",
+  "title": "Sliding Window",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — Sliding Window|C1",
+   "DSA|Concept checks — Sliding Window|C2"
+  ]
+ },
+ {
+  "id": "dsa-stack",
+  "track": "DSA",
+  "group": "Stack",
+  "title": "Stack",
+  "file": "dsa",
+  "concepts": [
+   "Monotonic Stack & LIFO"
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Stack|C1",
+   "DSA|Concept checks — Stack|C2"
+  ]
+ },
+ {
+  "id": "dsa-binary-search",
+  "track": "DSA",
+  "group": "Binary Search",
+  "title": "Binary Search",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — Binary Search|C1",
+   "DSA|Concept checks — Binary Search|C2"
+  ]
+ },
+ {
+  "id": "dsa-linked-list",
+  "track": "DSA",
+  "group": "Linked List",
+  "title": "Linked List",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — Linked List|C1",
+   "DSA|Concept checks — Linked List|C2"
+  ]
+ },
+ {
+  "id": "dsa-trees",
+  "track": "DSA",
+  "group": "Trees",
+  "title": "Trees",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — Trees|C1",
+   "DSA|Concept checks — Trees|C2"
+  ]
+ },
+ {
+  "id": "dsa-heap",
+  "track": "DSA",
+  "group": "Heap / Priority Queue",
+  "title": "Heap / Priority Queue",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — Heap / Priority Queue|C1",
+   "DSA|Concept checks — Heap / Priority Queue|C2"
+  ]
+ },
+ {
+  "id": "dsa-backtracking",
+  "track": "DSA",
+  "group": "Backtracking",
+  "title": "Backtracking",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — Backtracking|C1",
+   "DSA|Concept checks — Backtracking|C2"
+  ]
+ },
+ {
+  "id": "dsa-tries",
+  "track": "DSA",
+  "group": "Tries",
+  "title": "Tries",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — Tries|C1",
+   "DSA|Concept checks — Tries|C2"
+  ]
+ },
+ {
+  "id": "dsa-graphs",
+  "track": "DSA",
+  "group": "Graphs",
+  "title": "Graphs",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — Graphs|C1",
+   "DSA|Concept checks — Graphs|C2"
+  ]
+ },
+ {
+  "id": "dsa-dp-1d",
+  "track": "DSA",
+  "group": "1-D Dynamic Programming",
+  "title": "1-D Dynamic Programming",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — 1-D Dynamic Programming|C1",
+   "DSA|Concept checks — 1-D Dynamic Programming|C2"
+  ]
+ },
+ {
+  "id": "dsa-dp-2d",
+  "track": "DSA",
+  "group": "2-D Dynamic Programming",
+  "title": "2-D Dynamic Programming",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — 2-D Dynamic Programming|C1",
+   "DSA|Concept checks — 2-D Dynamic Programming|C2"
+  ]
+ },
+ {
+  "id": "dsa-greedy",
+  "track": "DSA",
+  "group": "Greedy",
+  "title": "Greedy",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — Greedy|C1",
+   "DSA|Concept checks — Greedy|C2"
+  ]
+ },
+ {
+  "id": "dsa-intervals",
+  "track": "DSA",
+  "group": "Intervals",
+  "title": "Intervals",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — Intervals|C1",
+   "DSA|Concept checks — Intervals|C2"
+  ]
+ },
+ {
+  "id": "dsa-bits",
+  "track": "DSA",
+  "group": "Bit Manipulation",
+  "title": "Bit Manipulation",
+  "file": "dsa",
+  "concepts": [],
+  "checkKeys": [
+   "DSA|Concept checks — Bit Manipulation|C1",
+   "DSA|Concept checks — Bit Manipulation|C2"
+  ]
+ },
+ {
+  "id": "concept-time-space",
+  "track": "DSA",
+  "group": "Arrays & Hashing",
+  "leaf": "Concept checks · Big-O",
+  "title": "Time & Space Complexity",
+  "file": "concept",
+  "concepts": [
+   "Time & Space Complexity"
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Time & Space Complexity|C1",
+   "DSA|Concept checks — Time & Space Complexity|C2"
+  ]
+ },
+ {
+  "id": "buggy-method",
+  "track": "Buggy",
+  "group": "Method",
+  "title": "How to hunt a planted bug",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Method|C1",
+   "Buggy|Concept checks — Method|C2"
+  ]
+ },
+ {
+  "id": "buggy-arrays-hashing",
+  "track": "Buggy",
+  "group": "Arrays & Hashing",
+  "title": "Arrays & Hashing bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Arrays & Hashing|C1",
+   "Buggy|Concept checks — Arrays & Hashing|C2"
+  ]
+ },
+ {
+  "id": "buggy-two-pointers",
+  "track": "Buggy",
+  "group": "Two Pointers",
+  "title": "Two Pointers bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Two Pointers|C1",
+   "Buggy|Concept checks — Two Pointers|C2"
+  ]
+ },
+ {
+  "id": "buggy-sliding-window",
+  "track": "Buggy",
+  "group": "Sliding Window",
+  "title": "Sliding Window bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Sliding Window|C1",
+   "Buggy|Concept checks — Sliding Window|C2"
+  ]
+ },
+ {
+  "id": "buggy-stack",
+  "track": "Buggy",
+  "group": "Stack",
+  "title": "Stack bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Stack|C1",
+   "Buggy|Concept checks — Stack|C2"
+  ]
+ },
+ {
+  "id": "buggy-binary-search",
+  "track": "Buggy",
+  "group": "Binary Search",
+  "title": "Binary Search bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Binary Search|C1",
+   "Buggy|Concept checks — Binary Search|C2"
+  ]
+ },
+ {
+  "id": "buggy-linked-list",
+  "track": "Buggy",
+  "group": "Linked List",
+  "title": "Linked List bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Linked List|C1",
+   "Buggy|Concept checks — Linked List|C2"
+  ]
+ },
+ {
+  "id": "buggy-trees",
+  "track": "Buggy",
+  "group": "Trees",
+  "title": "Tree bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Trees|C1",
+   "Buggy|Concept checks — Trees|C2"
+  ]
+ },
+ {
+  "id": "buggy-heap",
+  "track": "Buggy",
+  "group": "Heap / Priority Queue",
+  "title": "Heap bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Heap / Priority Queue|C1",
+   "Buggy|Concept checks — Heap / Priority Queue|C2"
+  ]
+ },
+ {
+  "id": "buggy-backtracking",
+  "track": "Buggy",
+  "group": "Backtracking",
+  "title": "Backtracking bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Backtracking|C1",
+   "Buggy|Concept checks — Backtracking|C2"
+  ]
+ },
+ {
+  "id": "buggy-tries",
+  "track": "Buggy",
+  "group": "Tries",
+  "title": "Trie bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Tries|C1",
+   "Buggy|Concept checks — Tries|C2"
+  ]
+ },
+ {
+  "id": "buggy-graphs",
+  "track": "Buggy",
+  "group": "Graphs",
+  "title": "Graph and grid bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Graphs|C1",
+   "Buggy|Concept checks — Graphs|C2"
+  ]
+ },
+ {
+  "id": "buggy-1d-dp",
+  "track": "Buggy",
+  "group": "1-D Dynamic Programming",
+  "title": "1-D DP bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — 1-D Dynamic Programming|C1",
+   "Buggy|Concept checks — 1-D Dynamic Programming|C2"
+  ]
+ },
+ {
+  "id": "buggy-2d-dp",
+  "track": "Buggy",
+  "group": "2-D Dynamic Programming",
+  "title": "2-D DP bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — 2-D Dynamic Programming|C1",
+   "Buggy|Concept checks — 2-D Dynamic Programming|C2"
+  ]
+ },
+ {
+  "id": "buggy-greedy",
+  "track": "Buggy",
+  "group": "Greedy",
+  "title": "Greedy bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Greedy|C1",
+   "Buggy|Concept checks — Greedy|C2"
+  ]
+ },
+ {
+  "id": "buggy-intervals",
+  "track": "Buggy",
+  "group": "Intervals",
+  "title": "Interval bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Intervals|C1",
+   "Buggy|Concept checks — Intervals|C2"
+  ]
+ },
+ {
+  "id": "buggy-bit-manipulation",
+  "track": "Buggy",
+  "group": "Bit Manipulation",
+  "title": "Bit bugs",
+  "file": "buggy",
+  "concepts": [],
+  "checkKeys": [
+   "Buggy|Concept checks — Bit Manipulation|C1",
+   "Buggy|Concept checks — Bit Manipulation|C2"
+  ]
+ },
+ {
+  "id": "spring-ch01",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 1 — Maven / pom",
+  "title": "Ch 1 · Maven / pom",
+  "file": "spring",
+  "concepts": [
+   "Spring Boot Internals & Maven"
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 1 · Maven / pom|C1",
+   "Spring Boot|Concept checks — Ch 1 · Maven / pom|C2"
+  ]
+ },
+ {
+  "id": "spring-ch02",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 2 — first Spring Boot app",
+  "title": "Ch 2 · First Spring Boot app",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 2 · first Spring Boot app|C1",
+   "Spring Boot|Concept checks — Ch 2 · first Spring Boot app|C2"
+  ]
+ },
+ {
+  "id": "spring-ch03",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 3 — beans / singleton",
+  "title": "Ch 3 · Beans / singleton",
+  "file": "spring",
+  "concepts": [
+   "Concurrency & Thread Safety"
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 3 · beans / singleton|C1",
+   "Spring Boot|Concept checks — Ch 3 · beans / singleton|C2"
+  ]
+ },
+ {
+  "id": "spring-ch04",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 4 — Dependency injection",
+  "title": "Ch 4 · Dependency injection",
+  "file": "spring",
+  "concepts": [
+   "Dependency Injection & Bean Lifecycle"
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 4 · Dependency injection|C1",
+   "Spring Boot|Concept checks — Ch 4 · Dependency injection|C2"
+  ]
+ },
+ {
+  "id": "spring-ch05",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 5 — Configuration and profiles",
+  "title": "Ch 5 · Configuration and profiles",
+  "file": "spring",
+  "concepts": [
+   "Configuration & Profiles"
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 5 · Configuration and profiles|C1",
+   "Spring Boot|Concept checks — Ch 5 · Configuration and profiles|C2"
+  ]
+ },
+ {
+  "id": "spring-ch06",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 6 — How auto-configuration works",
+  "title": "Ch 6 · How auto-configuration works",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 6 · How auto-configuration works|C1",
+   "Spring Boot|Concept checks — Ch 6 · How auto-configuration works|C2"
+  ]
+ },
+ {
+  "id": "spring-ch07",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 7 — The bean lifecycle",
+  "title": "Ch 7 · The bean lifecycle",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 7 · The bean lifecycle|C1",
+   "Spring Boot|Concept checks — Ch 7 · The bean lifecycle|C2"
+  ]
+ },
+ {
+  "id": "spring-ch08",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 8 — How Spring handles requests",
+  "title": "Ch 8 · How Spring handles requests",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 8 · How Spring handles requests|C1",
+   "Spring Boot|Concept checks — Ch 8 · How Spring handles requests|C2"
+  ]
+ },
+ {
+  "id": "spring-ch09",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 9 — Requests and responses",
+  "title": "Ch 9 · Requests and responses",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 9 · Requests and responses|C1",
+   "Spring Boot|Concept checks — Ch 9 · Requests and responses|C2"
+  ]
+ },
+ {
+  "id": "spring-ch10",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 10 — Layers and DTOs",
+  "title": "Ch 10 · Layers and DTOs",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 10 · Layers and DTOs|C1",
+   "Spring Boot|Concept checks — Ch 10 · Layers and DTOs|C2"
+  ]
+ },
+ {
+  "id": "spring-ch11",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 11 — Updating and deleting",
+  "title": "Ch 11 · Updating and deleting",
+  "file": "spring",
+  "concepts": [
+   "HTTP & REST Semantics"
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 11 · Updating and deleting|C1",
+   "Spring Boot|Concept checks — Ch 11 · Updating and deleting|C2"
+  ]
+ },
+ {
+  "id": "spring-ch12",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 12 — Validating input",
+  "title": "Ch 12 · Validating input",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 12 · Validating input|C1",
+   "Spring Boot|Concept checks — Ch 12 · Validating input|C2"
+  ]
+ },
+ {
+  "id": "spring-ch13",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 13 — Handling errors",
+  "title": "Ch 13 · Handling errors",
+  "file": "spring",
+  "concepts": [
+   "Error Handling & Validation"
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 13 · Handling errors|C1",
+   "Spring Boot|Concept checks — Ch 13 · Handling errors|C2"
+  ]
+ },
+ {
+  "id": "spring-ch14",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 14 — Filters and interceptors",
+  "title": "Ch 14 · Filters and interceptors",
+  "file": "spring",
+  "concepts": [
+   "Web Layer: MVC, Filters & DTOs"
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 14 · Filters and interceptors|C1",
+   "Spring Boot|Concept checks — Ch 14 · Filters and interceptors|C2"
+  ]
+ },
+ {
+  "id": "spring-ch15",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 15 — Plain SQL with JdbcClient",
+  "title": "Ch 15 · Plain SQL with JdbcClient",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 15 · Plain SQL with JdbcClient|C1",
+   "Spring Boot|Concept checks — Ch 15 · Plain SQL with JdbcClient|C2"
+  ]
+ },
+ {
+  "id": "spring-ch16",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 16 — JPA entities",
+  "title": "Ch 16 · JPA entities",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 16 · JPA entities|C1",
+   "Spring Boot|Concept checks — Ch 16 · JPA entities|C2"
+  ]
+ },
+ {
+  "id": "spring-ch17",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 17 — Repositories and query methods",
+  "title": "Ch 17 · Repositories and query methods",
+  "file": "spring",
+  "concepts": [
+   "JPA & Spring Data"
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 17 · Repositories and query methods|C1",
+   "Spring Boot|Concept checks — Ch 17 · Repositories and query methods|C2"
+  ]
+ },
+ {
+  "id": "spring-ch18",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 18 — Pagination and sorting",
+  "title": "Ch 18 · Pagination and sorting",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 18 · Pagination and sorting|C1",
+   "Spring Boot|Concept checks — Ch 18 · Pagination and sorting|C2"
+  ]
+ },
+ {
+  "id": "spring-ch19",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 19 — Projections and aggregations",
+  "title": "Ch 19 · Projections and aggregations",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 19 · Projections and aggregations|C1",
+   "Spring Boot|Concept checks — Ch 19 · Projections and aggregations|C2"
+  ]
+ },
+ {
+  "id": "spring-ch20",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 20 — Entity relationships",
+  "title": "Ch 20 · Entity relationships",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 20 · Entity relationships|C1",
+   "Spring Boot|Concept checks — Ch 20 · Entity relationships|C2"
+  ]
+ },
+ {
+  "id": "spring-ch21",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 21 — Cascading and transactions",
+  "title": "Ch 21 · Cascading and transactions",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 21 · Cascading and transactions|C1",
+   "Spring Boot|Concept checks — Ch 21 · Cascading and transactions|C2"
+  ]
+ },
+ {
+  "id": "spring-ch22",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 22 — The persistence context",
+  "title": "Ch 22 · The persistence context",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 22 · The persistence context|C1",
+   "Spring Boot|Concept checks — Ch 22 · The persistence context|C2"
+  ]
+ },
+ {
+  "id": "spring-ch23",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 23 — Fetching and the N+1 problem",
+  "title": "Ch 23 · Fetching and the N+1 problem",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 23 · Fetching and the N+1 problem|C1",
+   "Spring Boot|Concept checks — Ch 23 · Fetching and the N+1 problem|C2"
+  ]
+ },
+ {
+  "id": "spring-ch24",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 24 — Spring Security basics",
+  "title": "Ch 24 · Spring Security basics",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 24 · Spring Security basics|C1",
+   "Spring Boot|Concept checks — Ch 24 · Spring Security basics|C2"
+  ]
+ },
+ {
+  "id": "spring-ch25",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 25 — Users from the database",
+  "title": "Ch 25 · Users from the database",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 25 · Users from the database|C1",
+   "Spring Boot|Concept checks — Ch 25 · Users from the database|C2"
+  ]
+ },
+ {
+  "id": "spring-ch26",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 26 — JWT fundamentals",
+  "title": "Ch 26 · JWT fundamentals",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 26 · JWT fundamentals|C1",
+   "Spring Boot|Concept checks — Ch 26 · JWT fundamentals|C2"
+  ]
+ },
+ {
+  "id": "spring-ch27",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 27 — JWT login and the JWT filter",
+  "title": "Ch 27 · JWT login and the JWT filter",
+  "file": "spring",
+  "concepts": [
+   "Spring Security & JWT"
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 27 · JWT login and the JWT filter|C1",
+   "Spring Boot|Concept checks — Ch 27 · JWT login and the JWT filter|C2"
+  ]
+ },
+ {
+  "id": "spring-ch28",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 28 — Roles and authorities",
+  "title": "Ch 28 · Roles and authorities",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 28 · Roles and authorities|C1",
+   "Spring Boot|Concept checks — Ch 28 · Roles and authorities|C2"
+  ]
+ },
+ {
+  "id": "spring-ch29",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 29 — Method security",
+  "title": "Ch 29 · Method security",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 29 · Method security|C1",
+   "Spring Boot|Concept checks — Ch 29 · Method security|C2"
+  ]
+ },
+ {
+  "id": "spring-ch30",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 30 — Access and refresh tokens",
+  "title": "Ch 30 · Access and refresh tokens",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 30 · Access and refresh tokens|C1",
+   "Spring Boot|Concept checks — Ch 30 · Access and refresh tokens|C2"
+  ]
+ },
+ {
+  "id": "spring-ch31",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 31 — Security errors",
+  "title": "Ch 31 · Security errors",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 31 · Security errors|C1",
+   "Spring Boot|Concept checks — Ch 31 · Security errors|C2"
+  ]
+ },
+ {
+  "id": "spring-ch32",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 32 — Caching",
+  "title": "Ch 32 · Caching",
+  "file": "spring",
+  "concepts": [
+   "Caching, Actuator & Integration"
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 32 · Caching|C1",
+   "Spring Boot|Concept checks — Ch 32 · Caching|C2"
+  ]
+ },
+ {
+  "id": "spring-ch33",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 33 — Transactions and locking",
+  "title": "Ch 33 · Transactions and locking",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 33 · Transactions and locking|C1",
+   "Spring Boot|Concept checks — Ch 33 · Transactions and locking|C2"
+  ]
+ },
+ {
+  "id": "spring-ch34",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 34 — AOP",
+  "title": "Ch 34 · AOP",
+  "file": "spring",
+  "concepts": [
+   "Transactions, Proxies & AOP"
+  ],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 34 · AOP|C1",
+   "Spring Boot|Concept checks — Ch 34 · AOP|C2"
+  ]
+ },
+ {
+  "id": "spring-ch35",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 35 — Calling other services with RestClient",
+  "title": "Ch 35 · Calling other services with RestClient",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 35 · Calling other services with RestClient|C1",
+   "Spring Boot|Concept checks — Ch 35 · Calling other services with RestClient|C2"
+  ]
+ },
+ {
+  "id": "spring-ch36",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 36 — Actuator",
+  "title": "Ch 36 · Actuator",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 36 · Actuator|C1",
+   "Spring Boot|Concept checks — Ch 36 · Actuator|C2"
+  ]
+ },
+ {
+  "id": "spring-ch37",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 37 — Events and scheduling",
+  "title": "Ch 37 · Events and scheduling",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 37 · Events and scheduling|C1",
+   "Spring Boot|Concept checks — Ch 37 · Events and scheduling|C2"
+  ]
+ },
+ {
+  "id": "spring-ch38",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 38 — Project: the transfers service",
+  "title": "Ch 38 · Project: one request, end to end",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 38 · Project: the transfers service|C1",
+   "Spring Boot|Concept checks — Ch 38 · Project: the transfers service|C2"
+  ]
+ },
+ {
+  "id": "spring-ch39",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 39 — Project: secure transfers",
+  "title": "Ch 39 · Project: securing it",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 39 · Project: secure transfers|C1",
+   "Spring Boot|Concept checks — Ch 39 · Project: secure transfers|C2"
+  ]
+ },
+ {
+  "id": "spring-ch40",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 40 — Interview: Spring core",
+  "title": "Ch 40 · Interview: Spring core",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 40 · Interview: Spring core|C1",
+   "Spring Boot|Concept checks — Ch 40 · Interview: Spring core|C2"
+  ]
+ },
+ {
+  "id": "spring-ch41",
+  "track": "Spring Boot",
+  "group": "Lab Chapters",
+  "leaf": "Chapter 41 — Interview: data and web",
+  "title": "Ch 41 · Interview: data and web",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Ch 41 · Interview: data and web|C1",
+   "Spring Boot|Concept checks — Ch 41 · Interview: data and web|C2"
+  ]
+ },
+ {
+  "id": "spring-course-practice",
+  "track": "Spring Boot",
+  "group": "Course Practice",
+  "title": "Course practice · Let Spring answer first",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Course Practice|C1",
+   "Spring Boot|Concept checks — Course Practice|C2"
+  ]
+ },
+ {
+  "id": "spring-bank-project",
+  "track": "Spring Boot",
+  "group": "Bank Project",
+  "title": "Bank project · Tables that protect themselves",
+  "file": "spring",
+  "concepts": [],
+  "checkKeys": [
+   "Spring Boot|Concept checks — Bank Project|C1",
+   "Spring Boot|Concept checks — Bank Project|C2"
+  ]
+ },
+ {
+  "id": "sql-ch01",
+  "track": "SQL",
+  "group": "Beginner",
+  "leaf": "PG Ch 1 — Setup & tools",
+  "title": "PG Ch 1 · Setup & tools",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 1 · Setup & tools|C1",
+   "SQL|Concept checks — PG Ch 1 · Setup & tools|C2"
+  ]
+ },
+ {
+  "id": "sql-ch02",
+  "track": "SQL",
+  "group": "Beginner",
+  "leaf": "PG Ch 2 — Data types",
+  "title": "PG Ch 2 · Data types",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 2 · Data types|C1",
+   "SQL|Concept checks — PG Ch 2 · Data types|C2"
+  ]
+ },
+ {
+  "id": "sql-ch03",
+  "track": "SQL",
+  "group": "Beginner",
+  "leaf": "PG Ch 3 — Creating tables",
+  "title": "PG Ch 3 · Creating tables",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 3 · Creating tables|C1",
+   "SQL|Concept checks — PG Ch 3 · Creating tables|C2"
+  ]
+ },
+ {
+  "id": "sql-ch04",
+  "track": "SQL",
+  "group": "Beginner",
+  "leaf": "PG Ch 4 — Constraints",
+  "title": "PG Ch 4 · Constraints",
+  "file": "sql",
+  "concepts": [
+   "Database Integrity & Migrations"
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 4 · Constraints|C1",
+   "SQL|Concept checks — PG Ch 4 · Constraints|C2"
+  ]
+ },
+ {
+  "id": "sql-ch05",
+  "track": "SQL",
+  "group": "Beginner",
+  "leaf": "PG Ch 5 — CRUD & RETURNING",
+  "title": "PG Ch 5 · CRUD & RETURNING",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 5 · CRUD & RETURNING|C1",
+   "SQL|Concept checks — PG Ch 5 · CRUD & RETURNING|C2"
+  ]
+ },
+ {
+  "id": "sql-ch06",
+  "track": "SQL",
+  "group": "Beginner",
+  "leaf": "PG Ch 6 — Filtering & sorting",
+  "title": "PG Ch 6 · Filtering & sorting",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 6 · Filtering & sorting|C1",
+   "SQL|Concept checks — PG Ch 6 · Filtering & sorting|C2"
+  ]
+ },
+ {
+  "id": "sql-ch07",
+  "track": "SQL",
+  "group": "Beginner",
+  "leaf": "PG Ch 7 — NULL handling",
+  "title": "PG Ch 7 · NULL handling",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 7 · NULL handling|C1",
+   "SQL|Concept checks — PG Ch 7 · NULL handling|C2"
+  ]
+ },
+ {
+  "id": "sql-ch08",
+  "track": "SQL",
+  "group": "Intermediate",
+  "leaf": "PG Ch 8 — Joins",
+  "title": "PG Ch 8 · Joins",
+  "file": "sql",
+  "concepts": [
+   "SQL Joins, Aggregation & NULLs"
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 8 · Joins|C1",
+   "SQL|Concept checks — PG Ch 8 · Joins|C2"
+  ]
+ },
+ {
+  "id": "sql-ch09",
+  "track": "SQL",
+  "group": "Intermediate",
+  "leaf": "PG Ch 9 — Aggregation",
+  "title": "PG Ch 9 · Aggregation",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 9 · Aggregation|C1",
+   "SQL|Concept checks — PG Ch 9 · Aggregation|C2"
+  ]
+ },
+ {
+  "id": "sql-ch10",
+  "track": "SQL",
+  "group": "Intermediate",
+  "leaf": "PG Ch 10 — Subqueries & EXISTS",
+  "title": "PG Ch 10 · Subqueries & EXISTS",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 10 · Subqueries & EXISTS|C1",
+   "SQL|Concept checks — PG Ch 10 · Subqueries & EXISTS|C2"
+  ]
+ },
+ {
+  "id": "sql-ch11",
+  "track": "SQL",
+  "group": "Intermediate",
+  "leaf": "PG Ch 11 — Set operations",
+  "title": "PG Ch 11 · Set operations",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 11 · Set operations|C1",
+   "SQL|Concept checks — PG Ch 11 · Set operations|C2"
+  ]
+ },
+ {
+  "id": "sql-ch12",
+  "track": "SQL",
+  "group": "Intermediate",
+  "leaf": "PG Ch 12 — CASE & conditional aggregation",
+  "title": "PG Ch 12 · CASE & conditional aggregation",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 12 · CASE & conditional aggregation|C1",
+   "SQL|Concept checks — PG Ch 12 · CASE & conditional aggregation|C2"
+  ]
+ },
+ {
+  "id": "sql-ch13",
+  "track": "SQL",
+  "group": "Intermediate",
+  "leaf": "PG Ch 13 — String, date & math functions",
+  "title": "PG Ch 13 · String, date & math functions",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 13 · String, date & math functions|C1",
+   "SQL|Concept checks — PG Ch 13 · String, date & math functions|C2"
+  ]
+ },
+ {
+  "id": "sql-ch14",
+  "track": "SQL",
+  "group": "Intermediate",
+  "leaf": "PG Ch 14 — CTEs & views",
+  "title": "PG Ch 14 · CTEs & views",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 14 · CTEs & views|C1",
+   "SQL|Concept checks — PG Ch 14 · CTEs & views|C2"
+  ]
+ },
+ {
+  "id": "sql-ch15",
+  "track": "SQL",
+  "group": "Intermediate",
+  "leaf": "PG Ch 15 — Upsert (ON CONFLICT)",
+  "title": "PG Ch 15 · Upsert (ON CONFLICT)",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 15 · Upsert (ON CONFLICT)|C1",
+   "SQL|Concept checks — PG Ch 15 · Upsert (ON CONFLICT)|C2"
+  ]
+ },
+ {
+  "id": "sql-ch16",
+  "track": "SQL",
+  "group": "Advanced",
+  "leaf": "PG Ch 16 — Window functions",
+  "title": "PG Ch 16 · Window functions",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 16 · Window functions|C1",
+   "SQL|Concept checks — PG Ch 16 · Window functions|C2"
+  ]
+ },
+ {
+  "id": "sql-ch17",
+  "track": "SQL",
+  "group": "Advanced",
+  "leaf": "PG Ch 17 — Recursive CTEs",
+  "title": "PG Ch 17 · Recursive CTEs",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 17 · Recursive CTEs|C1",
+   "SQL|Concept checks — PG Ch 17 · Recursive CTEs|C2"
+  ]
+ },
+ {
+  "id": "sql-ch18",
+  "track": "SQL",
+  "group": "Advanced",
+  "leaf": "PG Ch 18 — Indexes",
+  "title": "PG Ch 18 · Indexes",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 18 · Indexes|C1",
+   "SQL|Concept checks — PG Ch 18 · Indexes|C2"
+  ]
+ },
+ {
+  "id": "sql-ch19",
+  "track": "SQL",
+  "group": "Advanced",
+  "leaf": "PG Ch 19 — EXPLAIN & ANALYZE",
+  "title": "PG Ch 19 · EXPLAIN & ANALYZE",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 19 · EXPLAIN & ANALYZE|C1",
+   "SQL|Concept checks — PG Ch 19 · EXPLAIN & ANALYZE|C2"
+  ]
+ },
+ {
+  "id": "sql-ch20",
+  "track": "SQL",
+  "group": "Advanced",
+  "leaf": "PG Ch 20 — Transactions & ACID",
+  "title": "PG Ch 20 · Transactions & ACID",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 20 · Transactions & ACID|C1",
+   "SQL|Concept checks — PG Ch 20 · Transactions & ACID|C2"
+  ]
+ },
+ {
+  "id": "sql-ch21",
+  "track": "SQL",
+  "group": "Advanced",
+  "leaf": "PG Ch 21 — Isolation levels & MVCC",
+  "title": "PG Ch 21 · Isolation levels & MVCC",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 21 · Isolation levels & MVCC|C1",
+   "SQL|Concept checks — PG Ch 21 · Isolation levels & MVCC|C2"
+  ]
+ },
+ {
+  "id": "sql-ch22",
+  "track": "SQL",
+  "group": "Advanced",
+  "leaf": "PG Ch 22 — Locking",
+  "title": "PG Ch 22 · Locking",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 22 · Locking|C1",
+   "SQL|Concept checks — PG Ch 22 · Locking|C2"
+  ]
+ },
+ {
+  "id": "sql-ch23",
+  "track": "SQL",
+  "group": "Advanced",
+  "leaf": "PG Ch 23 — JSONB",
+  "title": "PG Ch 23 · JSONB",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 23 · JSONB|C1",
+   "SQL|Concept checks — PG Ch 23 · JSONB|C2"
+  ]
+ },
+ {
+  "id": "sql-ch24",
+  "track": "SQL",
+  "group": "Advanced",
+  "leaf": "PG Ch 24 — Functions, procedures & triggers",
+  "title": "PG Ch 24 · Functions, procedures & triggers",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 24 · Functions, procedures & triggers|C1",
+   "SQL|Concept checks — PG Ch 24 · Functions, procedures & triggers|C2"
+  ]
+ },
+ {
+  "id": "sql-ch25",
+  "track": "SQL",
+  "group": "Advanced",
+  "leaf": "PG Ch 25 — Materialized views & partitioning",
+  "title": "PG Ch 25 · Materialized views & partitioning",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 25 · Materialized views & partitioning|C1",
+   "SQL|Concept checks — PG Ch 25 · Materialized views & partitioning|C2"
+  ]
+ },
+ {
+  "id": "sql-ch26",
+  "track": "SQL",
+  "group": "Advanced",
+  "leaf": "PG Ch 26 — Performance & maintenance",
+  "title": "PG Ch 26 · Performance & maintenance",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 26 · Performance & maintenance|C1",
+   "SQL|Concept checks — PG Ch 26 · Performance & maintenance|C2"
+  ]
+ },
+ {
+  "id": "sql-ch27",
+  "track": "SQL",
+  "group": "Advanced",
+  "leaf": "PG Ch 27 — Security & row-level security",
+  "title": "PG Ch 27 · Security & row-level security",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 27 · Security & row-level security|C1",
+   "SQL|Concept checks — PG Ch 27 · Security & row-level security|C2"
+  ]
+ },
+ {
+  "id": "sql-ch28",
+  "track": "SQL",
+  "group": "Backend integration",
+  "leaf": "PG Ch 28 — Flyway migrations",
+  "title": "PG Ch 28 · Flyway migrations",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 28 · Flyway migrations|C1",
+   "SQL|Concept checks — PG Ch 28 · Flyway migrations|C2"
+  ]
+ },
+ {
+  "id": "sql-ch29",
+  "track": "SQL",
+  "group": "Backend integration",
+  "leaf": "PG Ch 29 — JPA/Hibernate with PostgreSQL",
+  "title": "PG Ch 29 · JPA/Hibernate with PostgreSQL",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 29 · JPA/Hibernate with PostgreSQL|C1",
+   "SQL|Concept checks — PG Ch 29 · JPA/Hibernate with PostgreSQL|C2"
+  ]
+ },
+ {
+  "id": "sql-ch30",
+  "track": "SQL",
+  "group": "Backend integration",
+  "leaf": "PG Ch 30 — @Transactional, isolation & the transfer race",
+  "title": "PG Ch 30 · @Transactional and safe concurrent updates",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 30 · @Transactional, isolation & the transfer race|C1",
+   "SQL|Concept checks — PG Ch 30 · @Transactional, isolation & the transfer race|C2"
+  ]
+ },
+ {
+  "id": "sql-ch31",
+  "track": "SQL",
+  "group": "Backend integration",
+  "leaf": "PG Ch 31 — Testcontainers",
+  "title": "PG Ch 31 · Testcontainers",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 31 · Testcontainers|C1",
+   "SQL|Concept checks — PG Ch 31 · Testcontainers|C2"
+  ]
+ },
+ {
+  "id": "sql-ch32",
+  "track": "SQL",
+  "group": "Backend integration",
+  "leaf": "PG Ch 32 — Backup, restore & replication",
+  "title": "PG Ch 32 · Backup, restore & replication",
+  "file": "sql",
+  "concepts": [],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 32 · Backup, restore & replication|C1",
+   "SQL|Concept checks — PG Ch 32 · Backup, restore & replication|C2"
+  ]
+ }
+]

@@ -1,0 +1,3046 @@
+{
+ "sql-ch01": {
+  "id": "sql-ch01",
+  "track": "SQL",
+  "group": "Beginner",
+  "title": "PG Ch 1 · Setup & tools",
+  "why": "Every PostgreSQL task starts with connecting and looking around. A few `psql` commands save a lot of guessing.",
+  "idea": "`psql` connects to a **server** (default port **5432**), into one **database**. Backslash commands describe things: `\\l` lists databases, `\\d name` describes one table, `\\?` lists them all.",
+  "intro": "Connect to a `club` database and look at its `players` table.",
+  "frames": [
+   {
+    "title": "Connect",
+    "caption": "Client → server → database → tables.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "client",
+        "label": "psql -h localhost -p 5432 club"
+       },
+       {
+        "who": "db",
+        "label": "server"
+       },
+       {
+        "who": "db",
+        "label": "database: club"
+       },
+       {
+        "who": "result",
+        "label": "prompt club=#"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Look around",
+    "caption": "Meta-commands run in `psql`, not on the server as SQL.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "command",
+       "shows"
+      ],
+      "rows": [
+       [
+        "\\l",
+        "databases"
+       ],
+       [
+        "\\d players",
+        "columns of players"
+       ],
+       [
+        "\\?",
+        "every meta-command"
+       ],
+       [
+        "\\q",
+        "quit"
+       ]
+      ],
+      "tones": ".w.."
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Backslash commands are `psql` features; other tools won't understand them.",
+   "End SQL statements with `;` or `psql` keeps waiting.",
+   "Check which database you're in before running changes."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 1 — Setup & tools",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 1 · Setup & tools|C1",
+   "SQL|Concept checks — PG Ch 1 · Setup & tools|C2"
+  ]
+ },
+ "sql-ch02": {
+  "id": "sql-ch02",
+  "track": "SQL",
+  "group": "Beginner",
+  "title": "PG Ch 2 · Data types",
+  "why": "The column type decides what can be stored and what happens at the edges. A type that is too small fails the day the data grows.",
+  "idea": "Pick the type by what the value **means**, then check it always fits: `integer` for counts, **`bigint`** for ids and counters that keep growing, `boolean` for flags, `date` for days.",
+  "intro": "A `players` table for a club.",
+  "frames": [
+   {
+    "title": "Types",
+    "caption": "One line per column: the meaning picks the type.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "column",
+       "type",
+       "example"
+      ],
+      "rows": [
+       [
+        "id",
+        "bigint",
+        "1"
+       ],
+       [
+        "name",
+        "text",
+        "Ana"
+       ],
+       [
+        "active",
+        "boolean",
+        "true"
+       ],
+       [
+        "born_on",
+        "date",
+        "2001-04-09"
+       ]
+      ],
+      "name": "players",
+      "tones": "..w."
+     }
+    ]
+   },
+   {
+    "title": "Ranges",
+    "caption": "Each integer type has a hard limit; going over is an error, not a wrap-around.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "type",
+       "largest value"
+      ],
+      "rows": [
+       [
+        "smallint",
+        "32,767"
+       ],
+       [
+        "integer",
+        "2,147,483,647"
+       ],
+       [
+        "bigint",
+        "9,223,372,036,854,775,807"
+       ]
+      ],
+      "tones": ".yg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Use `bigint` for ids that could pass two billion over the table's life.",
+   "Use `boolean` for flags rather than 'Y'/'N' text.",
+   "Check a column's type with `\\d table` before writing queries."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 2 — Data types",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 2 · Data types|C1",
+   "SQL|Concept checks — PG Ch 2 · Data types|C2"
+  ]
+ },
+ "sql-ch03": {
+  "id": "sql-ch03",
+  "track": "SQL",
+  "group": "Beginner",
+  "title": "PG Ch 3 · Creating tables",
+  "why": "A good table definition prevents bad data before any code runs: the right keys, defaults and types.",
+  "idea": "`CREATE TABLE` lists columns and their rules. Let the database generate ids with `GENERATED ALWAYS AS IDENTITY`, and use `DEFAULT` for values that are usually the same.",
+  "intro": "Create a `teams` table with an id, a name and a founded date.",
+  "frames": [
+   {
+    "title": "Define",
+    "caption": "Ids come from the database; the date defaults to today.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "create table teams (\n  id bigint generated always as identity primary key,\n  name text not null,\n  founded date default current_date\n);"
+     }
+    ]
+   },
+   {
+    "title": "Insert",
+    "caption": "Leave out id and founded: both are filled in.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "id",
+       "name",
+       "founded"
+      ],
+      "rows": [
+       [
+        "1",
+        "Owls",
+        "(today)"
+       ]
+      ],
+      "name": "teams",
+      "tones": "g"
+     },
+     {
+      "kind": "note",
+      "text": "insert into teams (name) values ('Owls');"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Give every table a primary key.",
+   "Add `NOT NULL` to columns that must always have a value.",
+   "Name columns in snake_case; quoted names become case-sensitive."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 3 — Creating tables",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 3 · Creating tables|C1",
+   "SQL|Concept checks — PG Ch 3 · Creating tables|C2"
+  ]
+ },
+ "sql-ch04": {
+  "id": "sql-ch04",
+  "track": "SQL",
+  "group": "Beginner",
+  "title": "PG Ch 4 · Constraints",
+  "why": "Constraints are rules the database enforces on every write, from every app. They are the last line of defence for clean data.",
+  "idea": "**NOT NULL**, **UNIQUE**, **CHECK**, **PRIMARY KEY** and **FOREIGN KEY** reject bad rows, whichever app sends them. A CHECK only fails when its result is **false**, so NULL gets through unless the column is NOT NULL.",
+  "intro": "`players` with `CHECK (score >= 0)` and a foreign key to `teams`.",
+  "frames": [
+   {
+    "title": "Writes checked",
+    "caption": "Bad rows are rejected; good rows are kept.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "name",
+       "team_id",
+       "score",
+       "result"
+      ],
+      "rows": [
+       [
+        "Ana",
+        "1",
+        "12",
+        "kept"
+       ],
+       [
+        "Ben",
+        "1",
+        "-3",
+        "CHECK fails"
+       ],
+       [
+        "Cy",
+        "9",
+        "5",
+        "no team 9"
+       ]
+      ],
+      "name": "insert into players",
+      "tones": "gxx"
+     }
+    ]
+   },
+   {
+    "title": "NULL and CHECK",
+    "caption": "NULL is \"unknown\", so a CHECK can't say it's false.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "rule",
+       "value",
+       "result"
+      ],
+      "rows": [
+       [
+        "CHECK (score >= 0)",
+        "NULL",
+        "passes"
+       ],
+       [
+        "score NOT NULL + CHECK",
+        "NULL",
+        "rejected"
+       ]
+      ],
+      "tones": "yg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Add NOT NULL when a CHECK must also reject missing values.",
+   "Name constraints (`constraint score_positive check …`) so errors are readable.",
+   "Add constraints in migrations, not by hand on one server."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 4 — Constraints",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 4 · Constraints|C1",
+   "SQL|Concept checks — PG Ch 4 · Constraints|C2"
+  ]
+ },
+ "sql-ch05": {
+  "id": "sql-ch05",
+  "track": "SQL",
+  "group": "Beginner",
+  "title": "PG Ch 5 · CRUD & RETURNING",
+  "why": "Insert, read, update, delete is daily work. `RETURNING` gives you the changed rows back without a second query.",
+  "idea": "`INSERT … RETURNING id` gives back generated values in the same statement. `UPDATE … RETURNING` and `DELETE … RETURNING` hand back the rows they changed.",
+  "intro": "Add a player and get its id; move a player to another team.",
+  "frames": [
+   {
+    "title": "RETURNING",
+    "caption": "The new id comes back with the insert.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "insert into players (name, team_id) values ('Dee', 2)\nreturning id;"
+     },
+     {
+      "kind": "table",
+      "cols": [
+       "id"
+      ],
+      "rows": [
+       [
+        "4"
+       ]
+      ],
+      "name": "result",
+      "tones": "g"
+     }
+    ]
+   },
+   {
+    "title": "UPDATE scope",
+    "caption": "Only rows matching WHERE change.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "id",
+       "name",
+       "team",
+       "score"
+      ],
+      "rows": [
+       [
+        "1",
+        "Ana",
+        "Owls",
+        "12"
+       ],
+       [
+        "2",
+        "Ben",
+        "Owls",
+        "7"
+       ],
+       [
+        "3",
+        "Cy",
+        "Foxes",
+        "9"
+       ]
+      ],
+      "name": "players",
+      "tones": ".w."
+     },
+     {
+      "kind": "note",
+      "text": "update players set team = 'Foxes' where id = 2;"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Run the WHERE as a SELECT first to see which rows it hits.",
+   "`RETURNING *` returns whole rows.",
+   "Wrap risky changes in a transaction you can roll back."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 5 — CRUD & RETURNING",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 5 · CRUD & RETURNING|C1",
+   "SQL|Concept checks — PG Ch 5 · CRUD & RETURNING|C2"
+  ]
+ },
+ "sql-ch06": {
+  "id": "sql-ch06",
+  "track": "SQL",
+  "group": "Beginner",
+  "title": "PG Ch 6 · Filtering & sorting",
+  "why": "Most queries pick some rows and sort them. Lists of allowed values and sorting by more than one column come up all the time.",
+  "idea": "`WHERE col IN (…)` keeps rows whose value is in the list. `ORDER BY a, b DESC` sorts by `a` first, then by `b` (highest first) **within** each `a`.",
+  "intro": "Owls and Foxes players, by team, best score first.",
+  "frames": [
+   {
+    "title": "IN list",
+    "caption": "Rows whose team is in the list are kept.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "id",
+       "name",
+       "team",
+       "score"
+      ],
+      "rows": [
+       [
+        "1",
+        "Ana",
+        "Owls",
+        "12"
+       ],
+       [
+        "2",
+        "Ben",
+        "Owls",
+        "7"
+       ],
+       [
+        "3",
+        "Cy",
+        "Foxes",
+        "9"
+       ],
+       [
+        "4",
+        "Dee",
+        "Hawks",
+        "15"
+       ]
+      ],
+      "name": "players",
+      "tones": "gggx"
+     },
+     {
+      "kind": "note",
+      "text": "where team in ('Owls', 'Foxes')"
+     }
+    ]
+   },
+   {
+    "title": "Two sort keys",
+    "caption": "Team A→Z, then score high→low inside each team.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "team",
+       "name",
+       "score"
+      ],
+      "rows": [
+       [
+        "Foxes",
+        "Cy",
+        "9"
+       ],
+       [
+        "Owls",
+        "Ana",
+        "12"
+       ],
+       [
+        "Owls",
+        "Ben",
+        "7"
+       ]
+      ],
+      "name": "order by team, score desc",
+      "tones": "ggg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Each column in ORDER BY has its own direction; ASC is the default.",
+   "`IN` with a subquery is covered in Ch 10.",
+   "Text sorts by the database collation, so check accented names."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 6 — Filtering & sorting",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 6 · Filtering & sorting|C1",
+   "SQL|Concept checks — PG Ch 6 · Filtering & sorting|C2"
+  ]
+ },
+ "sql-ch07": {
+  "id": "sql-ch07",
+  "track": "SQL",
+  "group": "Beginner",
+  "title": "PG Ch 7 · NULL handling",
+  "why": "NULL means unknown, not zero or empty. Treating it like a normal value silently drops rows.",
+  "idea": "NULL is not equal to anything. To find missing values use **`IS NULL`** / **`IS NOT NULL`**. To compare two values where either may be NULL, use **`IS DISTINCT FROM`**.",
+  "intro": "Find players without a nickname.",
+  "frames": [
+   {
+    "title": "The data",
+    "caption": "Ben has no nickname: the value is NULL, not an empty string.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "name",
+       "nickname"
+      ],
+      "rows": [
+       [
+        "Ana",
+        "Ace"
+       ],
+       [
+        "Ben",
+        "NULL"
+       ],
+       [
+        "Cy",
+        "''"
+       ]
+      ],
+      "name": "players",
+      "tones": ".y."
+     }
+    ]
+   },
+   {
+    "title": "IS NULL",
+    "caption": "Only Ben matches; Cy's empty string is a real value.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "name",
+       "nickname"
+      ],
+      "rows": [
+       [
+        "Ana",
+        "Ace"
+       ],
+       [
+        "Ben",
+        "NULL"
+       ],
+       [
+        "Cy",
+        "''"
+       ]
+      ],
+      "name": "players",
+      "tones": "xgx"
+     },
+     {
+      "kind": "note",
+      "text": "where nickname is null → **Ben**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "NULL is not '' and not 0.",
+   "Decide per column whether NULL is allowed; add NOT NULL when it isn't (Ch 4).",
+   "Show a placeholder only at display time, not by storing fake values."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 7 — NULL handling",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 7 · NULL handling|C1",
+   "SQL|Concept checks — PG Ch 7 · NULL handling|C2"
+  ]
+ },
+ "sql-ch08": {
+  "id": "sql-ch08",
+  "track": "SQL",
+  "group": "Intermediate",
+  "title": "PG Ch 8 · Joins",
+  "why": "Joins combine tables. Most join bugs are rows that vanish (INNER where you needed LEFT) or rows that multiply.",
+  "idea": "**INNER JOIN** keeps only matching pairs. **LEFT JOIN** keeps every left row, with NULLs where nothing matches. One left row joins to **every** matching right row.",
+  "intro": "Teams Owls and Foxes; players Ana and Ben are both Owls.",
+  "frames": [
+   {
+    "title": "Tables",
+    "caption": "Foxes has no players yet.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "id",
+       "name"
+      ],
+      "rows": [
+       [
+        "1",
+        "Owls"
+       ],
+       [
+        "2",
+        "Foxes"
+       ]
+      ],
+      "name": "teams"
+     },
+     {
+      "kind": "table",
+      "cols": [
+       "name",
+       "team_id"
+      ],
+      "rows": [
+       [
+        "Ana",
+        "1"
+       ],
+       [
+        "Ben",
+        "1"
+       ]
+      ],
+      "name": "players"
+     }
+    ]
+   },
+   {
+    "title": "INNER JOIN",
+    "caption": "Owls matches twice; Foxes has no match and is dropped.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "team",
+       "player"
+      ],
+      "rows": [
+       [
+        "Owls",
+        "Ana"
+       ],
+       [
+        "Owls",
+        "Ben"
+       ],
+       [
+        "Foxes",
+        "—"
+       ]
+      ],
+      "name": "teams join players",
+      "tones": "ggx"
+     }
+    ]
+   },
+   {
+    "title": "LEFT JOIN",
+    "caption": "Foxes is kept with a NULL player.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "team",
+       "player"
+      ],
+      "rows": [
+       [
+        "Owls",
+        "Ana"
+       ],
+       [
+        "Owls",
+        "Ben"
+       ],
+       [
+        "Foxes",
+        "NULL"
+       ]
+      ],
+      "name": "teams left join players",
+      "tones": "ggy"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Ask which side may have no match before choosing INNER or LEFT.",
+   "Alias tables (`t`, `p`) and qualify every column.",
+   "Count rows before and after a join when results look too big."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 8 — Joins",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 8 · Joins|C1",
+   "SQL|Concept checks — PG Ch 8 · Joins|C2"
+  ]
+ },
+ "sql-ch09": {
+  "id": "sql-ch09",
+  "track": "SQL",
+  "group": "Intermediate",
+  "title": "PG Ch 9 · Aggregation",
+  "why": "Aggregates turn many rows into one per group: totals, counts, bests. Reports are built from them.",
+  "idea": "`GROUP BY` makes one row per group, and aggregates (`sum`, `max`, `avg`, `count`) summarise each group. **WHERE filters rows before grouping; HAVING filters groups after.**",
+  "intro": "Total and best score per team.",
+  "frames": [
+   {
+    "title": "Groups",
+    "caption": "Rows are bucketed by team.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "team",
+       "score"
+      ],
+      "rows": [
+       [
+        "Owls",
+        "10"
+       ],
+       [
+        "Owls",
+        "14"
+       ],
+       [
+        "Owls",
+        "8"
+       ],
+       [
+        "Foxes",
+        "7"
+       ]
+      ],
+      "name": "scores",
+      "tones": "www."
+     }
+    ]
+   },
+   {
+    "title": "Aggregate",
+    "caption": "One row per team.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "team",
+       "sum",
+       "max"
+      ],
+      "rows": [
+       [
+        "Owls",
+        "32",
+        "14"
+       ],
+       [
+        "Foxes",
+        "7",
+        "7"
+       ]
+      ],
+      "name": "result",
+      "tones": "gg"
+     },
+     {
+      "kind": "note",
+      "text": "having sum(score) > 15 keeps **Owls**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Filter rows in WHERE when you can; it's cheaper than HAVING.",
+   "Name aggregate columns (`sum(score) as total`).",
+   "Sort the result with ORDER BY; GROUP BY doesn't promise an order."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 9 — Aggregation",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 9 · Aggregation|C1",
+   "SQL|Concept checks — PG Ch 9 · Aggregation|C2"
+  ]
+ },
+ "sql-ch10": {
+  "id": "sql-ch10",
+  "track": "SQL",
+  "group": "Intermediate",
+  "title": "PG Ch 10 · Subqueries & EXISTS",
+  "why": "Subqueries answer \"rows that do or don't have a match somewhere else\" without writing a join.",
+  "idea": "`IN (subquery)` keeps rows whose value appears in the subquery. `EXISTS (subquery)` asks \"is there at least one matching row?\" and is usually **correlated** with the outer row. Watch out for NULLs in `NOT IN` lists.",
+  "intro": "Players who have scored at least once, and players who never have.",
+  "frames": [
+   {
+    "title": "EXISTS",
+    "caption": "For each player, look for one matching score row.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "id",
+       "name"
+      ],
+      "rows": [
+       [
+        "1",
+        "Ana"
+       ],
+       [
+        "2",
+        "Ben"
+       ]
+      ],
+      "name": "players",
+      "tones": "gx"
+     },
+     {
+      "kind": "table",
+      "cols": [
+       "player_id",
+       "points"
+      ],
+      "rows": [
+       [
+        "1",
+        "3"
+       ],
+       [
+        "1",
+        "5"
+       ]
+      ],
+      "name": "scores"
+     },
+     {
+      "kind": "note",
+      "text": "`where exists (select 1 from scores s where s.player_id = p.id)` → **Ana**"
+     }
+    ]
+   },
+   {
+    "title": "NOT EXISTS",
+    "caption": "The opposite: no matching row.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "id",
+       "name"
+      ],
+      "rows": [
+       [
+        "1",
+        "Ana"
+       ],
+       [
+        "2",
+        "Ben"
+       ]
+      ],
+      "name": "players",
+      "tones": "xg"
+     },
+     {
+      "kind": "note",
+      "text": "`where not exists (…)` → **Ben**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "A correlated subquery refers to a column of the outer row.",
+   "`SELECT 1` inside EXISTS is a convention; the columns aren't used.",
+   "EXISTS stops looking as soon as it finds one row."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 10 — Subqueries & EXISTS",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 10 · Subqueries & EXISTS|C1",
+   "SQL|Concept checks — PG Ch 10 · Subqueries & EXISTS|C2"
+  ]
+ },
+ "sql-ch11": {
+  "id": "sql-ch11",
+  "track": "SQL",
+  "group": "Intermediate",
+  "title": "PG Ch 11 · Set operations",
+  "why": "Set operations stack query results: combine two lists, find what's common, or what's missing.",
+  "idea": "**UNION** removes duplicate rows; **UNION ALL** keeps them. **INTERSECT** keeps rows in both; **EXCEPT** keeps rows in the first only.",
+  "intro": "Names from this season's and last season's rosters.",
+  "frames": [
+   {
+    "title": "Two lists",
+    "caption": "Ana is in both.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "name"
+      ],
+      "rows": [
+       [
+        "Ana"
+       ],
+       [
+        "Ben"
+       ]
+      ],
+      "name": "2026"
+     },
+     {
+      "kind": "table",
+      "cols": [
+       "name"
+      ],
+      "rows": [
+       [
+        "Ana"
+       ],
+       [
+        "Cy"
+       ]
+      ],
+      "name": "2025"
+     }
+    ]
+   },
+   {
+    "title": "Results",
+    "caption": "Same inputs, four operators.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "operator",
+       "rows"
+      ],
+      "rows": [
+       [
+        "UNION",
+        "Ana, Ben, Cy"
+       ],
+       [
+        "UNION ALL",
+        "Ana, Ben, Ana, Cy"
+       ],
+       [
+        "INTERSECT",
+        "Ana"
+       ],
+       [
+        "EXCEPT",
+        "Ben"
+       ]
+      ],
+      "tones": "gygg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Result column names come from the first SELECT.",
+   "Write each SELECT so it can run on its own first."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 11 — Set operations",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 11 · Set operations|C1",
+   "SQL|Concept checks — PG Ch 11 · Set operations|C2"
+  ]
+ },
+ "sql-ch12": {
+  "id": "sql-ch12",
+  "track": "SQL",
+  "group": "Intermediate",
+  "title": "PG Ch 12 · CASE & conditional aggregation",
+  "why": "Reports often need several counts side by side. CASE and FILTER do that in one pass instead of many queries.",
+  "idea": "`CASE WHEN … THEN … ELSE … END` picks a value per row. `count(*) FILTER (WHERE …)` counts only matching rows inside a GROUP BY.",
+  "intro": "Wins and losses per team from a `results` table.",
+  "frames": [
+   {
+    "title": "Rows",
+    "caption": "Each match result is W or L.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "team",
+       "result"
+      ],
+      "rows": [
+       [
+        "Owls",
+        "W"
+       ],
+       [
+        "Owls",
+        "L"
+       ],
+       [
+        "Owls",
+        "W"
+       ],
+       [
+        "Foxes",
+        "L"
+       ]
+      ],
+      "name": "results"
+     }
+    ]
+   },
+   {
+    "title": "One pass",
+    "caption": "Two filtered counts per team.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "team",
+       "wins",
+       "losses"
+      ],
+      "rows": [
+       [
+        "Owls",
+        "2",
+        "1"
+       ],
+       [
+        "Foxes",
+        "0",
+        "1"
+       ]
+      ],
+      "name": "result",
+      "tones": "gg"
+     },
+     {
+      "kind": "code",
+      "text": "count(*) filter (where result = 'W') as wins"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "FILTER is PostgreSQL's clean form of `sum(case when … then 1 else 0 end)`.",
+   "Give every computed column a name with `as`."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 12 — CASE & conditional aggregation",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 12 · CASE & conditional aggregation|C1",
+   "SQL|Concept checks — PG Ch 12 · CASE & conditional aggregation|C2"
+  ]
+ },
+ "sql-ch13": {
+  "id": "sql-ch13",
+  "track": "SQL",
+  "group": "Intermediate",
+  "title": "PG Ch 13 · String, date & math functions",
+  "why": "Built-in functions clean up and present data: replace text, pick the larger value, format dates for people.",
+  "idea": "Text functions (`replace`, `upper`, `trim`), comparison helpers (`greatest`, `least`) and `to_char` for formatting all work per row, inside SELECT.",
+  "intro": "Tidy a team name and show each player's better score.",
+  "frames": [
+   {
+    "title": "Text",
+    "caption": "Each function returns a new value; the stored data doesn't change.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "expression",
+       "result"
+      ],
+      "rows": [
+       [
+        "replace('Owls FC', 'FC', 'Club')",
+        "'Owls Club'"
+       ],
+       [
+        "upper('owls')",
+        "'OWLS'"
+       ],
+       [
+        "trim('  Owls ')",
+        "'Owls'"
+       ]
+      ],
+      "tones": "ggg"
+     }
+    ]
+   },
+   {
+    "title": "Pick a value",
+    "caption": "greatest/least compare across columns in one row.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "name",
+       "home",
+       "away",
+       "greatest(home, away)"
+      ],
+      "rows": [
+       [
+        "Ana",
+        "12",
+        "15",
+        "15"
+       ],
+       [
+        "Ben",
+        "9",
+        "4",
+        "9"
+       ]
+      ],
+      "name": "players",
+      "tones": "gg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Functions on a column inside WHERE can stop an index being used (Ch 18).",
+   "Format for display at the end; store dates as dates."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 13 — String, date & math functions",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 13 · String, date & math functions|C1",
+   "SQL|Concept checks — PG Ch 13 · String, date & math functions|C2"
+  ]
+ },
+ "sql-ch14": {
+  "id": "sql-ch14",
+  "track": "SQL",
+  "group": "Intermediate",
+  "title": "PG Ch 14 · CTEs & views",
+  "why": "Long queries get hard to read. CTEs name each step so the query reads top to bottom.",
+  "idea": "`WITH name AS (…)` names a subquery for **one statement**. Several CTEs can follow each other, and a later one can read an earlier one.",
+  "intro": "The top scorer (or scorers, on a tie), built in two named steps.",
+  "frames": [
+   {
+    "title": "Steps",
+    "caption": "Each CTE feeds the next.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "db",
+        "label": "scores"
+       },
+       {
+        "who": "you",
+        "label": "WITH totals AS (sum per player)"
+       },
+       {
+        "who": "you",
+        "label": "best AS (highest total FROM totals)"
+       },
+       {
+        "who": "you",
+        "label": "SELECT … FROM totals JOIN best"
+       },
+       {
+        "who": "result",
+        "label": "top scorers"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Written out",
+    "caption": "Read it like a recipe.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "with totals as (select player_id, sum(points) as pts from scores group by player_id),\n     best as (select max(pts) as pts from totals)\nselect t.player_id from totals t join best b on t.pts = b.pts;"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Name each step after what it holds (`totals`, `best`).",
+   "Run each step on its own while you build the query."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 14 — CTEs & views",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 14 · CTEs & views|C1",
+   "SQL|Concept checks — PG Ch 14 · CTEs & views|C2"
+  ]
+ },
+ "sql-ch15": {
+  "id": "sql-ch15",
+  "track": "SQL",
+  "group": "Intermediate",
+  "title": "PG Ch 15 · Upsert (ON CONFLICT)",
+  "why": "\"Insert if new, update if it exists\" is common. One statement does it without a separate lookup.",
+  "idea": "`INSERT … ON CONFLICT (col) DO UPDATE SET …` updates the existing row instead of failing; `DO NOTHING` skips it. Inside DO UPDATE, `EXCLUDED` holds the values you tried to insert.",
+  "intro": "Record a player's best score; insert the first time, update after.",
+  "frames": [
+   {
+    "title": "First time",
+    "caption": "No existing row for player 3, so it is inserted.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "player_id",
+       "best"
+      ],
+      "rows": [
+       [
+        "3",
+        "12"
+       ]
+      ],
+      "name": "best_scores",
+      "tones": "g"
+     }
+    ]
+   },
+   {
+    "title": "Conflict",
+    "caption": "Player 3 exists, so the update branch runs and keeps the larger value.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "player_id",
+       "best"
+      ],
+      "rows": [
+       [
+        "3",
+        "15"
+       ]
+      ],
+      "name": "best_scores",
+      "tones": "y"
+     },
+     {
+      "kind": "code",
+      "text": "insert into best_scores values (3, 15)\non conflict (player_id) do update\n  set best = greatest(best_scores.best, excluded.best);"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "`best_scores.best` is the stored value; `excluded.best` is the new one.",
+   "Check the conflict target column is the one you mean."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 15 — Upsert (ON CONFLICT)",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 15 · Upsert (ON CONFLICT)|C1",
+   "SQL|Concept checks — PG Ch 15 · Upsert (ON CONFLICT)|C2"
+  ]
+ },
+ "sql-ch16": {
+  "id": "sql-ch16",
+  "track": "SQL",
+  "group": "Advanced",
+  "title": "PG Ch 16 · Window functions",
+  "why": "Ranking, running totals and \"compare with the previous row\" are window functions. They're a favourite interview topic.",
+  "idea": "A window function computes over related rows **without collapsing them**. `OVER (PARTITION BY … ORDER BY …)` says which rows belong together and in what order.",
+  "intro": "Rank players by score: 30, 30, 20.",
+  "frames": [
+   {
+    "title": "Ties",
+    "caption": "Three numbering functions, same order.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "name",
+       "score",
+       "row_number",
+       "rank",
+       "dense_rank"
+      ],
+      "rows": [
+       [
+        "Ana",
+        "30",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "Ben",
+        "30",
+        "2",
+        "1",
+        "1"
+       ],
+       [
+        "Cy",
+        "20",
+        "3",
+        "3",
+        "2"
+       ]
+      ],
+      "name": "order by score desc",
+      "tones": "wwy"
+     }
+    ]
+   },
+   {
+    "title": "Partition",
+    "caption": "`PARTITION BY team` restarts numbering per team; rows stay.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "team",
+       "name",
+       "row_number in team"
+      ],
+      "rows": [
+       [
+        "Owls",
+        "Ana",
+        "1"
+       ],
+       [
+        "Owls",
+        "Ben",
+        "2"
+       ],
+       [
+        "Foxes",
+        "Cy",
+        "1"
+       ]
+      ],
+      "tones": "ggg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Name a window once with `WINDOW w AS (…)` when several columns use it.",
+   "Add a tiebreaker column to ORDER BY for a stable ROW_NUMBER."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 16 — Window functions",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 16 · Window functions|C1",
+   "SQL|Concept checks — PG Ch 16 · Window functions|C2"
+  ]
+ },
+ "sql-ch17": {
+  "id": "sql-ch17",
+  "track": "SQL",
+  "group": "Advanced",
+  "title": "PG Ch 17 · Recursive CTEs",
+  "why": "Trees and chains (mentors, categories, routes) need a query that repeats. Recursive CTEs do that.",
+  "idea": "`WITH RECURSIVE` starts from a first query, then keeps joining the rows it just produced to find the next level, adding them with `UNION ALL`.",
+  "intro": "Walk a coaching chain: Ana coaches Ben, Ben coaches Cy.",
+  "frames": [
+   {
+    "title": "Start",
+    "caption": "Begin with Ana.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "name",
+       "depth"
+      ],
+      "rows": [
+       [
+        "Ana",
+        "0"
+       ]
+      ],
+      "name": "step 1",
+      "tones": "w"
+     }
+    ]
+   },
+   {
+    "title": "Repeat",
+    "caption": "Each pass adds who the last rows coach, until no one is left.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "name",
+       "depth"
+      ],
+      "rows": [
+       [
+        "Ana",
+        "0"
+       ],
+       [
+        "Ben",
+        "1"
+       ],
+       [
+        "Cy",
+        "2"
+       ]
+      ],
+      "name": "result",
+      "tones": "ggg"
+     },
+     {
+      "kind": "note",
+      "text": "pass 3 finds nobody, so it stops"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Test the starting query on its own first.",
+   "Keep the recursive part as small as possible."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 17 — Recursive CTEs",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 17 · Recursive CTEs|C1",
+   "SQL|Concept checks — PG Ch 17 · Recursive CTEs|C2"
+  ]
+ },
+ "sql-ch18": {
+  "id": "sql-ch18",
+  "track": "SQL",
+  "group": "Advanced",
+  "title": "PG Ch 18 · Indexes",
+  "why": "Indexes make lookups fast. Knowing what an index is helps you decide when one will help.",
+  "idea": "A B-tree index keeps a **sorted copy** of a column with pointers to the rows, so `WHERE score = 15` jumps to the right place instead of reading every row.",
+  "intro": "An index on `players (score)`.",
+  "frames": [
+   {
+    "title": "Sorted copy",
+    "caption": "The index is ordered; each entry points back to a row.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "7",
+       "9",
+       "12",
+       "15",
+       "15",
+       "20"
+      ],
+      "label": "index on score (sorted)",
+      "tones": "...ww."
+     },
+     {
+      "kind": "note",
+      "text": "score = 15 → two entries → two rows"
+     }
+    ]
+   },
+   {
+    "title": "With and without",
+    "caption": "Only the indexed column gets the shortcut.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "WHERE",
+       "how it reads"
+      ],
+      "rows": [
+       [
+        "score = 15",
+        "index scan"
+       ],
+       [
+        "name = 'Ana'",
+        "reads every row (no index on name)"
+       ]
+      ],
+      "tones": "gx"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Check with EXPLAIN that the index is used (Ch 19).",
+   "Index the columns your WHERE and JOIN use most."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 18 — Indexes",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 18 · Indexes|C1",
+   "SQL|Concept checks — PG Ch 18 · Indexes|C2"
+  ]
+ },
+ "sql-ch19": {
+  "id": "sql-ch19",
+  "track": "SQL",
+  "group": "Advanced",
+  "title": "PG Ch 19 · EXPLAIN & ANALYZE",
+  "why": "When a query is slow, EXPLAIN shows what PostgreSQL decided to do. Reading it beats guessing.",
+  "idea": "`EXPLAIN` prints the **plan** as a tree: scans at the bottom, joins and sorts above. Read it from the most indented line outward.",
+  "intro": "Why does a team lookup read the whole table?",
+  "frames": [
+   {
+    "title": "Before",
+    "caption": "No index on team_id: every row is read.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "Seq Scan on players\n  Filter: (team_id = 3)"
+     }
+    ]
+   },
+   {
+    "title": "After",
+    "caption": "With an index on team_id, the plan changes.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "Index Scan using players_team_id_idx on players\n  Index Cond: (team_id = 3)"
+     },
+     {
+      "kind": "note",
+      "text": "compare plans before and after each change"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Compare plans before and after adding an index.",
+   "Try plans on data shaped like production; tiny test tables mislead."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 19 — EXPLAIN & ANALYZE",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 19 · EXPLAIN & ANALYZE|C1",
+   "SQL|Concept checks — PG Ch 19 · EXPLAIN & ANALYZE|C2"
+  ]
+ },
+ "sql-ch20": {
+  "id": "sql-ch20",
+  "track": "SQL",
+  "group": "Advanced",
+  "title": "PG Ch 20 · Transactions & ACID",
+  "why": "Transactions group changes so they all happen or none do. They are the base of every safe write.",
+  "idea": "`BEGIN … COMMIT` makes several statements one unit; `ROLLBACK` undoes all of them. Without BEGIN, most clients run each statement as its own transaction (**autocommit**).",
+  "intro": "Record a match: insert the result and update both teams' points.",
+  "frames": [
+   {
+    "title": "All or nothing",
+    "caption": "Three statements, one unit.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "BEGIN"
+       },
+       {
+        "who": "db",
+        "label": "insert result"
+       },
+       {
+        "who": "db",
+        "label": "update team A points"
+       },
+       {
+        "who": "db",
+        "label": "update team B points"
+       },
+       {
+        "who": "result",
+        "label": "COMMIT"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Changed your mind",
+    "caption": "ROLLBACK undoes every statement since BEGIN.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "statement",
+       "after ROLLBACK"
+      ],
+      "rows": [
+       [
+        "insert result",
+        "gone"
+       ],
+       [
+        "update team A",
+        "gone"
+       ],
+       [
+        "update team B",
+        "gone"
+       ]
+      ],
+      "tones": "xxx"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Group statements that must succeed together in one transaction.",
+   "Check your client's autocommit setting."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 20 — Transactions & ACID",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 20 · Transactions & ACID|C1",
+   "SQL|Concept checks — PG Ch 20 · Transactions & ACID|C2"
+  ]
+ },
+ "sql-ch21": {
+  "id": "sql-ch21",
+  "track": "SQL",
+  "group": "Advanced",
+  "title": "PG Ch 21 · Isolation levels & MVCC",
+  "why": "Many users read and write at once. MVCC is how PostgreSQL lets them without readers and writers blocking each other.",
+  "idea": "PostgreSQL keeps **row versions**. An UPDATE writes a new version; each transaction sees the versions that were committed for its snapshot. You can ask for a stricter **isolation level** per transaction.",
+  "intro": "One session reads a team's points while another updates them.",
+  "frames": [
+   {
+    "title": "Versions",
+    "caption": "The reader sees the committed version.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "version",
+       "points",
+       "visible to reader?"
+      ],
+      "rows": [
+       [
+        "v1 (committed)",
+        "10",
+        "yes"
+       ],
+       [
+        "v2 (not committed)",
+        "15",
+        "no"
+       ]
+      ],
+      "name": "teams (versions)",
+      "tones": "gx"
+     }
+    ]
+   },
+   {
+    "title": "Choosing a level",
+    "caption": "Set it at the start of the transaction.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "begin isolation level repeatable read;\n-- statements\ncommit;"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Pick the lowest level that keeps your rule true.",
+   "Writers still wait for other writers on the same row."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 21 — Isolation levels & MVCC",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 21 · Isolation levels & MVCC|C1",
+   "SQL|Concept checks — PG Ch 21 · Isolation levels & MVCC|C2"
+  ]
+ },
+ "sql-ch22": {
+  "id": "sql-ch22",
+  "track": "SQL",
+  "group": "Advanced",
+  "title": "PG Ch 22 · Locking",
+  "why": "Sometimes you must stop others from changing a row until you're done. Row locks do that.",
+  "idea": "`SELECT … FOR UPDATE` locks the rows it returns. Other writers on those rows **wait** until your transaction ends. `NOWAIT` turns waiting into an immediate error.",
+  "intro": "Two scorekeepers update the same team.",
+  "frames": [
+   {
+    "title": "Waiting",
+    "caption": "T2 waits for T1's lock.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "time",
+       "T1",
+       "T2"
+      ],
+      "rows": [
+       [
+        "1",
+        "select … for update (Owls)",
+        ""
+       ],
+       [
+        "2",
+        "update Owls",
+        "update Owls → waits"
+       ],
+       [
+        "3",
+        "commit",
+        "continues"
+       ]
+      ],
+      "tones": "wyg"
+     }
+    ]
+   },
+   {
+    "title": "Don't wait",
+    "caption": "With NOWAIT, T2 gets an error at once instead of queueing.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "select * from teams where id = 1\n  for update nowait;\n-- ERROR: could not obtain lock"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Lock only the rows you are going to change.",
+   "Hold locks briefly: do slow work before or after the transaction."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 22 — Locking",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 22 · Locking|C1",
+   "SQL|Concept checks — PG Ch 22 · Locking|C2"
+  ]
+ },
+ "sql-ch23": {
+  "id": "sql-ch23",
+  "track": "SQL",
+  "group": "Advanced",
+  "title": "PG Ch 23 · JSONB",
+  "why": "JSONB stores flexible data inside a row: settings, tags, payloads. You still query it with SQL.",
+  "idea": "`jsonb` columns hold documents. `?` tests whether a top-level key exists, and `jsonb_build_object` builds JSON from columns.",
+  "intro": "Player settings stored as `prefs jsonb`.",
+  "frames": [
+   {
+    "title": "Key exists",
+    "caption": "Only rows whose prefs have a `theme` key are kept.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "name",
+       "prefs"
+      ],
+      "rows": [
+       [
+        "Ana",
+        "{\"theme\": \"dark\"}"
+       ],
+       [
+        "Ben",
+        "{\"lang\": \"mr\"}"
+       ]
+      ],
+      "name": "players",
+      "tones": "gx"
+     },
+     {
+      "kind": "note",
+      "text": "where prefs ? 'theme' → **Ana**"
+     }
+    ]
+   },
+   {
+    "title": "Build JSON",
+    "caption": "Turn columns into a document.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "select jsonb_build_object('name', name, 'score', score) from players;"
+     },
+     {
+      "kind": "note",
+      "text": "→ {\"name\": \"Ana\", \"score\": 12}"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Build JSON with functions instead of gluing strings.",
+   "Keep the same keys and value types across rows."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 23 — JSONB",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 23 · JSONB|C1",
+   "SQL|Concept checks — PG Ch 23 · JSONB|C2"
+  ]
+ },
+ "sql-ch24": {
+  "id": "sql-ch24",
+  "track": "SQL",
+  "group": "Advanced",
+  "title": "PG Ch 24 · Functions, procedures & triggers",
+  "why": "Some logic belongs in the database: small reusable calculations and automatic side effects of writes.",
+  "idea": "A **function** returns a value and can be used inside SELECT. A **trigger** runs a function automatically on INSERT, UPDATE or DELETE, once per row or once per statement.",
+  "intro": "A bonus calculation, and a log row for every new score.",
+  "frames": [
+   {
+    "title": "Function",
+    "caption": "Reusable maths inside queries.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "create function bonus(score int) returns int\n  language sql as $$ select score * 2 $$;\nselect name, bonus(score) from players;"
+     }
+    ]
+   },
+   {
+    "title": "AFTER INSERT trigger",
+    "caption": "Each new score also writes a log row.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "INSERT INTO scores …"
+       },
+       {
+        "who": "db",
+        "label": "AFTER INSERT FOR EACH ROW"
+       },
+       {
+        "who": "db",
+        "label": "insert into score_log"
+       },
+       {
+        "who": "result",
+        "label": "score + log row"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "A FOR EACH ROW trigger fires once per row; FOR EACH STATEMENT once per statement.",
+   "Name triggers after what they do (`log_score_insert`)."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 24 — Functions, procedures & triggers",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 24 · Functions, procedures & triggers|C1",
+   "SQL|Concept checks — PG Ch 24 · Functions, procedures & triggers|C2"
+  ]
+ },
+ "sql-ch25": {
+  "id": "sql-ch25",
+  "track": "SQL",
+  "group": "Advanced",
+  "title": "PG Ch 25 · Materialized views & partitioning",
+  "why": "Big tables and heavy reports need tricks: store precomputed results, or split the table so queries read less.",
+  "idea": "A **materialized view** stores the rows of a query, so reading it is fast, but it only changes when refreshed. **Partitioning** splits a table (e.g. by month) so a query can skip partitions it doesn't need.",
+  "intro": "Season scores partitioned by month, plus a stored team leaderboard.",
+  "frames": [
+   {
+    "title": "Stored result",
+    "caption": "The leaderboard keeps its rows until it is refreshed.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "team",
+       "total"
+      ],
+      "rows": [
+       [
+        "Owls",
+        "40"
+       ],
+       [
+        "Foxes",
+        "31"
+       ]
+      ],
+      "name": "leaderboard (stored)",
+      "tones": "yy"
+     },
+     {
+      "kind": "note",
+      "text": "new scores show up after `refresh materialized view leaderboard`"
+     }
+    ]
+   },
+   {
+    "title": "Skipping partitions",
+    "caption": "A March filter reads only the March partition.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "partition",
+       "scanned?"
+      ],
+      "rows": [
+       [
+        "scores_2026_02",
+        "no"
+       ],
+       [
+        "scores_2026_03",
+        "yes"
+       ],
+       [
+        "scores_2026_04",
+        "no"
+       ]
+      ],
+      "tones": "xgx"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Filters must use the partition key for partitions to be skipped.",
+   "Decide how often a materialized view needs refreshing."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 25 — Materialized views & partitioning",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 25 · Materialized views & partitioning|C1",
+   "SQL|Concept checks — PG Ch 25 · Materialized views & partitioning|C2"
+  ]
+ },
+ "sql-ch26": {
+  "id": "sql-ch26",
+  "track": "SQL",
+  "group": "Advanced",
+  "title": "PG Ch 26 · Performance & maintenance",
+  "why": "PostgreSQL keeps old row versions for MVCC. Background cleanup keeps tables lean and plans good.",
+  "idea": "UPDATE and DELETE leave **dead row versions** behind. **Autovacuum** runs in the background to clean them up and refresh statistics; you can watch what it did.",
+  "intro": "A busy `scores` table updated all day.",
+  "frames": [
+   {
+    "title": "Dead rows",
+    "caption": "Each update writes a new version; the old one is dead.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "id",
+       "points",
+       "state"
+      ],
+      "rows": [
+       [
+        "7",
+        "10",
+        "dead"
+       ],
+       [
+        "7",
+        "12",
+        "dead"
+       ],
+       [
+        "7",
+        "15",
+        "live"
+       ]
+      ],
+      "name": "scores (on disk)",
+      "tones": "xxg"
+     }
+    ]
+   },
+   {
+    "title": "Watch it",
+    "caption": "Check when cleanup last ran.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "select relname, n_dead_tup, last_autovacuum\nfrom pg_stat_user_tables where relname = 'scores';"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Watch autovacuum activity in `pg_stat_user_tables`.",
+   "Very busy tables may need their own autovacuum settings."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 26 — Performance & maintenance",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 26 · Performance & maintenance|C1",
+   "SQL|Concept checks — PG Ch 26 · Performance & maintenance|C2"
+  ]
+ },
+ "sql-ch27": {
+  "id": "sql-ch27",
+  "track": "SQL",
+  "group": "Advanced",
+  "title": "PG Ch 27 · Security & row-level security",
+  "why": "Database security is roles, grants and, when needed, rules about which rows each user may see.",
+  "idea": "Grant each role only what it needs. **Row-level security** adds policies that filter rows for every query. With RLS enabled and **no policy**, normal roles see **no rows**.",
+  "intro": "Each team's coach should see only their team's players.",
+  "frames": [
+   {
+    "title": "Policy",
+    "caption": "The same SELECT returns different rows per coach.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "name",
+       "team"
+      ],
+      "rows": [
+       [
+        "Ana",
+        "Owls"
+       ],
+       [
+        "Cy",
+        "Foxes"
+       ]
+      ],
+      "name": "players (seen by the Owls coach)",
+      "tones": "gx"
+     },
+     {
+      "kind": "code",
+      "text": "alter table players enable row level security;\ncreate policy own_team on players\n  using (team = current_setting('app.team'));"
+     }
+    ]
+   },
+   {
+    "title": "Grants",
+    "caption": "Roles get only what they need.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "role",
+       "can"
+      ],
+      "rows": [
+       [
+        "coach",
+        "SELECT players"
+       ],
+       [
+        "app_writer",
+        "INSERT, UPDATE players"
+       ]
+      ],
+      "tones": "gg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Test policies by switching roles (`SET ROLE coach`).",
+   "Grant to group roles, then grant those roles to users."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 27 — Security & row-level security",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 27 · Security & row-level security|C1",
+   "SQL|Concept checks — PG Ch 27 · Security & row-level security|C2"
+  ]
+ },
+ "sql-ch28": {
+  "id": "sql-ch28",
+  "track": "SQL",
+  "group": "Backend integration",
+  "title": "PG Ch 28 · Flyway migrations",
+  "why": "Schema changes must run the same way on every machine. Flyway runs versioned SQL files in order and remembers what ran.",
+  "idea": "Name files `V1__create_teams.sql`, `V2__…`, and so on. Flyway records each applied version in `flyway_schema_history` and runs only the new ones, in version order.",
+  "intro": "The club app adds a `scores` table in version 4.",
+  "frames": [
+   {
+    "title": "History",
+    "caption": "Versions 1–3 are recorded as applied.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "version",
+       "script",
+       "state"
+      ],
+      "rows": [
+       [
+        "1",
+        "V1__teams.sql",
+        "applied"
+       ],
+       [
+        "2",
+        "V2__players.sql",
+        "applied"
+       ],
+       [
+        "3",
+        "V3__results.sql",
+        "applied"
+       ]
+      ],
+      "name": "flyway_schema_history",
+      "tones": "ggg"
+     }
+    ]
+   },
+   {
+    "title": "Next start",
+    "caption": "Only the new file runs.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "version",
+       "script",
+       "state"
+      ],
+      "rows": [
+       [
+        "1",
+        "V1__teams.sql",
+        "skipped"
+       ],
+       [
+        "2",
+        "V2__players.sql",
+        "skipped"
+       ],
+       [
+        "3",
+        "V3__results.sql",
+        "skipped"
+       ],
+       [
+        "4",
+        "V4__scores.sql",
+        "runs now"
+       ]
+      ],
+      "name": "flyway_schema_history",
+      "tones": "mmmw"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Two underscores separate the version and the description.",
+   "Keep each migration small and reviewable."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 28 — Flyway migrations",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 28 · Flyway migrations|C1",
+   "SQL|Concept checks — PG Ch 28 · Flyway migrations|C2"
+  ]
+ },
+ "sql-ch29": {
+  "id": "sql-ch29",
+  "track": "SQL",
+  "group": "Backend integration",
+  "title": "PG Ch 29 · JPA/Hibernate with PostgreSQL",
+  "why": "JPA writes SQL for you, but PostgreSQL details still matter: who owns the schema and how values are stored.",
+  "idea": "Let **Flyway own the schema** and set `ddl-auto` to `validate` (or `none`). Store enums with **`@Enumerated(EnumType.STRING)`**; the default stores the ordinal number.",
+  "intro": "A `Player` entity with a `Position` enum declared as GOALKEEPER, MIDFIELD, FORWARD.",
+  "frames": [
+   {
+    "title": "Schema owner",
+    "caption": "Hibernate checks; Flyway changes.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "db",
+        "label": "Flyway migrations"
+       },
+       {
+        "who": "spring",
+        "label": "Hibernate ddl-auto = validate"
+       },
+       {
+        "who": "result",
+        "label": "fails fast if entity and table differ"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Enums",
+    "caption": "Ordinals break when the enum is reordered.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "mapping",
+       "stored for MIDFIELD"
+      ],
+      "rows": [
+       [
+        "default (ORDINAL)",
+        "1"
+       ],
+       [
+        "EnumType.STRING",
+        "'MIDFIELD'"
+       ]
+      ],
+      "tones": "xg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Never use `create-drop` or `update` against a real database.",
+   "Log SQL in development to see what Hibernate runs."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 29 — JPA/Hibernate with PostgreSQL",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 29 · JPA/Hibernate with PostgreSQL|C1",
+   "SQL|Concept checks — PG Ch 29 · JPA/Hibernate with PostgreSQL|C2"
+  ]
+ },
+ "sql-ch30": {
+  "id": "sql-ch30",
+  "track": "SQL",
+  "group": "Backend integration",
+  "title": "PG Ch 30 · @Transactional and safe concurrent updates",
+  "why": "Two requests updating the same row at once is the classic backend race. The safest fixes let the database do the arithmetic.",
+  "idea": "When a change is simple maths on the current value, write it as **one UPDATE** (`points = points + 5`). PostgreSQL locks the row for that statement, so concurrent updates queue up instead of overwriting each other.",
+  "intro": "Two matches finish at once and both add points to the Owls.",
+  "frames": [
+   {
+    "title": "Two sessions",
+    "caption": "Both send the same atomic statement.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "update teams set points = points + 5 where id = 1;"
+     }
+    ]
+   },
+   {
+    "title": "Result",
+    "caption": "The second waits for the first, then adds to the new value.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "step",
+       "session A",
+       "session B",
+       "points"
+      ],
+      "rows": [
+       [
+        "start",
+        "",
+        "",
+        "10"
+       ],
+       [
+        "A updates",
+        "+5",
+        "waits",
+        "15"
+       ],
+       [
+        "B updates",
+        "",
+        "+5",
+        "20"
+       ]
+      ],
+      "tones": ".gg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Prefer one atomic UPDATE when the change is simple arithmetic.",
+   "Check the affected row count when an UPDATE has extra conditions."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 30 — @Transactional, isolation & the transfer race",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 30 · @Transactional, isolation & the transfer race|C1",
+   "SQL|Concept checks — PG Ch 30 · @Transactional, isolation & the transfer race|C2"
+  ]
+ },
+ "sql-ch31": {
+  "id": "sql-ch31",
+  "track": "SQL",
+  "group": "Backend integration",
+  "title": "PG Ch 31 · Testcontainers",
+  "why": "Tests against a fake database pass and production fails. Testcontainers runs a real PostgreSQL in Docker for your tests.",
+  "idea": "A test starts a **real PostgreSQL container**, the app connects to it, migrations run, and the tests use it like production. Docker must be available where the tests run.",
+  "intro": "Integration tests for the club app.",
+  "frames": [
+   {
+    "title": "Test run",
+    "caption": "The container starts, migrations run, tests use it.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "you",
+        "label": "@Testcontainers test"
+       },
+       {
+        "who": "db",
+        "label": "postgres container"
+       },
+       {
+        "who": "spring",
+        "label": "app connects to the container"
+       },
+       {
+        "who": "db",
+        "label": "Flyway migrations"
+       },
+       {
+        "who": "result",
+        "label": "tests on real PostgreSQL"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "After the run",
+    "caption": "The container is thrown away; nothing leaks between runs.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "result",
+        "label": "tests finish"
+       },
+       {
+        "who": "db",
+        "label": "container stopped and removed"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Run migrations in tests the same way as in production.",
+   "Give each test its own rows, or clean up between tests."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 31 — Testcontainers",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 31 · Testcontainers|C1",
+   "SQL|Concept checks — PG Ch 31 · Testcontainers|C2"
+  ]
+ },
+ "sql-ch32": {
+  "id": "sql-ch32",
+  "track": "SQL",
+  "group": "Backend integration",
+  "title": "PG Ch 32 · Backup, restore & replication",
+  "why": "Data loss happens: bad deletes, broken disks. A backup only counts if you can restore it.",
+  "idea": "Keep backups **away from the database server**, run restores **regularly** to prove they work, and remember that a **replica copies mistakes** too.",
+  "intro": "The club database's backup routine.",
+  "frames": [
+   {
+    "title": "Routine",
+    "caption": "Backups are only half the job.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "step",
+       "why"
+      ],
+      "rows": [
+       [
+        "back up every night",
+        "recent copy"
+       ],
+       [
+        "store off the server",
+        "survives a lost disk"
+       ],
+       [
+        "test-restore weekly",
+        "proves it works"
+       ]
+      ],
+      "tones": "ggw"
+     }
+    ]
+   },
+   {
+    "title": "Replica is not a backup",
+    "caption": "A mistaken DELETE reaches the replica too.",
+    "blocks": [
+     {
+      "kind": "flow",
+      "steps": [
+       {
+        "who": "db",
+        "label": "primary: DELETE …"
+       },
+       {
+        "who": "db",
+        "label": "replica applies it"
+       },
+       {
+        "who": "missing",
+        "label": "both lose the rows"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "A replica copies mistakes too; it isn't a backup.",
+   "Write down and rehearse the restore steps."
+  ],
+  "samples": [],
+  "leaf": "PG Ch 32 — Backup, restore & replication",
+  "legend": [
+   {
+    "tone": "g",
+    "label": "row kept"
+   },
+   {
+    "tone": "x",
+    "label": "row dropped"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "w",
+    "label": "in focus"
+   }
+  ],
+  "checkKeys": [
+   "SQL|Concept checks — PG Ch 32 · Backup, restore & replication|C1",
+   "SQL|Concept checks — PG Ch 32 · Backup, restore & replication|C2"
+  ]
+ }
+}

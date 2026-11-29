@@ -1,0 +1,2504 @@
+{
+ "dsa-arrays-hashing": {
+  "id": "dsa-arrays-hashing",
+  "track": "DSA",
+  "group": "Arrays & Hashing",
+  "title": "Arrays & Hashing",
+  "why": "Most \"have I seen this before?\" or \"how many of each?\" questions drop from O(n²) to O(n) once a set or map remembers what you've already passed.",
+  "idea": "Walk the array once and keep what you've seen in a set or a map, so every question about earlier values costs O(1). A **set** answers *seen?*; a **map** also answers *where?* or *how many?*.",
+  "intro": "Find the first value that shows up a second time in `[5, 3, 8, 3, 5]`.",
+  "frames": [
+   {
+    "title": "Remember",
+    "caption": "i = 1: 5 and 3 are new. Add each one to the set after checking it.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "5",
+       "3",
+       "8",
+       "3",
+       "5"
+      ],
+      "tones": "gw...",
+      "pointers": [
+       {
+        "i": 1,
+        "label": "i"
+       }
+      ]
+     },
+     {
+      "kind": "chips",
+      "label": "seen",
+      "items": [
+       "5",
+       "3"
+      ],
+      "tone": "g"
+     }
+    ]
+   },
+   {
+    "title": "Still new",
+    "caption": "i = 2: 8 isn't in the set either, so it goes in too.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "5",
+       "3",
+       "8",
+       "3",
+       "5"
+      ],
+      "tones": "ggw..",
+      "pointers": [
+       {
+        "i": 2,
+        "label": "i"
+       }
+      ]
+     },
+     {
+      "kind": "chips",
+      "label": "seen",
+      "items": [
+       "5",
+       "3",
+       "8"
+      ],
+      "tone": "g"
+     }
+    ]
+   },
+   {
+    "title": "Found",
+    "caption": "i = 3: 3 is already in the set. That's the first repeat, so stop here. The 5 at index 4 is never reached.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "5",
+       "3",
+       "8",
+       "3",
+       "5"
+      ],
+      "tones": "gygym",
+      "pointers": [
+       {
+        "i": 3,
+        "label": "i"
+       }
+      ]
+     },
+     {
+      "kind": "chips",
+      "label": "seen",
+      "items": [
+       "5",
+       "3",
+       "8"
+      ],
+      "tone": "g"
+     },
+     {
+      "kind": "note",
+      "text": "answer: **3**, found in one pass"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Pick the structure by the question: a set for *seen or not*, a map for *where* (value to index) or *how many* (value to count).",
+   "The set can end up holding all n values, so the space is O(n). Say it out loud with the time.",
+   "Lookups are O(1) **on average**. Say \"average\" in an interview."
+  ],
+  "samples": [
+   "[5, 3, 8, 3, 5]"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "done / kept"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "x",
+    "label": "dropped"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Arrays & Hashing|C1",
+   "DSA|Concept checks — Arrays & Hashing|C2"
+  ]
+ },
+ "dsa-two-pointers": {
+  "id": "dsa-two-pointers",
+  "track": "DSA",
+  "group": "Two Pointers",
+  "title": "Two Pointers",
+  "why": "Sorted input plus \"find a pair\" or \"compare both ends\" usually means two indexes walking inward: O(n) instead of checking every pair.",
+  "idea": "Put one pointer at each end. At every step, decide which end is settled for good, use it, and move **only that** pointer.",
+  "intro": "Return the squares of the sorted array `[-4, -1, 2, 3]` in sorted order. The biggest square is always at one of the two ends.",
+  "frames": [
+   {
+    "title": "Compare ends",
+    "caption": "L = -4 (16) and R = 3 (9). 16 is bigger, so it goes in the last slot and L moves right.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "-4",
+       "-1",
+       "2",
+       "3"
+      ],
+      "tones": "w..w",
+      "pointers": [
+       {
+        "i": 0,
+        "label": "L"
+       },
+       {
+        "i": 3,
+        "label": "R"
+       }
+      ]
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "·",
+       "·",
+       "·",
+       "16"
+      ],
+      "label": "output, filled from the back",
+      "tones": "...g"
+     }
+    ]
+   },
+   {
+    "title": "Other side",
+    "caption": "L = -1 (1) and R = 3 (9). Now 9 wins, so it fills the next slot and R moves left.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "-4",
+       "-1",
+       "2",
+       "3"
+      ],
+      "tones": "mw.w",
+      "pointers": [
+       {
+        "i": 1,
+        "label": "L"
+       },
+       {
+        "i": 3,
+        "label": "R"
+       }
+      ]
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "·",
+       "·",
+       "9",
+       "16"
+      ],
+      "label": "output",
+      "tones": "..gg"
+     }
+    ]
+   },
+   {
+    "title": "Meet",
+    "caption": "L = -1 (1) and R = 2 (4): 4 goes next. Then L and R meet on -1, and its square fills slot 0.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "-4",
+       "-1",
+       "2",
+       "3"
+      ],
+      "tones": "mwwm",
+      "pointers": [
+       {
+        "i": 1,
+        "label": "L"
+       },
+       {
+        "i": 2,
+        "label": "R"
+       }
+      ]
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "4",
+       "9",
+       "16"
+      ],
+      "label": "output",
+      "tones": "gggg"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Move a pointer because of a rule you can defend (here: the bigger square is the only one you can place for sure), not by habit.",
+   "Negatives are why you can't square in place: on the left side the order flips.",
+   "Each step moves one pointer by one, so the whole walk is at most n steps."
+  ],
+  "samples": [
+   "[-4, -1, 2, 3]"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "done / kept"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "x",
+    "label": "dropped"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Two Pointers|C1",
+   "DSA|Concept checks — Two Pointers|C2"
+  ]
+ },
+ "dsa-sliding-window": {
+  "id": "dsa-sliding-window",
+  "track": "DSA",
+  "group": "Sliding Window",
+  "title": "Sliding Window",
+  "why": "Interviews love **\"longest or shortest subarray (or substring) that…\"**. A sliding window answers it in one pass, O(n), instead of checking every pair.",
+  "idea": "Keep a window `[left, right]` that always obeys the rule. Move **right** to grow it. When the rule breaks, move **left** to shrink it until the rule holds again.",
+  "intro": "Longest run in `[1, 0, 1, 1, 0, 1, 1]` if you may flip **at most one** 0. The rule: at most one 0 inside the window.",
+  "frames": [
+   {
+    "title": "Grow",
+    "caption": "right moves to index 3. Only one 0 inside, so the window keeps growing.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "1"
+      ],
+      "tones": "wwww...",
+      "pointers": [
+       {
+        "i": 3,
+        "label": "R"
+       },
+       {
+        "i": 0,
+        "label": "L",
+        "below": true
+       }
+      ]
+     },
+     {
+      "kind": "chips",
+      "label": "zeros in window",
+      "items": [
+       "1"
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "length **4**"
+     }
+    ]
+   },
+   {
+    "title": "Shrink",
+    "caption": "right reads a second 0, so the rule breaks. Drop index 0 (a 1, still two zeros), then drop index 1 (the 0). Now left is 2.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "1"
+      ],
+      "tones": "xxwww..",
+      "pointers": [
+       {
+        "i": 4,
+        "label": "R"
+       },
+       {
+        "i": 2,
+        "label": "L",
+        "below": true
+       }
+      ]
+     },
+     {
+      "kind": "chips",
+      "label": "zeros in window",
+      "items": [
+       "1"
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "length **3**"
+     }
+    ]
+   },
+   {
+    "title": "Best so far",
+    "caption": "right reaches the end with one 0 inside. This window is the longest one seen.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "0",
+       "1",
+       "1",
+       "0",
+       "1",
+       "1"
+      ],
+      "tones": "mmwwwww",
+      "pointers": [
+       {
+        "i": 6,
+        "label": "R"
+       },
+       {
+        "i": 2,
+        "label": "L",
+        "below": true
+       }
+      ]
+     },
+     {
+      "kind": "chips",
+      "label": "zeros in window",
+      "items": [
+       "1"
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "length **5**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Write down the rule the window must always obey before you write any code.",
+   "Each element enters once and leaves at most once, so the whole walk is O(n).",
+   "Record the answer only at moments when the window obeys the rule."
+  ],
+  "samples": [
+   "[1, 0, 1, 1, 0, 1, 1]"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in the window"
+   },
+   {
+    "tone": "x",
+    "label": "left just passed it"
+   },
+   {
+    "tone": "m",
+    "label": "outside the window"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Sliding Window|C1",
+   "DSA|Concept checks — Sliding Window|C2"
+  ]
+ },
+ "dsa-stack": {
+  "id": "dsa-stack",
+  "track": "DSA",
+  "group": "Stack",
+  "title": "Stack",
+  "why": "When the newest unfinished thing must be handled first (brackets, undo, \"next bigger\"), a stack gives O(1) push and pop at the top.",
+  "idea": "Push items as they arrive. When something closes or cancels, it always deals with the **top**. A *monotonic* stack is the same tool with one extra rule: pop while the top breaks the order before you push.",
+  "intro": "Type `ab#c#d`, where `#` deletes the previous character. What text is left?",
+  "frames": [
+   {
+    "title": "Push",
+    "caption": "a and b arrive, so both are pushed. b is on top.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "a",
+       "b",
+       "#",
+       "c",
+       "#",
+       "d"
+      ],
+      "tones": "ww....",
+      "pointers": [
+       {
+        "i": 1,
+        "label": "i"
+       }
+      ]
+     },
+     {
+      "kind": "stack",
+      "items": [
+       "a",
+       "b"
+      ],
+      "tones": ".w",
+      "label": "stack"
+     }
+    ]
+   },
+   {
+    "title": "Pop",
+    "caption": "`#` cancels the newest character, which is the top: b is popped.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "a",
+       "b",
+       "#",
+       "c",
+       "#",
+       "d"
+      ],
+      "tones": "gxw...",
+      "pointers": [
+       {
+        "i": 2,
+        "label": "i"
+       }
+      ]
+     },
+     {
+      "kind": "stack",
+      "items": [
+       "a"
+      ],
+      "tones": ".",
+      "label": "stack"
+     }
+    ]
+   },
+   {
+    "title": "Finish",
+    "caption": "c is pushed, the next `#` pops it, then d is pushed. Reading the stack bottom to top gives the text.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "a",
+       "b",
+       "#",
+       "c",
+       "#",
+       "d"
+      ],
+      "tones": "gxgxgw",
+      "pointers": [
+       {
+        "i": 5,
+        "label": "i"
+       }
+      ]
+     },
+     {
+      "kind": "stack",
+      "items": [
+       "a",
+       "d"
+      ],
+      "tones": ".w",
+      "label": "stack"
+     },
+     {
+      "kind": "note",
+      "text": "text: **ad**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Use `ArrayDeque` with `push`, `pop` and `peek`, not the old synchronized `Stack` class.",
+   "Whatever is left on the stack at the end is unfinished work (unmatched brackets, items with no answer yet). Decide what that means for your answer.",
+   "A monotonic stack often stores **indexes**, not values, so you can work out distances later."
+  ],
+  "samples": [
+   "ab#c#d",
+   "xy##z"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "done / kept"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   },
+   {
+    "tone": "x",
+    "label": "dropped"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Stack|C1",
+   "DSA|Concept checks — Stack|C2"
+  ]
+ },
+ "dsa-binary-search": {
+  "id": "dsa-binary-search",
+  "track": "DSA",
+  "group": "Binary Search",
+  "title": "Binary Search",
+  "why": "Sorted data, or any yes/no question that flips once (\"is speed k fast enough?\"), can be searched in O(log n): about 20 steps for a million items.",
+  "idea": "Keep a range that must contain the answer. Look at the middle, decide which half can't hold the answer, and throw that half away.",
+  "intro": "Find 27 in the sorted array `[3, 9, 14, 20, 27, 31, 40]`.",
+  "frames": [
+   {
+    "title": "Middle",
+    "caption": "The range is 0 to 6 and the middle is index 3 (20). 20 is smaller than 27, so the answer can only be to the right.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "3",
+       "9",
+       "14",
+       "20",
+       "27",
+       "31",
+       "40"
+      ],
+      "tones": "wwwywww",
+      "pointers": [
+       {
+        "i": 0,
+        "label": "lo",
+        "below": true
+       },
+       {
+        "i": 3,
+        "label": "mid"
+       },
+       {
+        "i": 6,
+        "label": "hi",
+        "below": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Halve",
+    "caption": "The range is now 4 to 6 and the middle is 5 (31). 31 is bigger than 27, so drop the right side.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "3",
+       "9",
+       "14",
+       "20",
+       "27",
+       "31",
+       "40"
+      ],
+      "tones": "mmmmwyw",
+      "pointers": [
+       {
+        "i": 4,
+        "label": "lo",
+        "below": true
+       },
+       {
+        "i": 5,
+        "label": "mid"
+       },
+       {
+        "i": 6,
+        "label": "hi",
+        "below": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Found",
+    "caption": "Only index 4 is left, and it holds 27. Three looks instead of five.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "3",
+       "9",
+       "14",
+       "20",
+       "27",
+       "31",
+       "40"
+      ],
+      "tones": "mmmmgmm",
+      "pointers": [
+       {
+        "i": 4,
+        "label": "mid"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Test the first item, the last item, and a value that isn't there.",
+   "Say what the method returns when the target is missing.",
+   "It needs a question that flips exactly once: sorted values, or \"too slow / fast enough\" as k grows."
+  ],
+  "samples": [
+   "[3, 9, 14, 20, 27, 31, 40]"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "still possible"
+   },
+   {
+    "tone": "y",
+    "label": "middle we look at"
+   },
+   {
+    "tone": "g",
+    "label": "found"
+   },
+   {
+    "tone": "m",
+    "label": "thrown away"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Binary Search|C1",
+   "DSA|Concept checks — Binary Search|C2"
+  ]
+ },
+ "dsa-linked-list": {
+  "id": "dsa-linked-list",
+  "track": "DSA",
+  "group": "Linked List",
+  "title": "Linked List",
+  "why": "Linked lists test whether you can rewire pointers without losing nodes. You can't jump to an index, so every trick is about which `next` you save first.",
+  "idea": "A list is boxes joined by `next` arrows. You can only walk forward, one box at a time, and you change the list by changing arrows. Draw the boxes, then change one arrow at a time.",
+  "intro": "Insert a new node 5 right after the node 4 in `4 -> 7 -> 9`.",
+  "frames": [
+   {
+    "title": "Start",
+    "caption": "`cur` is on 4. The new node 5 isn't linked to anything yet.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "4",
+       "7",
+       "9"
+      ],
+      "tones": "w..",
+      "pointers": [
+       {
+        "i": 0,
+        "label": "cur"
+       }
+      ],
+      "arrows": true
+     },
+     {
+      "kind": "chips",
+      "label": "new node",
+      "items": [
+       "5"
+      ],
+      "tone": "y"
+     }
+    ]
+   },
+   {
+    "title": "Link the rest",
+    "caption": "First `n.next = cur.next`: 5 now points at 7, so 7 and 9 are safe.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "4",
+       "7",
+       "9"
+      ],
+      "tones": "w..",
+      "pointers": [
+       {
+        "i": 0,
+        "label": "cur"
+       }
+      ],
+      "arrows": true
+     },
+     {
+      "kind": "chips",
+      "label": "5.next",
+      "items": [
+       "7"
+      ],
+      "tone": "g"
+     }
+    ]
+   },
+   {
+    "title": "Link in",
+    "caption": "Then `cur.next = n`: 4 points at 5, and the list is whole.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "4",
+       "5",
+       "7",
+       "9"
+      ],
+      "tones": ".g..",
+      "arrows": true
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Order matters: link the new node to the rest first, then link the old node to it.",
+   "Reaching position k costs O(k) steps. There's no random access.",
+   "Draw three boxes on paper before you code. Most pointer bugs show up on the drawing."
+  ],
+  "samples": [
+   "4 -> 7 -> 9"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "cur"
+   },
+   {
+    "tone": "y",
+    "label": "not linked yet"
+   },
+   {
+    "tone": "g",
+    "label": "just linked"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Linked List|C1",
+   "DSA|Concept checks — Linked List|C2"
+  ]
+ },
+ "dsa-trees": {
+  "id": "dsa-trees",
+  "track": "DSA",
+  "group": "Trees",
+  "title": "Trees",
+  "why": "Most tree questions are one recursive question asked at every node: \"what do my two children tell me, and what do I add?\"",
+  "idea": "Solve it for the left subtree and the right subtree, combine the two results with the current node, and return. An empty subtree (`null`) returns the neutral value, such as 0 for a sum.",
+  "intro": "Add up every value in this tree. Each node returns the sum of its own subtree.",
+  "frames": [
+   {
+    "title": "Left side",
+    "caption": "The left subtree (3 with children 1 and 6) returns 3 + 1 + 6 = 10.",
+    "blocks": [
+     {
+      "kind": "tree",
+      "nodes": [
+       "8",
+       "3",
+       "10",
+       "1",
+       "6",
+       null,
+       "14"
+      ],
+      "tones": ".w.ww.."
+     }
+    ]
+   },
+   {
+    "title": "Right side",
+    "caption": "The right subtree (10 with a right child 14) returns 10 + 14 = 24. Its missing left child returns 0.",
+    "blocks": [
+     {
+      "kind": "tree",
+      "nodes": [
+       "8",
+       "3",
+       "10",
+       "1",
+       "6",
+       null,
+       "14"
+      ],
+      "tones": ".gwgg.w"
+     }
+    ]
+   },
+   {
+    "title": "Combine",
+    "caption": "The root adds itself: 8 + 10 + 24 = 42.",
+    "blocks": [
+     {
+      "kind": "tree",
+      "nodes": [
+       "8",
+       "3",
+       "10",
+       "1",
+       "6",
+       null,
+       "14"
+      ],
+      "tones": "wgggg.g"
+     },
+     {
+      "kind": "note",
+      "text": "sum = **42**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Write the `null` case first. It's your base case.",
+   "Say in one sentence what each call returns (a sum, a height, yes/no) before you write it.",
+   "Decide whether the work happens before the children (top-down) or after them (bottom-up)."
+  ],
+  "samples": [
+   "8, 3, 10, 1, 6"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "being solved"
+   },
+   {
+    "tone": "g",
+    "label": "already returned"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Trees|C1",
+   "DSA|Concept checks — Trees|C2"
+  ]
+ },
+ "dsa-heap": {
+  "id": "dsa-heap",
+  "track": "DSA",
+  "group": "Heap / Priority Queue",
+  "title": "Heap / Priority Queue",
+  "why": "Whenever you repeatedly need \"the smallest (or largest) right now\" while items keep arriving, a heap gives it in O(log n) per step instead of re-sorting.",
+  "idea": "A `PriorityQueue` keeps the smallest item on top. `poll()` removes it and `offer()` adds one, each O(log n). For the largest on top, pass `Comparator.reverseOrder()`.",
+  "intro": "Join ropes of length `4, 3, 2, 6` into one. Joining two ropes costs their total length. Always join the two shortest.",
+  "frames": [
+   {
+    "title": "Two smallest",
+    "caption": "The heap's top is 2. Poll 2 and 3, join them (cost 5) and offer 5 back.",
+    "blocks": [
+     {
+      "kind": "tree",
+      "nodes": [
+       "2",
+       "4",
+       "3",
+       "6"
+      ],
+      "tones": "w.w."
+     },
+     {
+      "kind": "chips",
+      "label": "cost so far",
+      "items": [
+       "5"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Again",
+    "caption": "The heap is now 4, 6, 5. Poll 4 and 5, join them (cost 9) and offer 9.",
+    "blocks": [
+     {
+      "kind": "tree",
+      "nodes": [
+       "4",
+       "6",
+       "5"
+      ],
+      "tones": "w.w"
+     },
+     {
+      "kind": "chips",
+      "label": "cost so far",
+      "items": [
+       "5 + 9 = 14"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Last join",
+    "caption": "Only 6 and 9 are left. Join them (cost 15).",
+    "blocks": [
+     {
+      "kind": "tree",
+      "nodes": [
+       "6",
+       "9"
+      ],
+      "tones": "ww"
+     },
+     {
+      "kind": "chips",
+      "label": "total cost",
+      "items": [
+       "14 + 15 = 29"
+      ],
+      "tone": "g"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Java's `PriorityQueue` is a **min**-heap unless you pass a comparator.",
+   "Looping over a `PriorityQueue` doesn't give sorted order. Only repeated `poll()` does.",
+   "`peek()` shows the top without removing it, and returns `null` on an empty queue."
+  ],
+  "samples": [
+   "4, 3, 2, 6"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "polled this step"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Heap / Priority Queue|C1",
+   "DSA|Concept checks — Heap / Priority Queue|C2"
+  ]
+ },
+ "dsa-backtracking": {
+  "id": "dsa-backtracking",
+  "track": "DSA",
+  "group": "Backtracking",
+  "title": "Backtracking",
+  "why": "\"List all ways\" or \"find an arrangement that fits the rules\" is a search over choices. Backtracking explores them without building every invalid one.",
+  "idea": "At each step, **choose** an option, **recurse**, then **undo** the choice so the next option starts clean. Stop early (*prune*) as soon as a partial answer breaks a rule.",
+  "intro": "Build binary strings of length 3 where no two 1s sit next to each other. Each level of the tree picks the next digit.",
+  "frames": [
+   {
+    "title": "Choose",
+    "caption": "Pick 0, then 0 again. The path `00` is still valid, so keep going deeper.",
+    "blocks": [
+     {
+      "kind": "tree",
+      "nodes": [
+       "·",
+       "0",
+       "1",
+       "00",
+       "01",
+       "10",
+       "11"
+      ],
+      "tones": "ww.w..."
+     },
+     {
+      "kind": "chips",
+      "label": "path",
+      "items": [
+       "0",
+       "0"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Undo, try next",
+    "caption": "Back at `0`: remove the last digit, then try 1. `01` is valid.",
+    "blocks": [
+     {
+      "kind": "tree",
+      "nodes": [
+       "·",
+       "0",
+       "1",
+       "00",
+       "01",
+       "10",
+       "11"
+      ],
+      "tones": "ww.gw.."
+     },
+     {
+      "kind": "chips",
+      "label": "path",
+      "items": [
+       "0",
+       "1"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Prune",
+    "caption": "On the right branch, `11` already breaks the rule. Cut it here and skip everything below it.",
+    "blocks": [
+     {
+      "kind": "tree",
+      "nodes": [
+       "·",
+       "0",
+       "1",
+       "00",
+       "01",
+       "10",
+       "11"
+      ],
+      "tones": "wgwgggx"
+     },
+     {
+      "kind": "chips",
+      "label": "path",
+      "items": [
+       "1",
+       "1"
+      ],
+      "tone": "x"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Draw the recursion tree for a 3-item input before you code.",
+   "Count the leaves of the recursion tree to estimate the running time.",
+   "Prune as early as possible. That's where the speed comes from."
+  ],
+  "samples": [
+   "no two 1s next to each other"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "current path"
+   },
+   {
+    "tone": "g",
+    "label": "explored"
+   },
+   {
+    "tone": "x",
+    "label": "pruned"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Backtracking|C1",
+   "DSA|Concept checks — Backtracking|C2"
+  ]
+ },
+ "dsa-tries": {
+  "id": "dsa-tries",
+  "track": "DSA",
+  "group": "Tries",
+  "title": "Tries",
+  "why": "Autocomplete, \"does any word start with…\" and word search in a grid need fast prefix lookups. A trie answers them in O(length of the prefix).",
+  "idea": "Each node is one character, with a child for each possible next character and an *end-of-word* flag. Insert and search both walk one node per letter.",
+  "intro": "Insert `mop`, `mob` and `sun`, then look up the prefix `mo`.",
+  "frames": [
+   {
+    "title": "Insert mop",
+    "caption": "Walk from the root and create m, o, p. Mark p as the end of a word.",
+    "blocks": [
+     {
+      "kind": "graph",
+      "nodes": [
+       {
+        "id": "·",
+        "x": 50,
+        "y": 0
+       },
+       {
+        "id": "m",
+        "x": 25,
+        "y": 35
+       },
+       {
+        "id": "o",
+        "x": 25,
+        "y": 68
+       },
+       {
+        "id": "p",
+        "x": 10,
+        "y": 100
+       }
+      ],
+      "edges": [
+       [
+        "·",
+        "m"
+       ],
+       [
+        "m",
+        "o"
+       ],
+       [
+        "o",
+        "p"
+       ]
+      ],
+      "tones": {
+       "m": "w",
+       "o": "w",
+       "p": "g"
+      },
+      "directed": true
+     }
+    ]
+   },
+   {
+    "title": "Share prefix",
+    "caption": "`mob` reuses m and o and only adds b. `sun` starts its own branch.",
+    "blocks": [
+     {
+      "kind": "graph",
+      "nodes": [
+       {
+        "id": "·",
+        "x": 50,
+        "y": 0
+       },
+       {
+        "id": "m",
+        "x": 25,
+        "y": 35
+       },
+       {
+        "id": "s",
+        "x": 75,
+        "y": 35
+       },
+       {
+        "id": "o",
+        "x": 25,
+        "y": 68
+       },
+       {
+        "id": "u",
+        "x": 75,
+        "y": 68
+       },
+       {
+        "id": "p",
+        "x": 10,
+        "y": 100
+       },
+       {
+        "id": "b",
+        "x": 40,
+        "y": 100
+       },
+       {
+        "id": "n",
+        "x": 75,
+        "y": 100
+       }
+      ],
+      "edges": [
+       [
+        "·",
+        "m"
+       ],
+       [
+        "·",
+        "s"
+       ],
+       [
+        "m",
+        "o"
+       ],
+       [
+        "s",
+        "u"
+       ],
+       [
+        "o",
+        "p"
+       ],
+       [
+        "o",
+        "b"
+       ],
+       [
+        "u",
+        "n"
+       ]
+      ],
+      "tones": {
+       "b": "w",
+       "s": "w",
+       "u": "w",
+       "n": "w",
+       "p": "g"
+      },
+      "directed": true
+     }
+    ]
+   },
+   {
+    "title": "Prefix mo",
+    "caption": "Follow m, then o. Two finished words hang below: mop and mob. `mo` itself is not a word, because o has no end flag.",
+    "blocks": [
+     {
+      "kind": "graph",
+      "nodes": [
+       {
+        "id": "·",
+        "x": 50,
+        "y": 0
+       },
+       {
+        "id": "m",
+        "x": 25,
+        "y": 35
+       },
+       {
+        "id": "s",
+        "x": 75,
+        "y": 35
+       },
+       {
+        "id": "o",
+        "x": 25,
+        "y": 68
+       },
+       {
+        "id": "u",
+        "x": 75,
+        "y": 68
+       },
+       {
+        "id": "p",
+        "x": 10,
+        "y": 100
+       },
+       {
+        "id": "b",
+        "x": 40,
+        "y": 100
+       },
+       {
+        "id": "n",
+        "x": 75,
+        "y": 100
+       }
+      ],
+      "edges": [
+       [
+        "·",
+        "m"
+       ],
+       [
+        "·",
+        "s"
+       ],
+       [
+        "m",
+        "o"
+       ],
+       [
+        "s",
+        "u"
+       ],
+       [
+        "o",
+        "p"
+       ],
+       [
+        "o",
+        "b"
+       ],
+       [
+        "u",
+        "n"
+       ]
+      ],
+      "tones": {
+       "m": "w",
+       "o": "w",
+       "p": "g",
+       "b": "g",
+       "s": "m",
+       "u": "m",
+       "n": "m"
+      },
+      "directed": true
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "A prefix isn't a word. Keep a separate end-of-word flag on each node.",
+   "Insert and search both cost one step per letter, no matter how many words are stored."
+  ],
+  "samples": [
+   "mop",
+   "mob",
+   "sun"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "walked or added now"
+   },
+   {
+    "tone": "g",
+    "label": "end of a word"
+   },
+   {
+    "tone": "m",
+    "label": "other branch"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Tries|C1",
+   "DSA|Concept checks — Tries|C2"
+  ]
+ },
+ "dsa-graphs": {
+  "id": "dsa-graphs",
+  "track": "DSA",
+  "group": "Graphs",
+  "title": "Graphs",
+  "why": "Islands, fewest steps in a maze, course order: many questions are graphs in disguise. BFS and DFS visit every node once, O(V + E).",
+  "idea": "Keep a **visited** set and a frontier. BFS uses a queue and explores level by level, which gives the shortest path when edges have no weights. DFS goes deep first, with recursion or a stack.",
+  "intro": "BFS from A in this graph: A–B, A–C, B–D, C–D, D–E.",
+  "frames": [
+   {
+    "title": "Start",
+    "caption": "Put A in the queue and mark it visited.",
+    "blocks": [
+     {
+      "kind": "graph",
+      "nodes": [
+       {
+        "id": "A",
+        "x": 0,
+        "y": 50
+       },
+       {
+        "id": "B",
+        "x": 33,
+        "y": 10
+       },
+       {
+        "id": "C",
+        "x": 33,
+        "y": 90
+       },
+       {
+        "id": "D",
+        "x": 66,
+        "y": 50
+       },
+       {
+        "id": "E",
+        "x": 100,
+        "y": 50
+       }
+      ],
+      "edges": [
+       [
+        "A",
+        "B"
+       ],
+       [
+        "A",
+        "C"
+       ],
+       [
+        "B",
+        "D"
+       ],
+       [
+        "C",
+        "D"
+       ],
+       [
+        "D",
+        "E"
+       ]
+      ],
+      "tones": {
+       "A": "w"
+      }
+     },
+     {
+      "kind": "chips",
+      "label": "queue",
+      "items": [
+       "A"
+      ]
+     },
+     {
+      "kind": "chips",
+      "label": "visited",
+      "items": [
+       "A"
+      ],
+      "tone": "g"
+     }
+    ]
+   },
+   {
+    "title": "Level 1",
+    "caption": "Take A out and queue its unvisited neighbours, B and C. Mark them visited as they are queued.",
+    "blocks": [
+     {
+      "kind": "graph",
+      "nodes": [
+       {
+        "id": "A",
+        "x": 0,
+        "y": 50
+       },
+       {
+        "id": "B",
+        "x": 33,
+        "y": 10
+       },
+       {
+        "id": "C",
+        "x": 33,
+        "y": 90
+       },
+       {
+        "id": "D",
+        "x": 66,
+        "y": 50
+       },
+       {
+        "id": "E",
+        "x": 100,
+        "y": 50
+       }
+      ],
+      "edges": [
+       [
+        "A",
+        "B"
+       ],
+       [
+        "A",
+        "C"
+       ],
+       [
+        "B",
+        "D"
+       ],
+       [
+        "C",
+        "D"
+       ],
+       [
+        "D",
+        "E"
+       ]
+      ],
+      "tones": {
+       "A": "g",
+       "B": "w",
+       "C": "w"
+      }
+     },
+     {
+      "kind": "chips",
+      "label": "queue",
+      "items": [
+       "B",
+       "C"
+      ]
+     },
+     {
+      "kind": "chips",
+      "label": "visited",
+      "items": [
+       "A",
+       "B",
+       "C"
+      ],
+      "tone": "g"
+     }
+    ]
+   },
+   {
+    "title": "No repeats",
+    "caption": "B queues D. When C looks at D, D is already visited, so it isn't queued twice. D is next out of the queue, and it will queue E.",
+    "blocks": [
+     {
+      "kind": "graph",
+      "nodes": [
+       {
+        "id": "A",
+        "x": 0,
+        "y": 50
+       },
+       {
+        "id": "B",
+        "x": 33,
+        "y": 10
+       },
+       {
+        "id": "C",
+        "x": 33,
+        "y": 90
+       },
+       {
+        "id": "D",
+        "x": 66,
+        "y": 50
+       },
+       {
+        "id": "E",
+        "x": 100,
+        "y": 50
+       }
+      ],
+      "edges": [
+       [
+        "A",
+        "B"
+       ],
+       [
+        "A",
+        "C"
+       ],
+       [
+        "B",
+        "D"
+       ],
+       [
+        "C",
+        "D"
+       ],
+       [
+        "D",
+        "E"
+       ]
+      ],
+      "tones": {
+       "A": "g",
+       "B": "g",
+       "C": "g",
+       "D": "w",
+       "E": "m"
+      }
+     },
+     {
+      "kind": "chips",
+      "label": "queue",
+      "items": [
+       "D"
+      ]
+     },
+     {
+      "kind": "chips",
+      "label": "visited",
+      "items": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "tone": "g"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Mark a node visited when you **add** it to the queue, not when you take it out. Otherwise the same node can be queued many times.",
+   "To count separate pieces (islands), start a new search from every node that is still unvisited.",
+   "A grid is a graph too: a cell's neighbours are the cells up, down, left and right of it."
+  ],
+  "samples": [
+   "A–B, A–C, B–D, C–D, D–E"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in the queue"
+   },
+   {
+    "tone": "g",
+    "label": "done"
+   },
+   {
+    "tone": "m",
+    "label": "not reached yet"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Graphs|C1",
+   "DSA|Concept checks — Graphs|C2"
+  ]
+ },
+ "dsa-dp-1d": {
+  "id": "dsa-dp-1d",
+  "track": "DSA",
+  "group": "1-D Dynamic Programming",
+  "title": "1-D Dynamic Programming",
+  "why": "When the best answer for size n is built from best answers for smaller sizes, and the same smaller answers are needed again and again, store each one once. That turns exponential recursion into O(n).",
+  "idea": "Define `dp[i]` in one plain sentence. Write how `dp[i]` uses earlier entries. Fill the table from small i upwards, then read the answer.",
+  "intro": "Each step `i` of a staircase costs `[3, 7, 2, 5, 1]`. You may climb 1 or 2 steps and start on step 0 or 1. `dp[i]` = cheapest total cost to stand on step i.",
+  "frames": [
+   {
+    "title": "Base cases",
+    "caption": "You can start on step 0 or 1, so `dp[0] = 3` and `dp[1] = 7`.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "3",
+       "7",
+       "2",
+       "5",
+       "1"
+      ],
+      "label": "cost",
+      "tones": "ww..."
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "3",
+       "7",
+       "·",
+       "·",
+       "·"
+      ],
+      "label": "dp",
+      "tones": "gg..."
+     }
+    ]
+   },
+   {
+    "title": "Build up",
+    "caption": "`dp[2] = 2 + min(7, 3) = 5`, then `dp[3] = 5 + min(5, 7) = 10`.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "3",
+       "7",
+       "2",
+       "5",
+       "1"
+      ],
+      "label": "cost",
+      "tones": "..ww."
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "3",
+       "7",
+       "5",
+       "10",
+       "·"
+      ],
+      "label": "dp",
+      "tones": "ggww."
+     }
+    ]
+   },
+   {
+    "title": "Read it",
+    "caption": "`dp[4] = 1 + min(10, 5) = 6`. The top is reached from step 3 or 4, so the answer is min(6, 10) = 6.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "3",
+       "7",
+       "2",
+       "5",
+       "1"
+      ],
+      "label": "cost",
+      "tones": "....w"
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "3",
+       "7",
+       "5",
+       "10",
+       "6"
+      ],
+      "label": "dp",
+      "tones": "ggggw"
+     },
+     {
+      "kind": "note",
+      "text": "cheapest: 3 + 2 + 1 = **6**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Write what `dp[i]` means before any code. Most DP bugs come from a fuzzy definition.",
+   "Set the base cases first, and check which cell is the answer (here the top can be reached from either of the last two steps).",
+   "If `dp[i]` only needs the last two values, two variables replace the array: O(1) space."
+  ],
+  "samples": [
+   "[3, 7, 2, 5, 1]"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "computed now"
+   },
+   {
+    "tone": "g",
+    "label": "already known"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — 1-D Dynamic Programming|C1",
+   "DSA|Concept checks — 1-D Dynamic Programming|C2"
+  ]
+ },
+ "dsa-dp-2d": {
+  "id": "dsa-dp-2d",
+  "track": "DSA",
+  "group": "2-D Dynamic Programming",
+  "title": "2-D Dynamic Programming",
+  "why": "Two strings, or a grid, usually means a 2-D table: `dp[i][j]` answers the question for row i and column j (or the first i of one thing and the first j of the other).",
+  "idea": "Each cell comes from a few neighbours that are already filled: above, left, or diagonal. Fill row by row, so those neighbours are always ready.",
+  "intro": "Cheapest path from the top-left to the bottom-right of this grid, moving only right or down. `dp[i][j]` = cheapest total cost to reach cell (i, j).",
+  "frames": [
+   {
+    "title": "Edges",
+    "caption": "The first row and the first column can each be reached only one way, so they are running totals.",
+    "blocks": [
+     {
+      "kind": "grid",
+      "cells": [
+       [
+        "2",
+        "1",
+        "4"
+       ],
+       [
+        "3",
+        "1",
+        "1"
+       ],
+       [
+        "5",
+        "2",
+        "1"
+       ]
+      ],
+      "tones": [
+       "...",
+       "...",
+       "..."
+      ],
+      "rowLabels": [
+       "grid 0",
+       "1",
+       "2"
+      ],
+      "colLabels": [
+       "0",
+       "1",
+       "2"
+      ]
+     },
+     {
+      "kind": "grid",
+      "cells": [
+       [
+        "2",
+        "3",
+        "7"
+       ],
+       [
+        "5",
+        "·",
+        "·"
+       ],
+       [
+        "10",
+        "·",
+        "·"
+       ]
+      ],
+      "tones": [
+       "ggg",
+       "g..",
+       "g.."
+      ],
+      "rowLabels": [
+       "dp 0",
+       "1",
+       "2"
+      ],
+      "colLabels": [
+       "0",
+       "1",
+       "2"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Inside",
+    "caption": "`dp[1][1] = 1 + min(3, 5) = 4` and `dp[1][2] = 1 + min(7, 4) = 5`.",
+    "blocks": [
+     {
+      "kind": "grid",
+      "cells": [
+       [
+        "2",
+        "3",
+        "7"
+       ],
+       [
+        "5",
+        "4",
+        "5"
+       ],
+       [
+        "10",
+        "·",
+        "·"
+       ]
+      ],
+      "tones": [
+       "gyy",
+       "yww",
+       "g.."
+      ],
+      "rowLabels": [
+       "dp 0",
+       "1",
+       "2"
+      ],
+      "colLabels": [
+       "0",
+       "1",
+       "2"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Corner",
+    "caption": "`dp[2][1] = 2 + min(4, 10) = 6` and `dp[2][2] = 1 + min(5, 6) = 6`. The corner holds the answer.",
+    "blocks": [
+     {
+      "kind": "grid",
+      "cells": [
+       [
+        "2",
+        "3",
+        "7"
+       ],
+       [
+        "5",
+        "4",
+        "5"
+       ],
+       [
+        "10",
+        "6",
+        "6"
+       ]
+      ],
+      "tones": [
+       "ggg",
+       "gyy",
+       "gww"
+      ],
+      "rowLabels": [
+       "dp 0",
+       "1",
+       "2"
+      ],
+      "colLabels": [
+       "0",
+       "1",
+       "2"
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "cheapest path costs **6**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "The first row and the first column have only one neighbour. Set them before the main loop.",
+   "Trace a 2×2 or 3×3 grid by hand before trusting the loop bounds.",
+   "If a row only needs the row above it, a single 1-D array is enough."
+  ],
+  "samples": [
+   "[[2,1,4],[3,1,1],[5,2,1]]"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "computed now"
+   },
+   {
+    "tone": "y",
+    "label": "neighbours it reads"
+   },
+   {
+    "tone": "g",
+    "label": "already known"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — 2-D Dynamic Programming|C1",
+   "DSA|Concept checks — 2-D Dynamic Programming|C2"
+  ]
+ },
+ "dsa-greedy": {
+  "id": "dsa-greedy",
+  "track": "DSA",
+  "group": "Greedy",
+  "title": "Greedy",
+  "why": "Some problems let you commit to the best-looking move now and never look back. That gives short O(n log n) or O(n) answers; the skill is knowing when it's safe.",
+  "idea": "Sort or scan, take the best move now by one fixed rule, and argue why that move never hurts later. The usual argument is an *exchange*: swapping any better answer's choice for yours doesn't make it worse.",
+  "intro": "Kids need cookies of at least size `[1, 2, 3]`; you have cookies `[1, 1, 2, 3]`. Both are sorted. Give each kid the smallest cookie that is big enough.",
+  "frames": [
+   {
+    "title": "Smallest fit",
+    "caption": "Kid 0 needs 1. Cookie 0 (size 1) fits, so kid 0 is fed.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "2",
+       "3"
+      ],
+      "label": "kids need",
+      "tones": "w..",
+      "pointers": [
+       {
+        "i": 0,
+        "label": "k"
+       }
+      ]
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "1",
+       "2",
+       "3"
+      ],
+      "label": "cookies",
+      "tones": "w...",
+      "pointers": [
+       {
+        "i": 0,
+        "label": "c"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Skip",
+    "caption": "Kid 1 needs 2. Cookie 1 (size 1) is too small and can't help anyone later, so skip it. Cookie 2 fits.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "2",
+       "3"
+      ],
+      "label": "kids need",
+      "tones": "gw.",
+      "pointers": [
+       {
+        "i": 1,
+        "label": "k"
+       }
+      ]
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "1",
+       "2",
+       "3"
+      ],
+      "label": "cookies",
+      "tones": "gxw.",
+      "pointers": [
+       {
+        "i": 2,
+        "label": "c"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Done",
+    "caption": "Kid 2 needs 3 and cookie 3 fits. All three kids are fed.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "2",
+       "3"
+      ],
+      "label": "kids need",
+      "tones": "ggg",
+      "pointers": [
+       {
+        "i": 2,
+        "label": "k"
+       }
+      ]
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "1",
+       "2",
+       "3"
+      ],
+      "label": "cookies",
+      "tones": "gxgg",
+      "pointers": [
+       {
+        "i": 3,
+        "label": "c"
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "fed: **3**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Greedy needs a reason, not a hunch. Try a tiny counterexample before you trust the rule.",
+   "Sorting is often half the solution. Say its O(n log n) cost.",
+   "If a choice now can block a better choice later, you need DP, not greedy."
+  ],
+  "samples": [
+   "[1, 1, 2, 3]"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "compared now"
+   },
+   {
+    "tone": "g",
+    "label": "used"
+   },
+   {
+    "tone": "x",
+    "label": "skipped"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Greedy|C1",
+   "DSA|Concept checks — Greedy|C2"
+  ]
+ },
+ "dsa-intervals": {
+  "id": "dsa-intervals",
+  "track": "DSA",
+  "group": "Intervals",
+  "title": "Intervals",
+  "why": "Calendars, bookings and ranges come up all the time. Interval questions reward a picture: once you can see where ranges overlap, the code is short.",
+  "idea": "Two intervals overlap when each one starts before the other one ends. Their shared part runs from the later start to the earlier end.",
+  "intro": "Intersect list A `[1, 4], [6, 9]` with list B `[2, 7]`. Both lists are sorted and have no overlaps inside them.",
+  "frames": [
+   {
+    "title": "Overlap",
+    "caption": "A `[1, 4]` and B `[2, 7]` overlap on `[2, 4]`. A ends first, so move A's pointer.",
+    "blocks": [
+     {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "A0",
+        "start": 1,
+        "end": 4,
+        "tone": "w"
+       },
+       {
+        "label": "A1",
+        "start": 6,
+        "end": 9,
+        "tone": "."
+       },
+       {
+        "label": "B0",
+        "start": 2,
+        "end": 7,
+        "tone": "w"
+       },
+       {
+        "label": "result",
+        "start": 2,
+        "end": 4,
+        "tone": "g"
+       }
+      ],
+      "min": 0,
+      "max": 10
+     }
+    ]
+   },
+   {
+    "title": "Next pair",
+    "caption": "A `[6, 9]` and B `[2, 7]` overlap on `[6, 7]`. This time B ends first, so move B's pointer.",
+    "blocks": [
+     {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "A0",
+        "start": 1,
+        "end": 4,
+        "tone": "m"
+       },
+       {
+        "label": "A1",
+        "start": 6,
+        "end": 9,
+        "tone": "w"
+       },
+       {
+        "label": "B0",
+        "start": 2,
+        "end": 7,
+        "tone": "w"
+       },
+       {
+        "label": "result",
+        "start": 2,
+        "end": 4,
+        "tone": "g"
+       },
+       {
+        "label": "result",
+        "start": 6,
+        "end": 7,
+        "tone": "g"
+       }
+      ],
+      "min": 0,
+      "max": 10
+     }
+    ]
+   },
+   {
+    "title": "Done",
+    "caption": "B has no intervals left, so stop. The answer is `[2, 4], [6, 7]`.",
+    "blocks": [
+     {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "A0",
+        "start": 1,
+        "end": 4,
+        "tone": "m"
+       },
+       {
+        "label": "A1",
+        "start": 6,
+        "end": 9,
+        "tone": "m"
+       },
+       {
+        "label": "B0",
+        "start": 2,
+        "end": 7,
+        "tone": "m"
+       },
+       {
+        "label": "result",
+        "start": 2,
+        "end": 4,
+        "tone": "g"
+       },
+       {
+        "label": "result",
+        "start": 6,
+        "end": 7,
+        "tone": "g"
+       }
+      ],
+      "min": 0,
+      "max": 10
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Draw the intervals on a number line first; overlaps are obvious on paper.",
+   "Move the pointer of the interval that ends first. It can't overlap anything later in the other list.",
+   "Two sorted lists are walked with one pointer each, so the whole walk is O(m + n)."
+  ],
+  "samples": [
+   "[1, 4], [6, 9]",
+   "[2, 7]"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "compared now"
+   },
+   {
+    "tone": "g",
+    "label": "overlap found"
+   },
+   {
+    "tone": "m",
+    "label": "finished"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Intervals|C1",
+   "DSA|Concept checks — Intervals|C2"
+  ]
+ },
+ "dsa-bits": {
+  "id": "dsa-bits",
+  "track": "DSA",
+  "group": "Bit Manipulation",
+  "title": "Bit Manipulation",
+  "why": "Bit tricks answer \"is it a power of two?\", \"which number is missing?\" or \"all subsets\" with O(1) extra space, and interviewers like to see you read them.",
+  "idea": "Treat an int as 32 switches. `&` keeps switches that are on in both, `|` in either, `^` in exactly one, and shifts slide them. `n & (n - 1)` turns off the lowest switch that is on.",
+  "intro": "See what `n & (n - 1)` does, then use it to test powers of two and to count 1 bits.",
+  "frames": [
+   {
+    "title": "Clear lowest",
+    "caption": "20 is `10100` and 19 is `10011`. AND keeps only the shared 1s: `10000`, which is 20 without its lowest 1.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "0",
+       "1",
+       "0",
+       "0"
+      ],
+      "label": "20",
+      "tones": "w.w..",
+      "index": false
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "1",
+       "1"
+      ],
+      "label": "19",
+      "tones": "w..ww",
+      "index": false
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "label": "20 & 19 = 16",
+      "tones": "g....",
+      "index": false
+     }
+    ]
+   },
+   {
+    "title": "Power of two",
+    "caption": "8 is `1000` and 7 is `0111`, so `8 & 7` is 0. A power of two has exactly one 1, and clearing it leaves nothing.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "0",
+       "0",
+       "0"
+      ],
+      "label": "8",
+      "tones": "w...",
+      "index": false
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "0",
+       "1",
+       "1",
+       "1"
+      ],
+      "label": "7",
+      "tones": "....",
+      "index": false
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "0",
+       "0",
+       "0",
+       "0"
+      ],
+      "label": "8 & 7 = 0",
+      "tones": "gggg",
+      "index": false
+     }
+    ]
+   },
+   {
+    "title": "Count ones",
+    "caption": "Repeat on 22 (`10110`): `10100`, then `10000`, then `00000`. Three steps means three 1 bits.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "0",
+       "1",
+       "1",
+       "0"
+      ],
+      "label": "22",
+      "tones": "w.ww.",
+      "index": false
+     },
+     {
+      "kind": "chips",
+      "label": "after each step",
+      "items": [
+       "10100",
+       "10000",
+       "00000"
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "1 bits in 22: **3**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Write small numbers in binary on paper before you trust a trick.",
+   "Bit k has the value 2^k, counting from 0 on the right. `1 << k` builds that one bit.",
+   "For n > 0, `n & (n - 1)` is 0 exactly when n is a power of two."
+  ],
+  "samples": [
+   "20 & 19",
+   "40 & 39"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "switches that are on"
+   },
+   {
+    "tone": "g",
+    "label": "result"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Bit Manipulation|C1",
+   "DSA|Concept checks — Bit Manipulation|C2"
+  ]
+ }
+}

@@ -26,6 +26,7 @@ import { TopicMap } from './components/TopicMap';
 import { QuestionDetail } from './components/QuestionDetail';
 import { AddQuestionModal } from './components/AddQuestionModal';
 import { SearchView } from './components/SearchView';
+import { ConceptCardView, CoverageFocus } from './components/ConceptCardView';
 
 const questions = questionsData as Question[];
 const storage = new LocalProgressStorage();
@@ -56,6 +57,8 @@ export default function App() {
   const [dark, setDark] = useState(initialDark);
   const [showAddModal, setShowAddModal] = useState(false);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [cardId, setCardId] = useState<string | null>(null);
+  const [coverageFocus, setCoverageFocus] = useState<CoverageFocus & { nonce: number }>({ nonce: 0 });
   const [toast, setToast] = useState<string | null>(null);
 
   const [trackFilter, setTrackFilter] = useState('');
@@ -82,7 +85,7 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
-  }, [tab, selectedKey]);
+  }, [tab, selectedKey, cardId]);
 
   const flash = useCallback((msg: string) => {
     setToast(msg);
@@ -124,7 +127,19 @@ export default function App() {
     setTodaysTen(Boolean(f?.todaysTen));
     setSessionNonce((n) => n + 1);
     setSelectedKey(null);
+    setCardId(null);
     setTab('drill');
+  };
+
+  const openCard = (id: string) => {
+    setSelectedKey(null);
+    setCardId(id);
+  };
+  const focusCoverage = (focus: CoverageFocus) => {
+    setCardId(null);
+    setSelectedKey(null);
+    setCoverageFocus((f) => ({ ...focus, nonce: f.nonce + 1 }));
+    setTab('dashboard');
   };
 
   const handleAttempt = async (key: string, answerText: string) => {
@@ -161,6 +176,7 @@ export default function App() {
   const selectedQuestion = selectedKey ? questions.find((q) => q.key === selectedKey) ?? null : null;
   const goTab = (id: Tab) => {
     setSelectedKey(null);
+    setCardId(null);
     setTab(id);
   };
 
@@ -217,7 +233,7 @@ export default function App() {
               <Brand compact />
             </div>
             <div className="hidden text-sm font-medium text-muted lg:block">
-              {selectedQuestion ? 'Question' : NAV.find((n) => n.id === tab)?.label}
+              {selectedQuestion ? 'Question' : cardId ? 'Read the idea' : NAV.find((n) => n.id === tab)?.label}
             </div>
             <div className="flex items-center gap-2">
               <span className="chip min-h-[32px] border border-line bg-surface px-3 text-xs text-muted" title="Day streak">
@@ -253,6 +269,18 @@ export default function App() {
               onBack={() => setSelectedKey(null)}
               onAttempt={handleAttempt}
               onRate={handleRate}
+              onReadIdea={openCard}
+            />
+          ) : cardId ? (
+            <ConceptCardView
+              cardId={cardId}
+              questions={questions}
+              records={state.records}
+              onAttempt={handleAttempt}
+              onRate={handleRate}
+              onBack={() => setCardId(null)}
+              onCrumb={focusCoverage}
+              onStartDrill={startDrill}
             />
           ) : tab === 'dashboard' ? (
             <div className="space-y-8">
@@ -262,6 +290,8 @@ export default function App() {
                 streakDays={state.streakDays}
                 onStartDrill={startDrill}
                 onSelectQuestion={setSelectedKey}
+                onReadIdea={openCard}
+                coverageFocus={coverageFocus}
               />
               <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
@@ -296,7 +326,21 @@ export default function App() {
                 </div>
               </section>
             </div>
-          ) : tab === 'drill' ? (
+          ) : tab === 'drill' ? null : tab === 'topics' ? (
+            <TopicMap
+              questions={questions}
+              records={state.records}
+              onDrillConcept={(concept) => startDrill({ concept })}
+              onSelectQuestion={setSelectedKey}
+              onReadIdea={openCard}
+              onStartDrill={startDrill}
+            />
+          ) : (
+            <SearchView questions={questions} records={state.records} onSelectQuestion={setSelectedKey} />
+          )}
+          {tab === 'drill' && (
+            // Kept mounted while a question or a card is open, so the session keeps its place.
+            <div className={selectedQuestion || cardId ? 'hidden' : ''}>
             <div className="space-y-5">
               <div className="card flex flex-wrap items-center gap-2 p-3">
                 <select
@@ -357,16 +401,10 @@ export default function App() {
                 onAttempt={handleAttempt}
                 onRate={handleRate}
                 onSelectQuestion={setSelectedKey}
+                onReadIdea={openCard}
               />
             </div>
-          ) : tab === 'topics' ? (
-            <TopicMap
-              questions={questions}
-              onDrillConcept={(concept) => startDrill({ concept })}
-              onSelectQuestion={setSelectedKey}
-            />
-          ) : (
-            <SearchView questions={questions} records={state.records} onSelectQuestion={setSelectedKey} />
+            </div>
           )}
         </main>
       </div>

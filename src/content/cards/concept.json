@@ -1,0 +1,134 @@
+{
+ "concept-time-space": {
+  "id": "concept-time-space",
+  "track": "DSA",
+  "group": "Arrays & Hashing",
+  "title": "Time & Space Complexity",
+  "why": "Every interview answer ends with \"time and space?\". A clear Big-O also tells you, before coding, whether an approach will finish for the input size.",
+  "idea": "Count how the work grows with n. One loop over n is O(n), a loop inside a loop is O(n²), and halving each step is O(log n). Space counts the extra memory you create, not the input.",
+  "intro": "Compare checking every pair of 4 items with one pass, then see how the gap grows with n.",
+  "frames": [
+   {
+    "title": "Every pair",
+    "caption": "Two nested loops over 4 items touch 4 × 4 = 16 cells. That's O(n²).",
+    "blocks": [
+     {
+      "kind": "grid",
+      "cells": [
+       [
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       [
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      ],
+      "tones": [
+       "wwww",
+       "wwww",
+       "wwww",
+       "wwww"
+      ],
+      "rowLabels": [
+       "i=0",
+       "1",
+       "2",
+       "3"
+      ],
+      "colLabels": [
+       "j=0",
+       "1",
+       "2",
+       "3"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "One pass",
+    "caption": "One loop touches each item once: 4 steps. That's O(n).",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "·",
+       "·",
+       "·",
+       "·"
+      ],
+      "label": "one pass",
+      "tones": "wwww"
+     }
+    ]
+   },
+   {
+    "title": "Grow n",
+    "caption": "The difference is small for 10 items and huge for a million.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "n",
+       "n log n",
+       "n²"
+      ],
+      "rows": [
+       [
+        "10",
+        "≈ 33",
+        "100"
+       ],
+       [
+        "1,000",
+        "≈ 10,000",
+        "1,000,000"
+       ],
+       [
+        "1,000,000",
+        "≈ 20,000,000",
+        "10¹²"
+       ]
+      ],
+      "tones": "..y"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Drop constants and smaller terms: 3n + 5 is O(n).",
+   "Recursion uses stack space. Depth n means O(n) space even without any arrays.",
+   "A `HashMap` lookup is O(1) on **average**. Say \"average\"."
+  ],
+  "samples": [
+   "4 × 4 = 16"
+  ],
+  "leaf": "Concept checks · Big-O",
+  "legend": [
+   {
+    "tone": "w",
+    "label": "work done"
+   }
+  ],
+  "checkKeys": [
+   "DSA|Concept checks — Time & Space Complexity|C1",
+   "DSA|Concept checks — Time & Space Complexity|C2"
+  ]
+ }
+}

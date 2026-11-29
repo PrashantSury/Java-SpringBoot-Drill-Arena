@@ -1779,3 +1779,347 @@ Neither throws an error, so they are easy to miss.
 ## Spring Boot|Labs Chapter 41 — Interview: data and web|K3
 ### Answer
 **B.** 403. Known user, not allowed.
+
+## Spring Boot|Concept checks — Ch 1 · Maven / pom|C1
+### Answer
+**B.** The driver must be there when the app runs, but no code compiles against it, so `runtime` is enough.
+
+## Spring Boot|Concept checks — Ch 1 · Maven / pom|C2
+### Answer
+**B.** The Boot parent imports dependency management for every starter, so the version is chosen to match your Boot release.
+
+## Spring Boot|Concept checks — Ch 2 · first Spring Boot app|C1
+### Answer
+**B.** Component scanning starts at the main class's package, so `com.shelf.web` isn't scanned and no handler exists for the path.
+
+## Spring Boot|Concept checks — Ch 2 · first Spring Boot app|C2
+### Answer
+**B.** The return value goes through an HTTP message converter; with the web starter that is Jackson, configured automatically.
+
+## Spring Boot|Concept checks — Ch 3 · beans / singleton|C1
+### Answer
+**B.** A singleton is one object shared by all threads; `lookups++` is read, add, write, so concurrent calls can overwrite each other.
+
+## Spring Boot|Concept checks — Ch 3 · beans / singleton|C2
+### Answer
+**C.** Unless you say otherwise, Spring creates one instance per application context.
+
+## Spring Boot|Concept checks — Ch 4 · Dependency injection|C1
+### Answer
+**B.** Since Spring 4.3, a class with a single constructor is autowired through it without the annotation.
+
+## Spring Boot|Concept checks — Ch 4 · Dependency injection|C2
+### Answer
+**B.** Spring throws `NoUniqueBeanDefinitionException` because two beans match one injection point.
+
+## Spring Boot|Concept checks — Ch 5 · Configuration and profiles|C1
+### Answer
+**B.** Profile-specific files override the default file for the same key.
+
+## Spring Boot|Concept checks — Ch 5 · Configuration and profiles|C2
+### Answer
+**B.** OS environment variables rank above `application.properties`, and relaxed binding maps `LIBRARY_MAXHOLDS` to `library.max-holds`.
+
+## Spring Boot|Concept checks — Ch 6 · How auto-configuration works|C1
+### Answer
+**B.** The condition sees your bean and skips creating the default.
+
+## Spring Boot|Concept checks — Ch 6 · How auto-configuration works|C2
+### Answer
+**B.** Auto-configurations guarded by `@ConditionalOnClass` only apply when those classes are on the classpath.
+
+## Spring Boot|Concept checks — Ch 7 · The bean lifecycle|C1
+### Answer
+**B.** The object must exist before it can be injected into, and `@PostConstruct` runs once injection is done.
+
+## Spring Boot|Concept checks — Ch 7 · The bean lifecycle|C2
+### Answer
+**B.** Destroy callbacks run once, as the container shuts down.
+
+## Spring Boot|Concept checks — Ch 8 · How Spring handles requests|C1
+### Answer
+**B.** `DispatcherServlet` is the front controller; it asks the handler mappings which method fits.
+
+## Spring Boot|Concept checks — Ch 8 · How Spring handles requests|C2
+### Answer
+**B.** The path matches but the method doesn't, so Spring returns 405 with an `Allow` header.
+
+## Spring Boot|Concept checks — Ch 9 · Requests and responses|C1
+### Answer
+**B.** 7 is part of the path; `format=short` is in the query string.
+
+## Spring Boot|Concept checks — Ch 9 · Requests and responses|C2
+### Answer
+**B.** `ResponseEntity.created(uri).body(...)` sets the status, the header and the body together.
+
+## Spring Boot|Concept checks — Ch 10 · Layers and DTOs|C1
+### Answer
+**B.** Jackson serializes every readable property; a DTO with only safe fields avoids the leak.
+
+## Spring Boot|Concept checks — Ch 10 · Layers and DTOs|C2
+### Answer
+**B.** Business rules belong in the service, so every caller gets them, whatever the entry point.
+
+## Spring Boot|Concept checks — Ch 11 · Updating and deleting|C1
+### Answer
+**B.** PUT replaces the resource with the given state, so repeating it changes nothing more.
+
+## Spring Boot|Concept checks — Ch 11 · Updating and deleting|C2
+### Answer
+**B.** 204 says the request succeeded and there is nothing to send back.
+
+## Spring Boot|Concept checks — Ch 12 · Validating input|C1
+### Answer
+**B.** Bean Validation only runs when `@Valid` (or `@Validated`) asks for it.
+
+## Spring Boot|Concept checks — Ch 12 · Validating input|C2
+### Answer
+**B.** A `MethodArgumentNotValidException` is raised and Spring maps it to 400.
+
+## Spring Boot|Concept checks — Ch 13 · Handling errors|C1
+### Answer
+**B.** Advice applies to all controllers, so the mapping lives in one place.
+
+## Spring Boot|Concept checks — Ch 13 · Handling errors|C2
+### Answer
+**A.** The advice's `@ExceptionHandler` catches it and sets 404.
+
+## Spring Boot|Concept checks — Ch 14 · Filters and interceptors|C1
+### Answer
+**A.** Filters run around the whole servlet request, before and outside Spring MVC's routing.
+
+## Spring Boot|Concept checks — Ch 14 · Filters and interceptors|C2
+### Answer
+**B.** Filters wrap the servlet request before `DispatcherServlet` (and its interceptors) ever see it.
+
+## Spring Boot|Concept checks — Ch 15 · Plain SQL with JdbcClient|C1
+### Answer
+**B.** Bound values are never parsed as SQL, so input can't change the query.
+
+## Spring Boot|Concept checks — Ch 15 · Plain SQL with JdbcClient|C2
+### Answer
+**B.** `optional()` wraps zero or one row in an `Optional`.
+
+## Spring Boot|Concept checks — Ch 16 · JPA entities|C1
+### Answer
+**A.** JPA needs an identifier and a way to instantiate the class before filling it from a row.
+
+## Spring Boot|Concept checks — Ch 16 · JPA entities|C2
+### Answer
+**B.** The database generates the identity value, so Hibernate must insert the row to get it.
+
+## Spring Boot|Concept checks — Ch 17 · Repositories and query methods|C1
+### Answer
+**B.** Derived query methods are parsed from their names when the repository is created.
+
+## Spring Boot|Concept checks — Ch 17 · Repositories and query methods|C2
+### Answer
+**B.** Spring Data validates derived queries when it builds the repository bean, so the app fails to start.
+
+## Spring Boot|Concept checks — Ch 18 · Pagination and sorting|C1
+### Answer
+**B.** Spring Data binds `page`, `size` and `sort`.
+
+## Spring Boot|Concept checks — Ch 18 · Pagination and sorting|C2
+### Answer
+**B.** A unique tie-breaker gives a stable, repeatable order.
+
+## Spring Boot|Concept checks — Ch 19 · Projections and aggregations|C1
+### Answer
+**B.** For closed projections Spring Data builds a query that selects just the projected properties.
+
+## Spring Boot|Concept checks — Ch 19 · Projections and aggregations|C2
+### Answer
+**B.** The database aggregates far fewer bytes than shipping every row to Java.
+
+## Spring Boot|Concept checks — Ch 20 · Entity relationships|C1
+### Answer
+**B.** The `mappedBy` side is the inverse; the `@ManyToOne` side maps the `member_id` column.
+
+## Spring Boot|Concept checks — Ch 20 · Entity relationships|C2
+### Answer
+**A.** mappedBy points to the owning field on the other entity.
+
+## Spring Boot|Concept checks — Ch 21 · Cascading and transactions|C1
+### Answer
+**B.** PERSIST cascades from the member to every hold in the collection.
+
+## Spring Boot|Concept checks — Ch 21 · Cascading and transactions|C2
+### Answer
+**B.** REMOVE cascades the delete to every child in the collection.
+
+## Spring Boot|Concept checks — Ch 22 · The persistence context|C1
+### Answer
+**B.** Managed entities are compared with their loaded state and changes are flushed.
+
+## Spring Boot|Concept checks — Ch 22 · The persistence context|C2
+### Answer
+**B.** Dirty checking writes at flush or commit. Once the service transaction has committed, nothing flushes later changes, so the new title is never written.
+
+## Spring Boot|Concept checks — Ch 23 · Fetching and the N+1 problem|C1
+### Answer
+**C.** One for the members, then one per member when its holds are first touched.
+
+## Spring Boot|Concept checks — Ch 23 · Fetching and the N+1 problem|C2
+### Answer
+**B.** A fetch join brings the association in the same SQL statement.
+
+## Spring Boot|Concept checks — Ch 24 · Spring Security basics|C1
+### Answer
+**B.** Boot's default security configuration requires authentication for every request.
+
+## Spring Boot|Concept checks — Ch 24 · Spring Security basics|C2
+### Answer
+**B.** They are authenticated, but not authorised, so 403 Forbidden.
+
+## Spring Boot|Concept checks — Ch 25 · Users from the database|C1
+### Answer
+**B.** The contract is to throw; Spring Security turns it into a failed login.
+
+## Spring Boot|Concept checks — Ch 25 · Users from the database|C2
+### Answer
+**B.** A slow one-way hash means a leaked table doesn't reveal passwords.
+
+## Spring Boot|Concept checks — Ch 26 · JWT fundamentals|C1
+### Answer
+**B.** Encoding is reversible by anyone; only the signature needs the key.
+
+## Spring Boot|Concept checks — Ch 26 · JWT fundamentals|C2
+### Answer
+**B.** The signature is computed over the payload, so any change makes verification fail.
+
+## Spring Boot|Concept checks — Ch 27 · JWT login and the JWT filter|C1
+### Answer
+**B.** Spring Security and your code read the current user from the security context.
+
+## Spring Boot|Concept checks — Ch 27 · JWT login and the JWT filter|C2
+### Answer
+**B.** Authorization needs the user already set, so the filter runs early in the chain.
+
+## Spring Boot|Concept checks — Ch 28 · Roles and authorities|C1
+### Answer
+**B.** `hasRole` adds the `ROLE_` prefix before comparing.
+
+## Spring Boot|Concept checks — Ch 28 · Roles and authorities|C2
+### Answer
+**B.** `/**` matches first and requires login, so the later permitAll is never reached.
+
+## Spring Boot|Concept checks — Ch 29 · Method security|C1
+### Answer
+**A.** Method security must be switched on to create the proxies.
+
+## Spring Boot|Concept checks — Ch 29 · Method security|C2
+### Answer
+**B.** The proxy wraps calls from outside the bean only.
+
+## Spring Boot|Concept checks — Ch 30 · Access and refresh tokens|C1
+### Answer
+**B.** Stateless tokens can't easily be revoked, so a short lifetime limits damage.
+
+## Spring Boot|Concept checks — Ch 30 · Access and refresh tokens|C2
+### Answer
+**A.** Rotation means every refresh issues a new token and retires the old one.
+
+## Spring Boot|Concept checks — Ch 31 · Security errors|C1
+### Answer
+**B.** The entry point starts authentication, which for an API means answering 401.
+
+## Spring Boot|Concept checks — Ch 31 · Security errors|C2
+### Answer
+**A.** Controller advice only handles exceptions from handler methods.
+
+## Spring Boot|Concept checks — Ch 32 · Caching|C1
+### Answer
+**B.** The first call stores the result under key 7; the second returns it from the cache.
+
+## Spring Boot|Concept checks — Ch 32 · Caching|C2
+### Answer
+**A.** Evicting or refreshing the entry keeps the cache in step with the data.
+
+## Spring Boot|Concept checks — Ch 33 · Transactions and locking|C1
+### Answer
+**B.** The second UPDATE expects version 4, finds 5, and updates no rows, so JPA throws.
+
+## Spring Boot|Concept checks — Ch 33 · Transactions and locking|C2
+### Answer
+**A.** It takes a row lock that blocks other writers until commit.
+
+## Spring Boot|Concept checks — Ch 34 · AOP|C1
+### Answer
+**B.** `this` is the target object, not the proxy, so no advice runs.
+
+## Spring Boot|Concept checks — Ch 34 · AOP|C2
+### Answer
+**A.** `proceed()` continues to the target method and returns its result.
+
+## Spring Boot|Concept checks — Ch 35 · Calling other services with RestClient|C1
+### Answer
+**B.** `retrieve()` turns error statuses into exceptions unless you add `onStatus` handlers.
+
+## Spring Boot|Concept checks — Ch 35 · Calling other services with RestClient|C2
+### Answer
+**B.** Without timeouts a hung service makes your threads wait indefinitely.
+
+## Spring Boot|Concept checks — Ch 36 · Actuator|C1
+### Answer
+**B.** Boot exposes only `health` over the web by default.
+
+## Spring Boot|Concept checks — Ch 36 · Actuator|C2
+### Answer
+**B.** It lists property sources and values; even masked, it reveals too much.
+
+## Spring Boot|Concept checks — Ch 37 · Events and scheduling|C1
+### Answer
+**A.** Scheduling must be switched on for `@Scheduled` methods to be registered.
+
+## Spring Boot|Concept checks — Ch 37 · Events and scheduling|C2
+### Answer
+**B.** It defers the listener until the surrounding transaction commits.
+
+## Spring Boot|Concept checks — Ch 38 · Project: the transfers service|C1
+### Answer
+**B.** The service method is the unit of work, so both writes share one transaction.
+
+## Spring Boot|Concept checks — Ch 38 · Project: the transfers service|C2
+### Answer
+**B.** An unchecked exception marks the transaction for rollback, undoing all its writes.
+
+## Spring Boot|Concept checks — Ch 39 · Project: secure transfers|C1
+### Answer
+**B.** Only the verified token proves who is calling.
+
+## Spring Boot|Concept checks — Ch 39 · Project: secure transfers|C2
+### Answer
+**B.** They are authenticated but not allowed; 404 is a common choice to avoid leaking existence.
+
+## Spring Boot|Concept checks — Ch 40 · Interview: Spring core|C1
+### Answer
+**B.** Definitions come from config and scanning, and beans are created before the server accepts traffic.
+
+## Spring Boot|Concept checks — Ch 40 · Interview: Spring core|C2
+### Answer
+**A.** Control over object creation and wiring moves from your code to the container.
+
+## Spring Boot|Concept checks — Ch 41 · Interview: data and web|C1
+### Answer
+**B.** 201 says a new resource was created, and pairs with a `Location` header.
+
+## Spring Boot|Concept checks — Ch 41 · Interview: data and web|C2
+### Answer
+**A.** Validation needs the object, so conversion comes first.
+
+## Spring Boot|Concept checks — Course Practice|C1
+### Answer
+**B.** Spring knows about media types; the other three are your domain rules.
+
+## Spring Boot|Concept checks — Course Practice|C2
+### Answer
+**A.** Duplicating Spring's handling adds risk and can change correct status codes.
+
+## Spring Boot|Concept checks — Bank Project|C1
+### Answer
+**B.** A join table with foreign keys to both sides is the standard many-to-many design.
+
+## Spring Boot|Concept checks — Bank Project|C2
+### Answer
+**B.** Store only a slow one-way hash; the plain password should never be saved.

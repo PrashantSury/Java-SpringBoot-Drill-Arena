@@ -2,7 +2,7 @@
 
 Questions asked in chat or assigned as “answer in chat / letters only”, through **Day 36** (graded **27 Nov 2026, IST**).
 
-Sources: `PrashantSury/java-switch-journey` `main`, and `PrashantSury/spring-boot-labs` `my-solutions` **Ch 1–3 + L1–L8** only. Labs **Ch 4–41** interview questions and letters-only checks (from each chapter's `TASKS.md` / `interview-answer.md`) are included as `⬜` **not asked yet**, one topic per chapter; items that repeat a question already in this bank are left out. Banking-app Tasks **1.2–1.8** have not been asked yet, so they are out. The **🧩 DSA** track (all 16 NeetCode patterns) and the **🐞 Buggy** pattern snippets were filled out on **29 Nov 2026** as `⬜` **not asked yet**. The **🐘 PostgreSQL** syllabus (Ch 1–32, beginner → backend integration) was added on **29 Nov 2026** as `⬜` **not asked yet**, one topic per chapter.
+Sources: `PrashantSury/java-switch-journey` `main`, and `PrashantSury/spring-boot-labs` `my-solutions` **Ch 1–3 + L1–L8** only. Labs **Ch 4–41** interview questions and letters-only checks (from each chapter's `TASKS.md` / `interview-answer.md`) are included as `⬜` **not asked yet**, one topic per chapter; items that repeat a question already in this bank are left out. Banking-app Tasks **1.2–1.8** have not been asked yet, so they are out. The **🧩 DSA** track (all 16 NeetCode patterns) and the **🐞 Buggy** pattern snippets were filled out on **29 Nov 2026** as `⬜` **not asked yet**. The **🐘 PostgreSQL** syllabus (Ch 1–32, beginner → backend integration) was added on **29 Nov 2026** as `⬜` **not asked yet**, one topic per chapter. Concept-card checks (`### Concept checks — …`, ids `C1`–`C3`, 2–3 multiple-choice checks per **Read the idea** card) were added on **29 Nov 2026** as `⬜` **not asked yet**.
 
 Carry-over questions are listed once, at the day they were first asked. Later repeats are noted, not counted again. **No answers in this file.**
 
@@ -14,13 +14,13 @@ Carry-over questions are listed once, at the day they were first asked. Later re
 
 | Track | ✅ | 🔶 | ❌ | ⬜ | Total |
 |---|---:|---:|---:|---:|---:|
-| 🧩 DSA | 5 | 1 | 0 | 253 | **259** |
-| 🐞 Buggy | 3 | 2 | 0 | 186 | **191** |
-| 🌱 Spring Boot | 13 | 5 | 1 | 260 | **279** |
-| 🐘 PostgreSQL | 0 | 0 | 0 | 176 | **176** |
-| **All** | **21** | **8** | **1** | **875** | **905** |
+| 🧩 DSA | 5 | 1 | 0 | 287 | **293** |
+| 🐞 Buggy | 3 | 2 | 0 | 220 | **225** |
+| 🌱 Spring Boot | 13 | 5 | 1 | 346 | **365** |
+| 🐘 PostgreSQL | 0 | 0 | 0 | 240 | **240** |
+| **All** | **21** | **8** | **1** | **1093** | **1123** |
 
-Not yet answered (`⬜`) by track: **DSA 253** · **Buggy 186** · **Spring Boot 260** · **PostgreSQL 176**.
+Not yet answered (`⬜`) by track: **DSA 287** · **Buggy 220** · **Spring Boot 346** · **PostgreSQL 240**.
 
 ---
 
@@ -703,6 +703,159 @@ Pattern: **Bit Manipulation** (not asked yet).
 | Q2 | What does reversing `0b00000000000000000000000000000001` (1) give, printed as a Java `int`? | NeetCode patterns (not asked yet) | | ⬜ |
 | Q3 | Inside the loop, `n >>= 1` is used instead of `n >>>= 1`. Does the loop still give the right answer for 32 iterations, and when does the difference matter elsewhere? | NeetCode patterns (not asked yet) | | ⬜ |
 | Q4 | Java has a built-in for this. Name it, and the follow-up interview answer for "called many times". | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Concept checks — Arrays & Hashing
+
+Checks for the **Read the idea** card *Arrays & Hashing* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | You need the index where each value was first seen, not just whether it was seen. Which structure fits? A. `HashSet<Integer>` · B. `HashMap<Integer, Integer>` from value to index · C. A sorted `ArrayList<Integer>` · D. A `boolean[]` of size n | Concept card (not asked yet) | | ⬜ |
+| C2 | Scanning n values once, with one `HashSet` lookup and one insert per value, costs on average: A. O(n²) time, O(1) space · B. O(n log n) time, O(n) space · C. O(n) time, O(n) space · D. O(1) time, O(n) space | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Two Pointers
+
+Checks for the **Read the idea** card *Two Pointers* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | In "squares of a sorted array", why does the output fill from the last index? A. The largest square is always at one of the two ends · B. Java arrays are faster to fill backwards · C. The smallest square is always at index 0 · D. It avoids negative numbers | Concept card (not asked yet) | | ⬜ |
+| C2 | Two pointers on a sorted array of n values. Each step moves exactly one pointer by one place. At most how many steps? A. n² · B. log n · C. About n · D. 2ⁿ | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Sliding Window
+
+Checks for the **Read the idea** card *Sliding Window* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | In this pattern, how often does **right** move? A. One step on every pass of the loop · B. Only when the rule breaks · C. Only after left moves · D. Never | Concept card (not asked yet) | | ⬜ |
+| C2 | Why is a sliding window O(n) even though left sometimes moves several steps at once? A. Each element enters the window once and leaves at most once · B. Because left never moves · C. Because the array is sorted · D. It isn't; it's O(n²) | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Stack
+
+Checks for the **Read the idea** card *Stack* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Typing `xy##z`, where `#` deletes the previous character, leaves: A. `z` · B. `xz` · C. `xyz` · D. an empty string | Concept card (not asked yet) | | ⬜ |
+| C2 | Which Java type is the usual choice for a stack in interview code? A. `java.util.Stack` · B. `TreeSet` · C. `LinkedList` read with `get(size() - 1)` · D. `ArrayDeque` with `push`, `pop` and `peek` | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Binary Search
+
+Checks for the **Read the idea** card *Binary Search* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | A sorted array has 1,000,000 values. About how many middle checks does binary search need in the worst case? A. 1,000,000 · B. 1,000 · C. 20 · D. 2 | Concept card (not asked yet) | | ⬜ |
+| C2 | Which question can binary search answer directly? A. Is there a duplicate in an unsorted array? · B. What is the smallest speed that finishes a job on time, if faster always helps? · C. Which two values in an unsorted array sum to 10? · D. What is the most frequent value? | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Linked List
+
+Checks for the **Read the idea** card *Linked List* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | To insert node `n` after node `cur`, which order keeps the list whole? A. `cur.next = n;` then `n.next = cur.next;` · B. `n.next = cur.next;` then `cur.next = n;` · C. Only `cur.next = n;` · D. Only `n.next = cur;` | Concept card (not asked yet) | | ⬜ |
+| C2 | Reaching the 500th node of a singly linked list from the head takes: A. O(1) · B. O(log n) · C. About 500 steps, O(k) · D. It is impossible | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Trees
+
+Checks for the **Read the idea** card *Trees* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | For a sum over a tree, what should `sum(null)` return? A. -1 · B. `Integer.MIN_VALUE` · C. It should throw · D. 0 | Concept card (not asked yet) | | ⬜ |
+| C2 | A tree where every node has only a right child (a chain of n nodes) gives a recursion depth of: A. 1 · B. log n · C. n · D. n² | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Heap / Priority Queue
+
+Checks for the **Read the idea** card *Heap / Priority Queue* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | A `new PriorityQueue<Integer>()` holds 7, 2 and 9. What does `poll()` return? A. 7 · B. 9 · C. 2 · D. It depends on insertion order | Concept card (not asked yet) | | ⬜ |
+| C2 | You print a `PriorityQueue` with a for-each loop. The order you see is: A. The heap's internal array order, which isn't guaranteed to be sorted · B. Always ascending · C. Always descending · D. Always insertion order | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Backtracking
+
+Checks for the **Read the idea** card *Backtracking* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | How many subsets does a set of 4 different items have, counting the empty one? A. 8 · B. 12 · C. 16 · D. 24 | Concept card (not asked yet) | | ⬜ |
+| C2 | Why does pruning speed things up? A. It skips whole subtrees that can't produce a valid answer · B. It makes each recursive call cheaper · C. It sorts the input · D. It removes the need for a base case | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Tries
+
+Checks for the **Read the idea** card *Tries* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | A trie holds `mop` and `mob`. What do `search("mo")` (whole word) and `startsWith("mo")` return? A. true and true · B. false and true · C. true and false · D. false and false | Concept card (not asked yet) | | ⬜ |
+| C2 | Looking up a prefix of length m in a trie that holds n words costs about: A. O(n) · B. O(n·m) · C. O(log n) · D. O(m) | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Graphs
+
+Checks for the **Read the idea** card *Graphs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | In BFS on a graph without edge weights, the first time you reach node X you have: A. Some path to X, not always the shortest · B. The longest path to X · C. The shortest path to X in number of edges · D. Nothing useful yet | Concept card (not asked yet) | | ⬜ |
+| C2 | A graph has V nodes and E edges, stored as adjacency lists. BFS from one node takes: A. O(V) · B. O(V + E) · C. O(E²) · D. O(V·E) | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — 1-D Dynamic Programming
+
+Checks for the **Read the idea** card *1-D Dynamic Programming* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | With `dp[i] = cost[i] + min(dp[i-1], dp[i-2])`, what must be set before the loop? A. Only `dp[0]` · B. `dp[0]` and `dp[1]` · C. Only the last cell · D. Nothing | Concept card (not asked yet) | | ⬜ |
+| C2 | Plain recursion for a Fibonacci-style formula takes exponential time mainly because: A. Java recursion is slow · B. Integers overflow · C. The call stack is too small · D. The same smaller problems are solved again and again | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — 2-D Dynamic Programming
+
+Checks for the **Read the idea** card *2-D Dynamic Programming* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Moving only right or down, a cell `dp[i][j]` that isn't on the first row or column depends on: A. `dp[i+1][j]` and `dp[i][j+1]` · B. `dp[i-1][j]` and `dp[i][j-1]` · C. Only `dp[i-1][j-1]` · D. Every cell in row i | Concept card (not asked yet) | | ⬜ |
+| C2 | Moving only right or down, what is the cheapest path cost from the top-left to the bottom-right of `[[1, 4], [2, 1]]`? A. 3 · B. 4 · C. 5 · D. 6 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Greedy
+
+Checks for the **Read the idea** card *Greedy* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Kids need `[2, 3]` and the cookies are `[1, 4]`. Giving each kid the smallest cookie that is big enough feeds: A. 0 kids · B. 1 kid · C. 2 kids · D. It depends on the order | Concept card (not asked yet) | | ⬜ |
+| C2 | What is the usual way to justify a greedy rule? A. It passed the sample tests · B. It is faster than DP, so it must be right · C. An exchange argument: swapping an optimal answer's choice for the greedy one is never worse · D. Greedy is always correct after sorting | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Intervals
+
+Checks for the **Read the idea** card *Intervals* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Do `[5, 9]` and `[7, 12]` overlap, and if so, what is the shared part? A. No · B. Yes, `[7, 9]` · C. Yes, `[5, 12]` · D. Yes, `[9, 12]` | Concept card (not asked yet) | | ⬜ |
+| C2 | Two sorted lists of sizes m and n, each without overlaps inside it. Finding all intersections with two pointers costs: A. O(m·n) · B. O(log m) · C. O((m + n) log(m + n)), even though both are sorted · D. O(m + n) | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Bit Manipulation
+
+Checks for the **Read the idea** card *Bit Manipulation* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | What is `40 & 39`? A. 0 · B. 32 · C. 39 · D. 47 | Concept card (not asked yet) | | ⬜ |
+| C2 | What is `5 ^ 3`? A. 6 · B. 7 · C. 1 · D. 8 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Time & Space Complexity
+
+Checks for the **Read the idea** card *Time & Space Complexity* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Two nested loops, where the inner loop runs from `i + 1` to n. Time? A. O(n) · B. O(n log n) · C. O(n²) · D. O(2ⁿ) | Concept card (not asked yet) | | ⬜ |
+| C2 | A recursive function on an array of n values goes n levels deep and creates nothing else. Extra space? A. O(1) · B. O(log n) · C. O(n²) · D. O(n) | Concept card (not asked yet) | | ⬜ |
 
 ---
 
@@ -2141,6 +2294,159 @@ int search(int[] nums, int target) {
 
 No formal chat questions were found on record for Day00, Day01 ArrayStack, Day02 RPN, or Day03 Next Greater (beyond the count-stack O(n) re-ask, which is listed under DSA).
 
+### Concept checks — Method
+
+Checks for the **Read the idea** card *How to hunt a planted bug* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Which input exposes a `lastIndexOf` that returns the first match it finds? A. `[4, 9, 2]` with x = 9 · B. `[7, 3, 7]` with x = 7 · C. `[]` with x = 1 · D. `[5]` with x = 5 | Concept card (not asked yet) | | ⬜ |
+| C2 | Why do the sample tests often pass on planted-bug code? A. They exercise the happy path, not the edges · B. The compiler fixes small bugs · C. Java hides off-by-one errors · D. Tests never run the loop | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Arrays & Hashing
+
+Checks for the **Read the idea** card *Arrays & Hashing bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `counts.get("fig")` on a `Map<String, Integer>` that has never seen "fig", then `+ 1` stored as an `int`. What happens? A. It gives 1 · B. It gives 0 · C. NullPointerException · D. Compile error | Concept card (not asked yet) | | ⬜ |
+| C2 | Which line counts word `w` safely, including the first time it appears? A. `counts.put(w, counts.get(w) + 1)` · B. `counts.merge(w, 1, Integer::sum)` · C. `counts.put(w, 1)` · D. `counts.get(w)++` | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Two Pointers
+
+Checks for the **Read the idea** card *Two Pointers bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | With `while (!isVowel(s.charAt(l))) l++;` and no `l < r` check, what does the string `"rhythm"` give? A. `"rhythm"` unchanged · B. `StringIndexOutOfBoundsException` · C. An empty string · D. An infinite loop | Concept card (not asked yet) | | ⬜ |
+| C2 | Every inner `while` that moves a pointer also needs: A. A `break` · B. The same bound as the outer loop (`l < r`) · C. A second array · D. Recursion | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Sliding Window
+
+Checks for the **Read the idea** card *Sliding Window bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Fixed window of size 3 over `[2, 8, 1, 5]`. The code adds the new item but never subtracts the one leaving. What second sum does it report? A. 14 · B. 16 · C. 11 · D. 5 | Concept card (not asked yet) | | ⬜ |
+| C2 | Which check finds most window bugs fastest? A. Trace left, right and the window state on a 4- or 5-item input · B. Run it on a million random items · C. Read the variable names · D. Add more comments | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Stack
+
+Checks for the **Read the idea** card *Stack bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `while (!stack.isEmpty()) result.add(stack.peek());` with one item on the stack. What happens? A. It adds the item once · B. It never ends · C. It throws EmptyStackException · D. It adds nothing | Concept card (not asked yet) | | ⬜ |
+| C2 | Which call removes the top of an `ArrayDeque` used as a stack? A. `peek()` · B. `pop()` · C. `getLast()` · D. `contains()` | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Binary Search
+
+Checks for the **Read the idea** card *Binary Search bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | In `[1, 3, 5, 7]`, target 7, the code sets `hi = mid - 1` whenever `a[mid] < target`. What does it return? A. 3 · B. 0 · C. -1 · D. It loops forever | Concept card (not asked yet) | | ⬜ |
+| C2 | What is the fastest way to check a binary search by hand? A. Trace lo, mid and hi on a small array, for targets at each end and one that is missing · B. Test only the middle value · C. Read it twice · D. Try n = 1,000,000 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Linked List
+
+Checks for the **Read the idea** card *Linked List bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `int n = 0; while (cur.next != null) { n++; cur = cur.next; }` starting at the head of `6 -> 1`. What is n? A. 2 · B. 1 · C. 0 · D. It throws | Concept card (not asked yet) | | ⬜ |
+| C2 | The same loop when `head` is null: A. returns 0 · B. NullPointerException · C. returns -1 · D. loops forever | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Trees
+
+Checks for the **Read the idea** card *Tree bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `nodeCount(null)` returns 1 by mistake, and the code returns `1 + nodeCount(left) + nodeCount(right)`. For a single node with no children, what does it return? A. 1 · B. 2 · C. 3 · D. 0 | Concept card (not asked yet) | | ⬜ |
+| C2 | What should a node-counting function return for an empty tree? A. 0 · B. 1 · C. -1 · D. It should throw | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Heap / Priority Queue
+
+Checks for the **Read the idea** card *Heap bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | You change the priority field of an object already inside a `PriorityQueue`. What does the heap do? A. Re-sorts itself · B. Keeps its old order, so `poll()` may return the wrong item · C. Throws ConcurrentModificationException · D. Deletes the item | Concept card (not asked yet) | | ⬜ |
+| C2 | What is the safest way to change an item's priority? A. Change the field in place · B. `remove(item)`, change it, then `offer(item)` · C. Call `sort()` on the queue · D. Create a new heap on every change | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Backtracking
+
+Checks for the **Read the idea** card *Backtracking bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | The base case adds the result but has no `return`, and nothing else stops the recursion. What happens? A. Same output, just slower · B. StackOverflowError · C. Empty output · D. Compile error | Concept card (not asked yet) | | ⬜ |
+| C2 | A base case saves the result and then returns. What does that `return` stop? A. Further recursion below a finished path · B. The whole search · C. Saving results · D. The loop over choices at the parent call | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Tries
+
+Checks for the **Read the idea** card *Trie bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Insert writes every letter as a child of the root instead of the current node. After inserting `"go"`, what does `search("go")` return? A. true · B. false · C. It throws · D. true only if 'o' is marked | Concept card (not asked yet) | | ⬜ |
+| C2 | Which check catches this fastest? A. Insert one 2-letter word and draw the nodes · B. Insert 10,000 words · C. Count only the root's children · D. Search for an empty string | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Graphs
+
+Checks for the **Read the idea** card *Graph and grid bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | The move list is `{0,1}, {1,0}, {0,1}, {-1,0}` as (row, col). Which move is missing? A. up · B. down · C. left · D. right | Concept card (not asked yet) | | ⬜ |
+| C2 | Starting a fill from the middle cell of the one-row grid `1 1 1` with that list, how many cells get filled? A. 1 · B. 2 · C. 3 · D. 0 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — 1-D Dynamic Programming
+
+Checks for the **Read the idea** card *1-D DP bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `dp[i] = dp[i - 1] + dp[i - 3]` runs for i from 1 with no guard. What happens at i = 1? A. It reads `dp[-2]` and throws `ArrayIndexOutOfBoundsException` · B. It treats the missing cell as 0 · C. It wraps to the last cell · D. It skips that step | Concept card (not asked yet) | | ⬜ |
+| C2 | Ways to climb 3 stairs taking 1 or 3 steps at a time: A. 1 · B. 2 · C. 3 · D. 4 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — 2-D Dynamic Programming
+
+Checks for the **Read the idea** card *2-D DP bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Grid `[[1, 3], [1, 1]]`, moving only right or down. What is the cheapest path cost? A. 3 · B. 5 · C. 4 · D. 2 | Concept card (not asked yet) | | ⬜ |
+| C2 | A min-path table's first row is copied from the grid instead of summed. How do the answers come out? A. Too large · B. Too small, because they skip costs · C. Unchanged · D. Negative | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Greedy
+
+Checks for the **Read the idea** card *Greedy bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | The bag holds 2 kg and fractions are allowed. Items: X (value 5, 2 kg), Y (value 3, 1 kg), Z (value 3, 1 kg). What is the best total? A. 5 · B. 6 · C. 8 · D. 11 | Concept card (not asked yet) | | ⬜ |
+| C2 | Before trusting a greedy rule, what should you do? A. Try to break it with a tiny counter-example · B. Run it on sorted input only · C. Make it recursive · D. Add memoisation | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Intervals
+
+Checks for the **Read the idea** card *Interval bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | What is the covered length of `[20, 23]` and `[22, 28]`, counting the overlap once? A. 9 · B. 8 · C. 1 · D. 11 | Concept card (not asked yet) | | ⬜ |
+| C2 | What goes wrong if you sum each interval's length without merging first? A. Nothing, it's always right · B. Overlapping parts are counted twice · C. Touching intervals are missed · D. It crashes on unsorted input | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Bit Manipulation
+
+Checks for the **Read the idea** card *Bit bugs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Is bit 1 of 6 (`110`) set? What do `(6 & 1) != 0` (buggy) and `(6 & (1 << 1)) != 0` (right) give? A. false, true · B. true, true · C. false, false · D. true, false | Concept card (not asked yet) | | ⬜ |
+| C2 | What does `1 << k` build? A. k ones in a row · B. A number with only bit k set · C. k times 2 · D. k squared | Concept card (not asked yet) | | ⬜ |
+
 ---
 
 ## 🌱 Spring Boot
@@ -2748,6 +3054,393 @@ Day 33 numbered these Q8–Q11. From Day 34 they were Q4–Q7. Graded **27 Nov**
 | Q6 | Two requests register `teller01` at the same moment and both pass `existsByUsername`. What stops the second one? A. `@Transactional` · B. the unique index · C. nothing | Day 33 | Day 34–36 | ✅ |
 | Q7 | V2 ran yesterday; today you need a new column. A. edit V2 · B. add V3 · C. `ddl-auto=update` | Day 33 | Day 34–36 | ✅ |
 
+### Concept checks — Ch 1 · Maven / pom
+
+Checks for the **Read the idea** card *Ch 1 · Maven / pom* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Your pom adds the PostgreSQL JDBC driver. Your code only uses JDBC interfaces and never a driver class. Which scope fits best? A. `compile` · B. `runtime` · C. `provided` · D. `test` | Concept card (not asked yet) | | ⬜ |
+| C2 | Under `spring-boot-starter-parent`, you add `spring-boot-starter-validation` with no `<version>`. Where does its version come from? A. Maven picks the latest release · B. The parent's managed dependency versions · C. The build fails · D. `application.properties` | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 2 · first Spring Boot app
+
+Checks for the **Read the idea** card *Ch 2 · First Spring Boot app* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Main class in `com.library`. A `@RestController` sits in `com.shelf.web`. With default settings, what does a request to its path return? A. 200 · B. 404, the controller was never scanned · C. 500 · D. 405 | Concept card (not asked yet) | | ⬜ |
+| C2 | `@GetMapping("/books") List<Book> all()` in a `@RestController` returns a list. Who turns the list into JSON? A. You call a JSON library · B. Spring's message converter (Jackson), set up by the web starter · C. The browser · D. Tomcat's default servlet | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 3 · beans / singleton
+
+Checks for the **Read the idea** card *Ch 3 · Beans / singleton* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | A `@Service` has a field `int lookups` that each request increments. Two requests run at the same time. What happens? A. Each request has its own copy · B. Both share one bean instance, so updates can be lost · C. Spring locks the bean automatically · D. Spring creates a new bean per request | Concept card (not asked yet) | | ⬜ |
+| C2 | What is the default scope of a `@Component` bean? A. prototype · B. request · C. singleton · D. session | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 4 · Dependency injection
+
+Checks for the **Read the idea** card *Ch 4 · Dependency injection* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `HoldService` has one constructor taking `BookRepository`. Do you need `@Autowired` on it? A. Yes, always · B. No, with a single constructor Spring uses it automatically · C. Only on fields · D. Only in tests | Concept card (not asked yet) | | ⬜ |
+| C2 | Two beans implement `Notifier` (email and SMS) and a constructor asks for `Notifier`. With no `@Primary` or `@Qualifier`, what happens at startup? A. Spring picks the first one · B. Startup fails, the choice is ambiguous · C. Both are injected · D. null is injected | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 5 · Configuration and profiles
+
+Checks for the **Read the idea** card *Ch 5 · Configuration and profiles* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `application.properties` has `library.max-holds=3` and `application-dev.properties` has `library.max-holds=10`. With the `dev` profile active, what is the value? A. 3 · B. 10 · C. 13 · D. Startup fails | Concept card (not asked yet) | | ⬜ |
+| C2 | Environment variable `LIBRARY_MAXHOLDS=5` is set and `application.properties` says `library.max-holds=3`. What is the bound value? A. 3 · B. 5 · C. An error · D. Whichever file is read last | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 6 · How auto-configuration works
+
+Checks for the **Read the idea** card *Ch 6 · How auto-configuration works* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | You define your own `ObjectMapper` bean. Boot's Jackson auto-configuration creates its own only `@ConditionalOnMissingBean`. What happens? A. Two ObjectMappers exist · B. Yours is used; Boot's backs off · C. Startup fails · D. Boot's replaces yours | Concept card (not asked yet) | | ⬜ |
+| C2 | The app has no JDBC or database dependency at all. What does Boot's DataSource auto-configuration do? A. Creates an in-memory DataSource anyway · B. It is skipped, because its class condition doesn't match · C. Startup fails · D. It asks for a URL at startup | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 7 · The bean lifecycle
+
+Checks for the **Read the idea** card *Ch 7 · The bean lifecycle* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | For a singleton bean, which order is right? A. @PostConstruct, constructor, injection · B. Constructor, injection, @PostConstruct · C. Injection, constructor, @PostConstruct · D. @PreDestroy first | Concept card (not asked yet) | | ⬜ |
+| C2 | A singleton bean has a `@PreDestroy` method. When does it run? A. After each request · B. When the application context closes (graceful shutdown) · C. Never · D. Before `@PostConstruct` | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 8 · How Spring handles requests
+
+Checks for the **Read the idea** card *Ch 8 · How Spring handles requests* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Which component receives every request first in Spring MVC and picks the controller method? A. The repository · B. `DispatcherServlet`, using handler mappings · C. Hibernate · D. The `@Service` | Concept card (not asked yet) | | ⬜ |
+| C2 | A path is mapped only for `POST`. A client sends `GET` to it. With no custom handlers, what does Spring answer? A. 404 · B. 405 Method Not Allowed · C. 400 · D. 500 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 9 · Requests and responses
+
+Checks for the **Read the idea** card *Ch 9 · Requests and responses* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | For `GET /books/7?format=short`, which annotations bind `7` and `short`? A. @RequestParam, then @PathVariable · B. @PathVariable, then @RequestParam · C. @RequestBody, then @RequestParam · D. @PathVariable for both | Concept card (not asked yet) | | ⬜ |
+| C2 | Creating a hold should return 201 with a `Location` header. Which return type gives you both easily? A. `void` · B. `ResponseEntity<HoldResponse>` · C. `String` · D. `Object` | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 10 · Layers and DTOs
+
+Checks for the **Read the idea** card *Ch 10 · Layers and DTOs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `Member` entity has `passwordHash`. What would returning the entity from `GET /members/3` do? A. Hide the field automatically · B. Write `passwordHash` into the JSON unless you stop it · C. Fail to compile · D. Return 204 | Concept card (not asked yet) | | ⬜ |
+| C2 | Where should a rule like "a member may hold at most 3 books" live? A. The controller · B. The service · C. The repository interface · D. The DTO's getter | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 11 · Updating and deleting
+
+Checks for the **Read the idea** card *Ch 11 · Updating and deleting* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `PUT /books/7` with the same body is sent twice. After the second call, the book is: A. Changed again, different from after the first call · B. The same as after the first call: PUT is idempotent · C. Deleted · D. Duplicated | Concept card (not asked yet) | | ⬜ |
+| C2 | A successful update returns no body. Which status fits best? A. 302 Found · B. 204 No Content · C. 201 Created · D. 202 Accepted | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 12 · Validating input
+
+Checks for the **Read the idea** card *Ch 12 · Validating input* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `BookRequest` has `@NotBlank String title`, but the controller parameter is `@RequestBody BookRequest req` with no `@Valid`. What happens with an empty title? A. 400 · B. It passes through unchecked · C. 500 · D. 422 | Concept card (not asked yet) | | ⬜ |
+| C2 | With `@Valid` and a blank title, what does Spring respond by default? A. 200 · B. 400 Bad Request · C. 404 · D. 409 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 13 · Handling errors
+
+Checks for the **Read the idea** card *Ch 13 · Handling errors* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `BookNotFoundException` should become a 404 for every controller. Where do you handle it once? A. A try/catch in each controller · B. An `@ExceptionHandler` in a `@RestControllerAdvice` · C. In the repository · D. In `main` | Concept card (not asked yet) | | ⬜ |
+| C2 | Your `@RestControllerAdvice` maps `BookNotFoundException` to 404. A controller method throws it. What status does the client get? A. 404 · B. 500 · C. 200 · D. 400 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 14 · Filters and interceptors
+
+Checks for the **Read the idea** card *Ch 14 · Filters and interceptors* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | You need to add a request-id header to every response, including ones Spring MVC never routes. What fits best? A. A servlet `Filter` · B. A `HandlerInterceptor` · C. A `@Service` · D. A repository | Concept card (not asked yet) | | ⬜ |
+| C2 | For one request, which runs first? A. `HandlerInterceptor.preHandle` · B. A servlet `Filter` · C. The controller method · D. `postHandle` | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 15 · Plain SQL with JdbcClient
+
+Checks for the **Read the idea** card *Ch 15 · Plain SQL with JdbcClient* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Why use `.param("title", title)` instead of adding `title` into the SQL string? A. It's shorter · B. It prevents SQL injection, because the value is sent as a bind parameter · C. It caches rows · D. It's only needed for SELECT | Concept card (not asked yet) | | ⬜ |
+| C2 | `.query(Book.class).optional()` for an id that doesn't exist returns: A. null · B. An empty `Optional` · C. An exception · D. A Book with null fields | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 16 · JPA entities
+
+Checks for the **Read the idea** card *Ch 16 · JPA entities* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Which is required for a JPA `@Entity` class? A. An `@Id` field and a no-arg constructor (it may be protected) · B. A public setter for every field · C. A `toString()` · D. `implements Serializable` | Concept card (not asked yet) | | ⬜ |
+| C2 | With `@GeneratedValue(strategy = IDENTITY)`, when is the id known? A. Before `save` · B. After the INSERT runs, on save or flush · C. Never · D. When the class loads | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 17 · Repositories and query methods
+
+Checks for the **Read the idea** card *Ch 17 · Repositories and query methods* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `findByAuthor(String author)` is declared in a `JpaRepository<Book, Long>`. Who writes the query? A. You, in XML · B. Spring Data derives it from the method name · C. The database guesses · D. Nobody; it fails | Concept card (not asked yet) | | ⬜ |
+| C2 | A method named `findByTitel(String t)` (a typo) exists, and `Book` has no `titel` field. When does it fail? A. Only when called · B. At startup, when Spring Data parses the method name · C. Never · D. At compile time | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 18 · Pagination and sorting
+
+Checks for the **Read the idea** card *Ch 18 · Pagination and sorting* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | A controller method takes a `Pageable`. Which query parameter sets how many items one page holds? A. `limit` · B. `size` · C. `count` · D. `rows` | Concept card (not asked yet) | | ⬜ |
+| C2 | Books are sorted only by `title`, and several books share a title. Why add `id` as a second sort? A. It makes the query faster · B. Rows with the same title could change order between requests and jump pages · C. Spring requires two sorts · D. To hide the title | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 19 · Projections and aggregations
+
+Checks for the **Read the idea** card *Ch 19 · Projections and aggregations* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | You only need titles. A repository method returns `List<BookTitle>` (an interface with `getTitle()`). What does it do? A. Always loads full entities anyway · B. Selects only the needed column for a closed projection · C. Fails at startup · D. Returns maps | Concept card (not asked yet) | | ⬜ |
+| C2 | Counting books per author: where should the counting happen? A. Load all books into Java and count in a loop · B. In the query with `GROUP BY`, returning one row per author · C. In the controller · D. In the JSON | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 20 · Entity relationships
+
+Checks for the **Read the idea** card *Ch 20 · Entity relationships* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `Hold` has `@ManyToOne Member member`; `Member` has `@OneToMany(mappedBy = "member") List<Hold> holds`. Which side owns the foreign key? A. Member · B. Hold · C. Both · D. A join table | Concept card (not asked yet) | | ⬜ |
+| C2 | In `@OneToMany(mappedBy = "member")`, what does `mappedBy` name? A. The field on `Hold` that owns the relationship · B. The table name · C. The foreign key column · D. A join table | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 21 · Cascading and transactions
+
+Checks for the **Read the idea** card *Ch 21 · Cascading and transactions* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `Member` has `@OneToMany(mappedBy = "member", cascade = CascadeType.PERSIST)` holds. You persist a new member with two new holds, both sides set. What gets inserted? A. Only the member · B. The member and both holds · C. Nothing; it throws · D. The holds but not the member | Concept card (not asked yet) | | ⬜ |
+| C2 | `Member` has `cascade = CascadeType.REMOVE` on its holds. You delete a member who has two holds. What is deleted? A. Only the member, and the holds stay · B. The member and both holds · C. Nothing; it throws · D. Only the holds | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 22 · The persistence context
+
+Checks for the **Read the idea** card *Ch 22 · The persistence context* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Inside `@Transactional`, you load book 7 and set a new title, with no `save()` call. What happens on commit? A. Nothing is written · B. An UPDATE is written by dirty checking · C. An exception is thrown · D. A new row is inserted | Concept card (not asked yet) | | ⬜ |
+| C2 | A `@Transactional` service method loads book 7 and returns it. The controller then changes its title, outside any transaction. What is written? A. An UPDATE at the end of the request · B. Nothing; no transaction flushes the change · C. An exception · D. A new row | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 23 · Fetching and the N+1 problem
+
+Checks for the **Read the idea** card *Ch 23 · Fetching and the N+1 problem* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | You load 20 members, then read each member's lazy `holds`. How many SELECTs run? A. 1 · B. 2 · C. 21 · D. 40 | Concept card (not asked yet) | | ⬜ |
+| C2 | Which fix loads members with their holds in one query? A. `@Transactional(readOnly = true)` · B. `JOIN FETCH` in a `@Query`, or an `@EntityGraph` · C. A bigger connection pool · D. `FetchType.EAGER` on everything | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 24 · Spring Security basics
+
+Checks for the **Read the idea** card *Ch 24 · Spring Security basics* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | You add `spring-boot-starter-security` and nothing else. An API client (not a browser) calls `GET /books` without credentials. What does it get? A. 200 · B. 401, everything is locked by default · C. 404 · D. 500 | Concept card (not asked yet) | | ⬜ |
+| C2 | A user is logged in but lacks the needed role. What status fits? A. 401 · B. 403 · C. 404 · D. 400 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 25 · Users from the database
+
+Checks for the **Read the idea** card *Ch 25 · Users from the database* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `loadUserByUsername` is called with an email that isn't in the table. What should it do? A. Return null · B. Throw `UsernameNotFoundException` · C. Return an empty user · D. Create the user | Concept card (not asked yet) | | ⬜ |
+| C2 | How should passwords be stored? A. Plain text · B. As a one-way hash from a `PasswordEncoder` such as BCrypt · C. Base64 · D. Encrypted with a key in application.properties | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 26 · JWT fundamentals
+
+Checks for the **Read the idea** card *Ch 26 · JWT fundamentals* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Anyone holding a JWT can read its payload. Why? A. It's encrypted with a public key · B. It's only Base64URL-encoded; the signature protects integrity, not secrecy · C. It isn't readable; it's hashed · D. Browsers decrypt it | Concept card (not asked yet) | | ⬜ |
+| C2 | A client edits the payload's `role` and keeps the old signature. What does the server do? A. Accepts it · B. Rejects it, because the signature no longer matches · C. Re-signs it · D. Ignores the role | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 27 · JWT login and the JWT filter
+
+Checks for the **Read the idea** card *Ch 27 · JWT login and the JWT filter* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Where does a JWT filter put the authenticated user so later code sees it? A. A static field · B. `SecurityContextHolder` · C. The HTTP session · D. A cookie | Concept card (not asked yet) | | ⬜ |
+| C2 | When should your JWT filter run? A. After the controller · B. Before Spring Security's authorization checks, once per request · C. Only on /auth/login · D. In the repository | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 28 · Roles and authorities
+
+Checks for the **Read the idea** card *Ch 28 · Roles and authorities* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Which authority string does `hasRole("LIBRARIAN")` match? A. `LIBRARIAN` · B. `ROLE_LIBRARIAN` · C. `librarian` · D. `AUTH_LIBRARIAN` | Concept card (not asked yet) | | ⬜ |
+| C2 | Rules: `.requestMatchers("/**").authenticated()` first, then `.requestMatchers("/books/**").permitAll()`. What does an anonymous `GET /books/7` get? A. 200 · B. 401, because the first matching rule wins · C. 403 · D. 404 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 29 · Method security
+
+Checks for the **Read the idea** card *Ch 29 · Method security* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `@PreAuthorize` on a service method does nothing. What is most likely missing? A. `@EnableMethodSecurity` · B. `@Transactional` · C. `@Entity` · D. `@ResponseBody` | Concept card (not asked yet) | | ⬜ |
+| C2 | A method in the same class calls a `@PreAuthorize` method directly (`this.cancelHold(...)`). What happens to the check? A. It runs · B. It is skipped, because the call doesn't go through the proxy · C. It throws · D. It runs twice | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 30 · Access and refresh tokens
+
+Checks for the **Read the idea** card *Ch 30 · Access and refresh tokens* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Why keep access tokens short-lived? A. Smaller JSON · B. A stolen one stops working soon, since the server doesn't look it up · C. Faster login · D. HTTP requires it | Concept card (not asked yet) | | ⬜ |
+| C2 | A refresh token is used once and a new one is issued each time. What is this called? A. Token rotation · B. Token hashing · C. CORS · D. CSRF | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 31 · Security errors
+
+Checks for the **Read the idea** card *Ch 31 · Security errors* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | An unauthenticated request is rejected by the security filter chain. Which component writes the 401 response? A. `@RestControllerAdvice` · B. `AuthenticationEntryPoint` · C. The controller · D. The repository | Concept card (not asked yet) | | ⬜ |
+| C2 | Why doesn't your `@ExceptionHandler` see an access-denied from a URL rule? A. It happens in a filter, before any controller runs · B. It's a checked exception · C. It's only logged · D. Handlers ignore 403 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 32 · Caching
+
+Checks for the **Read the idea** card *Ch 32 · Caching* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `@Cacheable("books") Book find(long id)` is called with 7 twice, and caching is enabled. How many times does the method body run? A. 0 · B. 1 · C. 2 · D. It depends on the database | Concept card (not asked yet) | | ⬜ |
+| C2 | After `updateTitle(7, ...)`, the cached book 7 is stale. What fixes it? A. `@CacheEvict(value = "books", key = "#id")` (or `@CachePut`) on the update · B. Restarting the app · C. `@Transactional` · D. Nothing | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 33 · Transactions and locking
+
+Checks for the **Read the idea** card *Ch 33 · Transactions and locking* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `Book` has `@Version int version`. Two requests load version 4 and both save. What happens? A. Both succeed · B. The second fails with an optimistic locking exception · C. Both fail · D. The database merges them | Concept card (not asked yet) | | ⬜ |
+| C2 | What does `@Lock(PESSIMISTIC_WRITE)` on a repository find do in PostgreSQL? A. Runs `SELECT ... FOR UPDATE` · B. Runs `LOCK TABLE` · C. Nothing · D. Runs `VACUUM` | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 34 · AOP
+
+Checks for the **Read the idea** card *Ch 34 · AOP* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | An `@Around` aspect times methods on `HoldService`. One method in `HoldService` calls another with `this.`. Is the inner call timed? A. Yes · B. No, it bypasses the proxy · C. Yes, twice · D. Only if it's public | Concept card (not asked yet) | | ⬜ |
+| C2 | In an `@Around` advice, what must you call so the real method runs? A. `joinPoint.proceed()` · B. `super.invoke()` · C. `method.run()` · D. Nothing; it runs anyway | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 35 · Calling other services with RestClient
+
+Checks for the **Read the idea** card *Ch 35 · Calling other services with RestClient* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `restClient.get().uri("/covers/7").retrieve().body(Cover.class)` and the other service returns 404. What happens by default? A. It returns null · B. It throws an `HttpClientErrorException` (a 4xx exception) · C. It retries · D. It returns an empty Cover | Concept card (not asked yet) | | ⬜ |
+| C2 | Why set connect and read timeouts on calls to another service? A. Faster JSON · B. So a slow service can't tie up your request threads forever · C. RestClient won't compile without them · D. To enable caching | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 36 · Actuator
+
+Checks for the **Read the idea** card *Ch 36 · Actuator* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | With just `spring-boot-starter-actuator` added, which endpoint is exposed over HTTP by default? A. All of them · B. `/actuator/health` · C. `/actuator/env` · D. None | Concept card (not asked yet) | | ⬜ |
+| C2 | What does exposing `/actuator/env` publicly risk? A. Nothing · B. Leaking configuration values and secrets · C. Slower startup · D. Breaking health checks | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 37 · Events and scheduling
+
+Checks for the **Read the idea** card *Ch 37 · Events and scheduling* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `@Scheduled(fixedRate = 60000)` does nothing. What is missing? A. `@EnableScheduling` · B. `@EnableAsync` · C. `@Transactional` · D. Actuator | Concept card (not asked yet) | | ⬜ |
+| C2 | Send a "hold ready" email only if the hold's transaction commits. What do you use? A. `@EventListener` · B. `@TransactionalEventListener` (its default phase is AFTER_COMMIT) · C. `@Scheduled` · D. `@PostConstruct` | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 38 · Project: the transfers service
+
+Checks for the **Read the idea** card *Ch 38 · Project: one request, end to end* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Borrowing must create a loan row and lower `copies_available` together. Where does `@Transactional` go? A. On the controller method · B. On the service method that does both writes · C. On the repository interface · D. On the entity | Concept card (not asked yet) | | ⬜ |
+| C2 | A service method under `@Transactional` makes two writes; the second throws a `RuntimeException`. What happens to the first write? A. It stays · B. It is rolled back · C. It is half-saved · D. It is retried | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 39 · Project: secure transfers
+
+Checks for the **Read the idea** card *Ch 39 · Project: securing it* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `DELETE /holds/55` should only work for the member who owns hold 55. Where does the member's identity come from? A. A `memberId` field in the request body · B. The authenticated principal, from the token · C. A query parameter · D. The hold's title | Concept card (not asked yet) | | ⬜ |
+| C2 | A logged-in member tries to cancel another member's hold and the ownership check fails. What is the best status? A. 401 · B. 403, or 404 to hide that it exists · C. 200 · D. 500 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 40 · Interview: Spring core
+
+Checks for the **Read the idea** card *Ch 40 · Interview: Spring core* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Which order is closest to what happens at startup? A. Beans are created, then config is read · B. Config and profiles load, bean definitions are found (scan + auto-config), beans are created and wired, then requests are served · C. Requests are served first · D. Auto-configuration runs after the first request | Concept card (not asked yet) | | ⬜ |
+| C2 | What is inversion of control, in one sentence? A. The container creates and wires your objects; your classes just ask for what they need · B. Controllers call the database directly · C. Methods run in reverse order · D. Threads swap their order | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Ch 41 · Interview: data and web
+
+Checks for the **Read the idea** card *Ch 41 · Interview: data and web* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | What status fits `POST /holds` when it creates a hold? A. 200 · B. 201 Created · C. 204 · D. 202 | Concept card (not asked yet) | | ⬜ |
+| C2 | For `POST /books` with a JSON body, which happens first? A. JSON is converted to the DTO, then `@Valid` checks it · B. `@Valid` runs, then JSON is converted · C. The repository saves · D. The response is written | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Course Practice
+
+Checks for the **Read the idea** card *Course practice · Let Spring answer first* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Which of these does Spring MVC already turn into a proper 4xx without any code from you? A. A `BookNotFoundException` you wrote · B. An unsupported `Content-Type` (415) · C. A member over their hold limit · D. A duplicate ISBN | Concept card (not asked yet) | | ⬜ |
+| C2 | Before adding a new `@ExceptionHandler`, what should you check first? A. Whether Spring already answers that case correctly, then handle only what's missing · B. That it catches `Exception` · C. That it returns 200 · D. That it sends the full stack trace to the client | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — Bank Project
+
+Checks for the **Read the idea** card *Bank project · Tables that protect themselves* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Members can have several roles, and each role has many members. How do you model it? A. A `roles` text column with comma-separated names · B. A join table `member_roles (member_id, role_id)` with two foreign keys · C. One table per role · D. A JSON file | Concept card (not asked yet) | | ⬜ |
+| C2 | A members table stores login data. Which column fits? A. `password text` holding the plain password · B. `password_hash text` holding a BCrypt hash · C. `password int` · D. No column; keep it in memory | Concept card (not asked yet) | | ⬜ |
+
 ---
 
 ## 🐘 PostgreSQL
@@ -3163,11 +3856,299 @@ Practice problems from the retired SQL track. The app shows each one inside its 
 | 04.Q1 | For EVERY ACTIVE loan (including loans with no payments, or only failed ones), show `loan_id`, customer name, `loan_type`, principal, `success_count` (SUCCESS payments, counting a row even if amount is NULL), `total_repaid` (sum of known SUCCESS amounts) and `outstanding` (principal − `total_repaid`). Loans with nothing to count must show `success_count` 0 and `total_repaid` 0, never NULL, and `outstanding` must never be NULL either. Ignore payments with NULL `loan_id`. Sort by `outstanding` descending, then `loan_id` ascending. | SQL day 04 | | ⬜ |
 | 04.Q2 | Collections team list: customers who have at least one ACTIVE loan but made NO SUCCESS payment in October 2026 (1 Oct to 31 Oct inclusive) on ANY of their ACTIVE loans. A payment on a CLOSED loan does not count; a payment with NULL `loan_id` belongs to nobody. Each customer appears once. Show `customer_id`, name, and city (`'UNKNOWN'` when city is NULL), sorted by `customer_id`. Bonus: write it twice, once with `NOT EXISTS` and once with `NOT IN`, and explain why the naive `NOT IN` version returns a different result. | SQL day 04 | | ⬜ |
 
+### Concept checks — PG Ch 1 · Setup & tools
+
+Checks for the **Read the idea** card *PG Ch 1 · Setup & tools* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | You type `\d players` at the `psql` prompt. What does it show? A. Every database on the server · B. The columns, types and indexes of `players` · C. All rows of `players` · D. The list of roles | Concept card (not asked yet) | | ⬜ |
+| C2 | What is PostgreSQL's default port? A. 3306 · B. 5432 · C. 1521 · D. 8080 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 2 · Data types
+
+Checks for the **Read the idea** card *PG Ch 2 · Data types* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | An `integer` column receives the value 3,000,000,000. What happens? A. It is stored · B. An error: integer out of range · C. It wraps to a negative number · D. It is rounded down to the maximum | Concept card (not asked yet) | | ⬜ |
+| C2 | Which of these is NOT accepted as a `boolean` input in PostgreSQL? A. 'yes' · B. 'on' · C. 't' · D. 'maybe' | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 3 · Creating tables
+
+Checks for the **Read the idea** card *PG Ch 3 · Creating tables* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Which column definition makes PostgreSQL generate the ids for you? A. `id bigint` · B. `id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY` · C. `id text DEFAULT ''` · D. `id bigint UNIQUE` | Concept card (not asked yet) | | ⬜ |
+| C2 | A column is declared `joined date DEFAULT current_date`, and an INSERT leaves it out. What is stored? A. NULL · B. Today's date · C. An error · D. 1970-01-01 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 4 · Constraints
+
+Checks for the **Read the idea** card *PG Ch 4 · Constraints* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | A table has `CHECK (score >= 0)` and no NOT NULL. What happens to an INSERT with score NULL? A. It is rejected · B. It is accepted, because a CHECK only fails when the result is false · C. Score is stored as 0 · D. The table errors | Concept card (not asked yet) | | ⬜ |
+| C2 | `players.team_id` references `teams(id)`. An INSERT uses team_id 99, and no team 99 exists. What happens? A. It is inserted · B. It is rejected by the foreign key · C. Team 99 is created · D. team_id is set to NULL | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 5 · CRUD & RETURNING
+
+Checks for the **Read the idea** card *PG Ch 5 · CRUD & RETURNING* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `DELETE FROM players WHERE team = 'Owls' RETURNING name;` deletes Ana and Ben. What comes back? A. The number 2 · B. Two rows: Ana and Ben · C. Nothing · D. The players that remain | Concept card (not asked yet) | | ⬜ |
+| C2 | Which returns the new row's generated id in the same statement? A. `INSERT ... RETURNING id` · B. `SELECT last_id()` · C. `@@IDENTITY` · D. `INSERT ... OUTPUT id` | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 6 · Filtering & sorting
+
+Checks for the **Read the idea** card *PG Ch 6 · Filtering & sorting* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `ORDER BY team ASC, score DESC`: within the same team, how are rows ordered? A. By score, highest first · B. By score, lowest first · C. By name · D. In insertion order | Concept card (not asked yet) | | ⬜ |
+| C2 | `WHERE team IN ('Owls', 'Foxes')` means the same as: A. team = 'Owls' AND team = 'Foxes' · B. team = 'Owls' OR team = 'Foxes' · C. team LIKE 'Owls%' · D. team IS NOT NULL | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 7 · NULL handling
+
+Checks for the **Read the idea** card *PG Ch 7 · NULL handling* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Which WHERE finds players without a nickname (stored as NULL)? A. `nickname = NULL` · B. `nickname IS NULL` · C. `nickname = ''` · D. `nickname <> NULL` | Concept card (not asked yet) | | ⬜ |
+| C2 | How does `a IS DISTINCT FROM b` differ from `a <> b`? A. It treats NULL as a comparable value, so NULL IS DISTINCT FROM 5 is true · B. It is faster · C. It ignores case · D. It only works on numbers | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 8 · Joins
+
+Checks for the **Read the idea** card *PG Ch 8 · Joins* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | teams: Owls, Foxes. players: Cy (Foxes), Dee (Foxes), Eve (Foxes). How many rows does `teams LEFT JOIN players` return? A. 2 · B. 3 · C. 4 · D. 5 | Concept card (not asked yet) | | ⬜ |
+| C2 | Same tables with INNER JOIN. How many rows? A. 1 · B. 2 · C. 3 · D. 4 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 9 · Aggregation
+
+Checks for the **Read the idea** card *PG Ch 9 · Aggregation* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | scores: (Owls, 10), (Owls, 8), (Foxes, 7). How many rows does `SELECT team, max(score) FROM scores GROUP BY team` return? A. 1 · B. 2 · C. 3 · D. 0 | Concept card (not asked yet) | | ⬜ |
+| C2 | A team's scores are 10 and 20. What does `avg(score)` give for it? A. 15 · B. 30 · C. 10 · D. 2 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 10 · Subqueries & EXISTS
+
+Checks for the **Read the idea** card *PG Ch 10 · Subqueries & EXISTS* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `WHERE EXISTS (SELECT 1 FROM scores s WHERE s.player_id = p.id)` keeps which players? A. Players with at least one score · B. Players with no scores · C. All players · D. Only the scores | Concept card (not asked yet) | | ⬜ |
+| C2 | `WHERE team_id IN (SELECT id FROM teams WHERE city = 'Pune')` keeps players whose team: A. Is in Pune · B. Is not in Pune · C. Has no city · D. Has any city | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 11 · Set operations
+
+Checks for the **Read the idea** card *PG Ch 11 · Set operations* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | How many rows does `SELECT 'Ana' UNION SELECT 'Ana' UNION SELECT 'Ben'` return? A. 3 · B. 2 · C. 1 · D. 0 | Concept card (not asked yet) | | ⬜ |
+| C2 | What does `SELECT name FROM a EXCEPT SELECT name FROM b` return? A. Names in both · B. Names in a but not in b · C. All names · D. Names only in b | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 12 · CASE & conditional aggregation
+
+Checks for the **Read the idea** card *PG Ch 12 · CASE & conditional aggregation* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | For score 7, what does `CASE WHEN score >= 10 THEN 'high' WHEN score >= 5 THEN 'mid' ELSE 'low' END` return? A. 'high' · B. 'mid' · C. 'low' · D. NULL | Concept card (not asked yet) | | ⬜ |
+| C2 | Count wins and losses per team in one query. Which expression counts just the wins? A. `count(*) FILTER (WHERE result = 'W')` · B. A second query with `WHERE result = 'W'` · C. `max(result)` · D. `DISTINCT result` | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 13 · String, date & math functions
+
+Checks for the **Read the idea** card *PG Ch 13 · String, date & math functions* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | What does `SELECT greatest(3, 9, 4), least(3, 9, 4);` return? A. 9 and 3 · B. 3 and 9 · C. 9 and 4 · D. 16 and 3 | Concept card (not asked yet) | | ⬜ |
+| C2 | What does `SELECT replace('Owls FC', 'FC', 'Club');` return? A. 'Owls Club' · B. 'Owls FC' · C. 'Club' · D. NULL | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 14 · CTEs & views
+
+Checks for the **Read the idea** card *PG Ch 14 · CTEs & views* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `WITH a AS (...), b AS (SELECT ... FROM a) SELECT ... FROM b;` Can `b` read from `a`? A. Yes, a later CTE can use an earlier one · B. No · C. Only with RECURSIVE · D. Only if a is a view | Concept card (not asked yet) | | ⬜ |
+| C2 | `WITH top AS (SELECT ...) SELECT * FROM top;` How long does `top` exist? A. For the whole session · B. Only for that one statement · C. Until commit · D. Forever | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 15 · Upsert (ON CONFLICT)
+
+Checks for the **Read the idea** card *PG Ch 15 · Upsert (ON CONFLICT)* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `ON CONFLICT (player_id) DO NOTHING` and the new row conflicts. What happens? A. An error · B. The insert is skipped quietly · C. The old row is deleted · D. Both rows are kept | Concept card (not asked yet) | | ⬜ |
+| C2 | `best_scores` has (3, 12). What is `best` after `INSERT INTO best_scores VALUES (3, 9) ON CONFLICT (player_id) DO UPDATE SET best = greatest(best_scores.best, excluded.best);`? A. 9 · B. 12 · C. 21 · D. NULL | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 16 · Window functions
+
+Checks for the **Read the idea** card *PG Ch 16 · Window functions* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `ROW_NUMBER() OVER (PARTITION BY team ORDER BY score DESC)` restarts at 1 for: A. Every row · B. Every new team · C. Every new score · D. Never | Concept card (not asked yet) | | ⬜ |
+| C2 | Which clause sets the order of rows inside a window? A. ORDER BY inside `OVER (...)` · B. The query's final ORDER BY · C. GROUP BY · D. HAVING | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 17 · Recursive CTEs
+
+Checks for the **Read the idea** card *PG Ch 17 · Recursive CTEs* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | In a `WITH RECURSIVE` query, which keyword combines the starting rows with the rows each pass adds? A. `JOIN` · B. `UNION ALL` · C. `INTERSECT` · D. `EXCEPT` | Concept card (not asked yet) | | ⬜ |
+| C2 | In the chain Ana → Ben → Cy, with Ana at depth 0, what depth does Cy get? A. 0 · B. 1 · C. 2 · D. 3 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 18 · Indexes
+
+Checks for the **Read the idea** card *PG Ch 18 · Indexes* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Which statement creates an index on players' scores? A. `CREATE INDEX ON players (score);` · B. `INDEX players(score);` · C. `ALTER TABLE players INDEX score;` · D. `CREATE KEY score;` | Concept card (not asked yet) | | ⬜ |
+| C2 | Which index type does a plain `CREATE INDEX` build in PostgreSQL? A. B-tree · B. GIN · C. Hash · D. BRIN | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 19 · EXPLAIN & ANALYZE
+
+Checks for the **Read the idea** card *PG Ch 19 · EXPLAIN & ANALYZE* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | In a plan, what does `Seq Scan on players` mean? A. Every row of players is read · B. Only indexed rows are read · C. The table is sorted · D. A join happens | Concept card (not asked yet) | | ⬜ |
+| C2 | How do you read a plan's tree? A. From the most indented (innermost) node outward · B. Top line first, always · C. Alphabetically · D. In any order | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 20 · Transactions & ACID
+
+Checks for the **Read the idea** card *PG Ch 20 · Transactions & ACID* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `BEGIN;` insert two rows; `ROLLBACK;` How many of those rows remain? A. 0 · B. 1 · C. 2 · D. It depends | Concept card (not asked yet) | | ⬜ |
+| C2 | In `psql` with autocommit on and no BEGIN, each statement: A. Is its own transaction, committed when it finishes · B. Waits for COMMIT · C. Is rolled back · D. Runs inside one big transaction | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 21 · Isolation levels & MVCC
+
+Checks for the **Read the idea** card *PG Ch 21 · Isolation levels & MVCC* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | How do you run one transaction at Repeatable Read? A. `BEGIN ISOLATION LEVEL REPEATABLE READ;` · B. `SET MVCC ON;` · C. `LOCK DATABASE;` · D. `BEGIN SERIAL;` | Concept card (not asked yet) | | ⬜ |
+| C2 | Under MVCC, what does an UPDATE write? A. A new row version · B. Over the old row in place · C. Nothing until VACUUM · D. A copy of the table | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 22 · Locking
+
+Checks for the **Read the idea** card *PG Ch 22 · Locking* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | T1 ran `SELECT ... FOR UPDATE` on team 1 and hasn't committed. T2 runs `UPDATE teams ... WHERE id = 1`. What does T2 do? A. Waits until T1 commits or rolls back · B. Fails at once · C. Overwrites T1's change · D. Only reads | Concept card (not asked yet) | | ⬜ |
+| C2 | What does `FOR UPDATE NOWAIT` do on a row another transaction has locked? A. Waits · B. Fails at once with an error · C. Skips the row · D. Takes the lock away | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 23 · JSONB
+
+Checks for the **Read the idea** card *PG Ch 23 · JSONB* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | `prefs ? 'theme'` keeps rows where: A. The top-level key `theme` exists · B. theme is 'dark' · C. prefs is NULL · D. Any key exists | Concept card (not asked yet) | | ⬜ |
+| C2 | What does `jsonb_build_object('name', 'Ana', 'score', 12)` return? A. A JSON object with name Ana and score 12 · B. A JSON array of Ana and 12 · C. The text Ana,12 · D. NULL | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 24 · Functions, procedures & triggers
+
+Checks for the **Read the idea** card *PG Ch 24 · Functions, procedures & triggers* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Given `bonus(score int) RETURNS int AS $$ SELECT score * 2 $$ LANGUAGE sql`, what does `SELECT bonus(7);` return? A. 14 · B. 7 · C. 9 · D. NULL | Concept card (not asked yet) | | ⬜ |
+| C2 | An AFTER INSERT FOR EACH ROW trigger on `scores` writes one row to `score_log`. One INSERT adds 3 score rows. How many log rows are written? A. 1 · B. 3 · C. 0 · D. 6 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 25 · Materialized views & partitioning
+
+Checks for the **Read the idea** card *PG Ch 25 · Materialized views & partitioning* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | A materialized view was created with `CREATE MATERIALIZED VIEW leaderboard AS SELECT ...`. Can you add an index to it? A. Yes, like a table · B. No, never · C. Only a GIN index · D. Only on plain views | Concept card (not asked yet) | | ⬜ |
+| C2 | A table is partitioned `BY RANGE (played_on)`, one partition per month. Where does a row with `played_on = '2026-03-14'` go? A. The March partition · B. Every partition · C. The first partition · D. It is always rejected | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 26 · Performance & maintenance
+
+Checks for the **Read the idea** card *PG Ch 26 · Performance & maintenance* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | An UPDATE changes one row's points from 12 to 15 and commits. How many versions of that row are on disk right after? A. One · B. Two: the old one is dead, the new one is live · C. Three · D. None | Concept card (not asked yet) | | ⬜ |
+| C2 | Which view shows when autovacuum last processed a table? A. `pg_stat_user_tables` · B. `pg_hba.conf` · C. `information_schema.columns` · D. `pg_roles` | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 27 · Security & row-level security
+
+Checks for the **Read the idea** card *PG Ch 27 · Security & row-level security* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | After `ENABLE ROW LEVEL SECURITY` with no policies, what does a normal (non-owner) role see? A. All rows · B. No rows · C. An error · D. Only its own rows | Concept card (not asked yet) | | ⬜ |
+| C2 | What does `GRANT SELECT ON players TO coach;` let coach do? A. Read players · B. Read and write players · C. Drop players · D. Create tables | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 28 · Flyway migrations
+
+Checks for the **Read the idea** card *PG Ch 28 · Flyway migrations* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Migrations V1–V3 have run. You add `V4__add_scores.sql`. What does Flyway do on the next start? A. Runs only V4 · B. Runs V1–V4 again · C. Runs nothing · D. Deletes V3 | Concept card (not asked yet) | | ⬜ |
+| C2 | Which file name does Flyway pick up as version 3? A. `V3__add_scores.sql` · B. `3_add_scores.sql` · C. `V3-add-scores.sql` · D. `add_scores_v3.sql` | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 29 · JPA/Hibernate with PostgreSQL
+
+Checks for the **Read the idea** card *PG Ch 29 · JPA/Hibernate with PostgreSQL* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | With Flyway managing the schema, which `spring.jpa.hibernate.ddl-auto` value is safe? A. `create-drop` · B. `validate` (or `none`) · C. `update` · D. `create` | Concept card (not asked yet) | | ⬜ |
+| C2 | What does `@Enumerated` store by default for a Java enum? A. The name · B. The ordinal number, which breaks if you reorder the enum · C. JSON · D. Nothing | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 30 · @Transactional, isolation & the transfer race
+
+Checks for the **Read the idea** card *PG Ch 30 · @Transactional and safe concurrent updates* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Which statement adds 5 points safely under concurrency without explicit locks? A. `UPDATE teams SET points = points + 5 WHERE id = 1` · B. Read points, add 5 in Java, then write · C. `SELECT points` twice · D. `SET TRANSACTION READ ONLY` | Concept card (not asked yet) | | ⬜ |
+| C2 | Two sessions each run `UPDATE teams SET points = points + 5 WHERE id = 1` at the same time, starting from 10. What is the final value? A. 15 · B. 20 · C. 10 · D. An error | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 31 · Testcontainers
+
+Checks for the **Read the idea** card *PG Ch 31 · Testcontainers* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | Testcontainers tests fail on a CI machine with "Could not find a valid Docker environment". What is missing? A. Docker (or a compatible runtime) on that machine · B. H2 · C. A Flyway licence · D. `@Transactional` | Concept card (not asked yet) | | ⬜ |
+| C2 | Where does the PostgreSQL container for a Testcontainers test run? A. In Docker on the machine running the tests · B. Inside the JVM · C. On the production server · D. In H2 | Concept card (not asked yet) | | ⬜ |
+
+### Concept checks — PG Ch 32 · Backup, restore & replication
+
+Checks for the **Read the idea** card *PG Ch 32 · Backup, restore & replication* (added **29 Nov 2026**, not asked yet). Answers stay locked until you attempt them.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| C1 | How do you know a backup works? A. Restore it somewhere and run checks · B. Check the file size · C. The backup job finished without errors · D. Look at the file name | Concept card (not asked yet) | | ⬜ |
+| C2 | A replica receives a mistaken `DELETE` from the primary. What does the replica do? A. Applies it too, so it isn't a backup on its own · B. Ignores it · C. Restores the rows · D. Stops replicating | Concept card (not asked yet) | | ⬜ |
+
 ---
 
 ## Not yet answered (`⬜`), by track
 
-Counts only: **DSA 253** · **Buggy 186** · **Spring Boot 260** · **PostgreSQL 176**.
+Counts only: **DSA 287** · **Buggy 220** · **Spring Boot 346** · **PostgreSQL 240**.
 
 Highest-priority open items already on the daily backlog:
 
@@ -3178,3 +4159,4 @@ Highest-priority open items already on the daily backlog:
 - 🐘 PostgreSQL syllabus Ch 1–32 (168 new `⬜` items, one topic per chapter, grouped Beginner → Backend integration)
 - 🌱 Labs Ch 4–41 (219 new `⬜` items, one topic per chapter, `I*` = interview task, `K*` = letters-only checks)
 - 🌱 Day 02 Q1 + Q3 and Day 03 Q1 + Q2 re-answers; B2 Q3, Q6 and the catch-all sentence (plus the rest of the B2 set); Ch 3 re-answer (Q1 parts 2–3, Q2, Q3, L1–L8, floor vs cap); Ch 2 extra practice Q1–Q3 and the Ch 2 knowledge checks
+- 📖 Concept-card checks: 218 new `⬜` items, 2–3 per **Read the idea** card (109 cards)

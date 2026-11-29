@@ -1310,3 +1310,259 @@ Bug: **replication lag**. A user updates their profile (on the primary), and the
 Logical replication sends **row changes per table** (inserts, updates and deletes, decoded from WAL) to a subscriber that's a normal, writable database, possibly a **different major version**. Streaming replication copies the whole cluster byte for byte, and its replica is read-only.
 
 Use logical replication for **near-zero-downtime major-version upgrades**, replicating a few tables to a reporting database, or consolidating databases. Limits: **DDL and sequence values are not replicated**, so apply schema changes on both sides yourself, and tables need a primary key (or replica identity) for updates and deletes.
+
+## SQL|Concept checks — PG Ch 1 · Setup & tools|C1
+### Answer
+**B.** `\d name` describes one table: its columns, types, defaults and indexes.
+
+## SQL|Concept checks — PG Ch 1 · Setup & tools|C2
+### Answer
+**B.** PostgreSQL listens on 5432 unless configured otherwise.
+
+## SQL|Concept checks — PG Ch 2 · Data types|C1
+### Answer
+**B.** 3 billion is above integer's maximum of 2,147,483,647, so PostgreSQL rejects it.
+
+## SQL|Concept checks — PG Ch 2 · Data types|C2
+### Answer
+**D.** PostgreSQL accepts true/false, yes/no, on/off, t/f, 1/0 and similar spellings, but not 'maybe'.
+
+## SQL|Concept checks — PG Ch 3 · Creating tables|C1
+### Answer
+**B.** An identity column takes its values from an internal sequence.
+
+## SQL|Concept checks — PG Ch 3 · Creating tables|C2
+### Answer
+**B.** Omitted columns take their DEFAULT.
+
+## SQL|Concept checks — PG Ch 4 · Constraints|C1
+### Answer
+**B.** NULL >= 0 is NULL, and only FALSE fails a CHECK.
+
+## SQL|Concept checks — PG Ch 4 · Constraints|C2
+### Answer
+**B.** A foreign key only accepts values that exist in the referenced column.
+
+## SQL|Concept checks — PG Ch 5 · CRUD & RETURNING|C1
+### Answer
+**B.** RETURNING outputs one row per deleted row, with the listed columns.
+
+## SQL|Concept checks — PG Ch 5 · CRUD & RETURNING|C2
+### Answer
+**A.** `RETURNING` is PostgreSQL's way; the others belong to other databases or don't exist.
+
+## SQL|Concept checks — PG Ch 6 · Filtering & sorting|C1
+### Answer
+**A.** The second key only orders rows that tie on the first, here in descending order.
+
+## SQL|Concept checks — PG Ch 6 · Filtering & sorting|C2
+### Answer
+**B.** IN is shorthand for a chain of equality checks joined by OR.
+
+## SQL|Concept checks — PG Ch 7 · NULL handling|C1
+### Answer
+**B.** Comparisons with NULL are never true; IS NULL tests for it directly.
+
+## SQL|Concept checks — PG Ch 7 · NULL handling|C2
+### Answer
+**A.** With `<>` any NULL gives NULL; IS DISTINCT FROM always returns true or false.
+
+## SQL|Concept checks — PG Ch 8 · Joins|C1
+### Answer
+**C.** Foxes matches three players (3 rows) and Owls has none, so it appears once with NULL: 4 rows.
+
+## SQL|Concept checks — PG Ch 8 · Joins|C2
+### Answer
+**C.** Only Foxes has matches, three of them; Owls is dropped.
+
+## SQL|Concept checks — PG Ch 9 · Aggregation|C1
+### Answer
+**B.** One row per distinct team: Owls and Foxes.
+
+## SQL|Concept checks — PG Ch 9 · Aggregation|C2
+### Answer
+**A.** The average of 10 and 20 is 15.
+
+## SQL|Concept checks — PG Ch 10 · Subqueries & EXISTS|C1
+### Answer
+**A.** EXISTS is true as soon as one matching row is found.
+
+## SQL|Concept checks — PG Ch 10 · Subqueries & EXISTS|C2
+### Answer
+**A.** The subquery lists Pune team ids, and IN keeps players whose team_id is in that list.
+
+## SQL|Concept checks — PG Ch 11 · Set operations|C1
+### Answer
+**B.** UNION removes the duplicate Ana.
+
+## SQL|Concept checks — PG Ch 11 · Set operations|C2
+### Answer
+**B.** EXCEPT subtracts the second result from the first.
+
+## SQL|Concept checks — PG Ch 12 · CASE & conditional aggregation|C1
+### Answer
+**B.** 7 is not >= 10, but it is >= 5, so 'mid'.
+
+## SQL|Concept checks — PG Ch 12 · CASE & conditional aggregation|C2
+### Answer
+**A.** FILTER restricts the rows that one aggregate sees, inside the same GROUP BY.
+
+## SQL|Concept checks — PG Ch 13 · String, date & math functions|C1
+### Answer
+**A.** greatest picks the largest argument, least the smallest.
+
+## SQL|Concept checks — PG Ch 13 · String, date & math functions|C2
+### Answer
+**A.** replace swaps every occurrence of the second string with the third.
+
+## SQL|Concept checks — PG Ch 14 · CTEs & views|C1
+### Answer
+**A.** CTEs in one WITH list can refer to the ones defined before them.
+
+## SQL|Concept checks — PG Ch 14 · CTEs & views|C2
+### Answer
+**B.** A CTE is scoped to the statement that defines it.
+
+## SQL|Concept checks — PG Ch 15 · Upsert (ON CONFLICT)|C1
+### Answer
+**B.** DO NOTHING ignores conflicting rows without an error.
+
+## SQL|Concept checks — PG Ch 15 · Upsert (ON CONFLICT)|C2
+### Answer
+**B.** greatest(12, 9) is 12, so the stored value stays.
+
+## SQL|Concept checks — PG Ch 16 · Window functions|C1
+### Answer
+**B.** PARTITION BY splits rows into groups, and numbering starts again in each.
+
+## SQL|Concept checks — PG Ch 16 · Window functions|C2
+### Answer
+**A.** The window's own ORDER BY decides numbering and running order; the final ORDER BY only sorts the output.
+
+## SQL|Concept checks — PG Ch 17 · Recursive CTEs|C1
+### Answer
+**B.** The anchor query and the recursive query are combined with `UNION ALL` (or `UNION`).
+
+## SQL|Concept checks — PG Ch 17 · Recursive CTEs|C2
+### Answer
+**C.** Each pass adds 1: Ben is 1, Cy is 2.
+
+## SQL|Concept checks — PG Ch 18 · Indexes|C1
+### Answer
+**A.** CREATE INDEX ON table (column) builds a B-tree index.
+
+## SQL|Concept checks — PG Ch 18 · Indexes|C2
+### Answer
+**A.** B-tree is the default access method.
+
+## SQL|Concept checks — PG Ch 19 · EXPLAIN & ANALYZE|C1
+### Answer
+**A.** A sequential scan reads the whole table and filters rows as it goes.
+
+## SQL|Concept checks — PG Ch 19 · EXPLAIN & ANALYZE|C2
+### Answer
+**A.** Inner nodes produce rows for the nodes above them.
+
+## SQL|Concept checks — PG Ch 20 · Transactions & ACID|C1
+### Answer
+**A.** ROLLBACK undoes everything since BEGIN.
+
+## SQL|Concept checks — PG Ch 20 · Transactions & ACID|C2
+### Answer
+**A.** Autocommit wraps every statement in its own transaction.
+
+## SQL|Concept checks — PG Ch 21 · Isolation levels & MVCC|C1
+### Answer
+**A.** The isolation level is set with BEGIN (or SET TRANSACTION) at the start.
+
+## SQL|Concept checks — PG Ch 21 · Isolation levels & MVCC|C2
+### Answer
+**A.** The old version stays for readers that still need it; the new one becomes visible on commit.
+
+## SQL|Concept checks — PG Ch 22 · Locking|C1
+### Answer
+**A.** The row lock makes other writers wait for the lock holder.
+
+## SQL|Concept checks — PG Ch 22 · Locking|C2
+### Answer
+**B.** NOWAIT reports an error instead of waiting.
+
+## SQL|Concept checks — PG Ch 23 · JSONB|C1
+### Answer
+**A.** The `?` operator checks for a key, whatever its value.
+
+## SQL|Concept checks — PG Ch 23 · JSONB|C2
+### Answer
+**A.** Arguments alternate key, value, key, value.
+
+## SQL|Concept checks — PG Ch 24 · Functions, procedures & triggers|C1
+### Answer
+**A.** The function doubles its argument.
+
+## SQL|Concept checks — PG Ch 24 · Functions, procedures & triggers|C2
+### Answer
+**B.** A row-level trigger fires once for every inserted row.
+
+## SQL|Concept checks — PG Ch 25 · Materialized views & partitioning|C1
+### Answer
+**A.** A materialized view stores rows, so it can be indexed.
+
+## SQL|Concept checks — PG Ch 25 · Materialized views & partitioning|C2
+### Answer
+**A.** Rows are routed to the partition whose range contains the key.
+
+## SQL|Concept checks — PG Ch 26 · Performance & maintenance|C1
+### Answer
+**B.** MVCC writes a new version and leaves the old one until cleanup.
+
+## SQL|Concept checks — PG Ch 26 · Performance & maintenance|C2
+### Answer
+**A.** It has `last_autovacuum`, `last_autoanalyze` and dead-row counts per table.
+
+## SQL|Concept checks — PG Ch 27 · Security & row-level security|C1
+### Answer
+**B.** Without policies the default is deny.
+
+## SQL|Concept checks — PG Ch 27 · Security & row-level security|C2
+### Answer
+**A.** SELECT is read-only access to that table.
+
+## SQL|Concept checks — PG Ch 28 · Flyway migrations|C1
+### Answer
+**A.** Applied versions are recorded, so only pending ones run.
+
+## SQL|Concept checks — PG Ch 28 · Flyway migrations|C2
+### Answer
+**A.** Versioned migrations are `V<version>__<description>.sql`.
+
+## SQL|Concept checks — PG Ch 29 · JPA/Hibernate with PostgreSQL|C1
+### Answer
+**B.** Validate checks the mapping without changing tables.
+
+## SQL|Concept checks — PG Ch 29 · JPA/Hibernate with PostgreSQL|C2
+### Answer
+**B.** The default is EnumType.ORDINAL.
+
+## SQL|Concept checks — PG Ch 30 · @Transactional, isolation & the transfer race|C1
+### Answer
+**A.** The UPDATE reads and writes the row under its own row lock.
+
+## SQL|Concept checks — PG Ch 30 · @Transactional, isolation & the transfer race|C2
+### Answer
+**B.** The second update waits for the first to commit, then adds 5 to 15.
+
+## SQL|Concept checks — PG Ch 31 · Testcontainers|C1
+### Answer
+**A.** Testcontainers starts containers through Docker, so the machine needs it.
+
+## SQL|Concept checks — PG Ch 31 · Testcontainers|C2
+### Answer
+**A.** It is a normal container started for the test run.
+
+## SQL|Concept checks — PG Ch 32 · Backup, restore & replication|C1
+### Answer
+**A.** Only a real restore proves the backup is usable.
+
+## SQL|Concept checks — PG Ch 32 · Backup, restore & replication|C2
+### Answer
+**A.** Replication copies every change, good or bad.

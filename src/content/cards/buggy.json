@@ -1,0 +1,1820 @@
+{
+ "buggy-method": {
+  "id": "buggy-method",
+  "track": "Buggy",
+  "group": "Method",
+  "title": "How to hunt a planted bug",
+  "why": "Buggy rounds hand you code that *nearly* works. The score comes from a calm routine: find the bug, show one input that breaks it, and make the smallest fix.",
+  "idea": "Don't reread the code hoping to spot it. **Pick inputs on purpose**: empty, one item, duplicates, negatives, the biggest value. Trace each one by hand and compare with what the method promises.",
+  "intro": "A fresh example, not from the bank: `lastIndexOf(int[] a, int x)` should return the **last** position of x, or -1. It scans from the front and returns the first match.",
+  "frames": [
+   {
+    "title": "Read the promise",
+    "caption": "The method says it returns the last position of x. Write that down before tracing anything.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "int lastIndexOf(int[] a, int x) {\n    for (int i = 0; i < a.length; i++)\n        if (a[i] == x) return i;\n    return -1;\n}"
+     }
+    ]
+   },
+   {
+    "title": "Happy path passes",
+    "caption": "`[4, 9, 2]` with x = 9 returns 1. x appears once, so first and last are the same and this input proves nothing.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "4",
+       "9",
+       "2"
+      ],
+      "tones": ".g.",
+      "pointers": [
+       {
+        "i": 1,
+        "label": "i"
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "expected **1**, got **1**"
+     }
+    ]
+   },
+   {
+    "title": "Edge input breaks it",
+    "caption": "`[7, 3, 7]` with x = 7: the loop stops at index 0, but the last 7 sits at index 2. A duplicate is the input that tells first and last apart.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "7",
+       "3",
+       "7"
+      ],
+      "tones": "x.y",
+      "pointers": [
+       {
+        "i": 0,
+        "label": "i"
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "expected **2**, got **0**: scan from the end instead"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Sample tests usually cover the happy path. Bugs live at the edges: empty, single item, duplicates, negatives, overflow.",
+   "Report three things: the bug, one exposing input with expected vs actual, and the smallest fix.",
+   "Don't rewrite the method. A rewrite can hide the bug instead of fixing it, and costs time."
+  ],
+  "samples": [
+   "lastIndexOf(",
+   "[7, 3, 7]"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Method|C1",
+   "Buggy|Concept checks — Method|C2"
+  ]
+ },
+ "buggy-arrays-hashing": {
+  "id": "buggy-arrays-hashing",
+  "track": "Buggy",
+  "group": "Arrays & Hashing",
+  "title": "Arrays & Hashing bugs",
+  "why": "Counting with maps is everywhere, and the bugs are small: a missing default, a wrong key, an int that overflows. They pass the first test and crash on the next one.",
+  "idea": "When code counts with a map, ask what happens the **first** time a key shows up. `map.get(k)` is `null` for a new key, and `null + 1` unboxes to a NullPointerException.",
+  "intro": "Fresh example: count votes in `[\"kiwi\", \"fig\", \"kiwi\"]` with `counts.put(v, counts.get(v) + 1)`.",
+  "frames": [
+   {
+    "title": "The code",
+    "caption": "Looks fine at a glance. The question to ask: what does `get` return for a new key?",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "for (String v : votes)\n    counts.put(v, counts.get(v) + 1);"
+     }
+    ]
+   },
+   {
+    "title": "First key",
+    "caption": "\"kiwi\" is new, so `counts.get(\"kiwi\")` is `null`. Adding 1 to `null` throws.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "kiwi",
+       "fig",
+       "kiwi"
+      ],
+      "tones": "x..",
+      "pointers": [
+       {
+        "i": 0,
+        "label": "v"
+       }
+      ]
+     },
+     {
+      "kind": "chips",
+      "label": "counts",
+      "items": [
+       "(empty)"
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "expected `{kiwi=2, fig=1}`, got **NullPointerException**"
+     }
+    ]
+   },
+   {
+    "title": "Safe counting",
+    "caption": "Give new keys a default. Then the same input counts correctly.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "kiwi",
+       "fig",
+       "kiwi"
+      ],
+      "tones": "ggg"
+     },
+     {
+      "kind": "chips",
+      "label": "counts",
+      "items": [
+       "kiwi=2",
+       "fig=1"
+      ],
+      "tone": "g"
+     },
+     {
+      "kind": "code",
+      "text": "counts.merge(v, 1, Integer::sum);"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "A map lookup for a missing key gives `null`, not 0. Check every `get` that feeds arithmetic.",
+   "Try a key that appears once and a key that never appears.",
+   "Check what the method returns when nothing matches."
+  ],
+  "samples": [
+   "kiwi",
+   "counts.get(v) + 1"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Arrays & Hashing|C1",
+   "Buggy|Concept checks — Arrays & Hashing|C2"
+  ]
+ },
+ "buggy-two-pointers": {
+  "id": "buggy-two-pointers",
+  "track": "Buggy",
+  "group": "Two Pointers",
+  "title": "Two Pointers bugs",
+  "why": "Two-pointer code has several loops moving the same indexes. One loop without the right bound runs off the end of the array on the input nobody tried.",
+  "idea": "Every loop that moves a pointer needs a bound. An **inner skip loop** (\"move left until it finds a vowel\") must also check `l < r`, or it can run past the end.",
+  "intro": "Fresh example: reverse only the vowels of a string. The inner skip loops have no bound.",
+  "frames": [
+   {
+    "title": "The code",
+    "caption": "The outer loop checks `l < r`. The inner skip loops don't.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "while (l < r) {\n    while (!isVowel(s[l])) l++;\n    while (!isVowel(s[r])) r--;\n    swap(s, l++, r--);\n}"
+     }
+    ]
+   },
+   {
+    "title": "Normal input",
+    "caption": "\"bake\": l stops at a, r stops at e. They swap: \"beka\". Correct.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "b",
+       "a",
+       "k",
+       "e"
+      ],
+      "tones": ".w.w",
+      "pointers": [
+       {
+        "i": 1,
+        "label": "l"
+       },
+       {
+        "i": 3,
+        "label": "r"
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "expected **beka**, got **beka**"
+     }
+    ]
+   },
+   {
+    "title": "No vowels",
+    "caption": "\"crwth\": the first skip loop never finds a vowel, so l walks past the last index.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "c",
+       "r",
+       "w",
+       "t",
+       "h"
+      ],
+      "tones": "xxxxx",
+      "pointers": [
+       {
+        "i": 4,
+        "label": "l"
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "expected **crwth**, got **ArrayIndexOutOfBoundsException**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Copy the outer loop's bound into every inner loop that moves a pointer.",
+   "Try inputs where the skip condition is never true: no vowels, all spaces, all the same letter.",
+   "Trace both pointers on a 2-item input."
+  ],
+  "samples": [
+   "crwth",
+   "bake",
+   "beka",
+   "rhythm"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Two Pointers|C1",
+   "Buggy|Concept checks — Two Pointers|C2"
+  ]
+ },
+ "buggy-sliding-window": {
+  "id": "buggy-sliding-window",
+  "track": "Buggy",
+  "group": "Sliding Window",
+  "title": "Sliding Window bugs",
+  "why": "Window code keeps a running state (a sum, a count, a set). Most planted bugs leave that state out of step with what is really inside the window.",
+  "idea": "Whatever **enters** the window gets added; whatever **leaves** must be taken out. Trace the window's contents next to the running state and they must always agree.",
+  "intro": "Fresh example: sums of every window of size 3 in `[4, 1, 6, 2]`. The code adds the new item but forgets to subtract the one that leaves.",
+  "frames": [
+   {
+    "title": "First window",
+    "caption": "[4, 1, 6] sums to 11. Correct.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "4",
+       "1",
+       "6",
+       "2"
+      ],
+      "tones": "www."
+     },
+     {
+      "kind": "chips",
+      "label": "sum",
+      "items": [
+       "11"
+      ],
+      "tone": "g"
+     }
+    ]
+   },
+   {
+    "title": "Slide",
+    "caption": "The window is now [1, 6, 2], so the sum should be 9. The code added 2 but kept the 4.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "4",
+       "1",
+       "6",
+       "2"
+      ],
+      "tones": "xwww",
+      "pointers": [
+       {
+        "i": 0,
+        "label": "left leaves",
+        "below": true
+       }
+      ]
+     },
+     {
+      "kind": "chips",
+      "label": "sum",
+      "items": [
+       "13"
+      ],
+      "tone": "x"
+     },
+     {
+      "kind": "note",
+      "text": "expected **9**, got **13**"
+     }
+    ]
+   },
+   {
+    "title": "Rule",
+    "caption": "Check that the running state equals what is in the window after every slide.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "sum += a[right];\nsum -= a[right - k];   // the line that was missing"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Trace left, right, the window contents and the running state side by side on a 4- or 5-item input.",
+   "Check the answer on the very first full window.",
+   "Try an input whose best window is at the very end."
+  ],
+  "samples": [
+   "[4, 1, 6, 2]",
+   "[2, 8, 1, 5]"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Sliding Window|C1",
+   "Buggy|Concept checks — Sliding Window|C2"
+  ]
+ },
+ "buggy-stack": {
+  "id": "buggy-stack",
+  "track": "Buggy",
+  "group": "Stack",
+  "title": "Stack bugs",
+  "why": "Stack bugs hide in one word: `peek` vs `pop`, push before or after the check, or the wrong comparison direction. They often loop forever or leave items behind.",
+  "idea": "`peek()` looks at the top and leaves it there. `pop()` removes it. A loop that waits for the stack to empty must **pop**.",
+  "intro": "Fresh example: print words in reverse using a stack, but the drain loop calls `peek()`.",
+  "frames": [
+   {
+    "title": "Push",
+    "caption": "Push \"red\" then \"blue\". \"blue\" is on top.",
+    "blocks": [
+     {
+      "kind": "stack",
+      "items": [
+       "red",
+       "blue"
+      ],
+      "tones": "gw"
+     }
+    ]
+   },
+   {
+    "title": "Drain with peek",
+    "caption": "`peek()` returns \"blue\" and leaves it on top. The stack never empties, so the loop never ends.",
+    "blocks": [
+     {
+      "kind": "stack",
+      "items": [
+       "red",
+       "blue"
+      ],
+      "tones": ".x"
+     },
+     {
+      "kind": "code",
+      "text": "while (!st.isEmpty()) out.add(st.peek());"
+     },
+     {
+      "kind": "note",
+      "text": "expected **blue, red**; it never finishes"
+     }
+    ]
+   },
+   {
+    "title": "Drain with pop",
+    "caption": "`pop()` removes the top each time: blue, then red, then the stack is empty.",
+    "blocks": [
+     {
+      "kind": "stack",
+      "items": []
+     },
+     {
+      "kind": "chips",
+      "label": "out",
+      "items": [
+       "blue",
+       "red"
+      ],
+      "tone": "g"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "A loop on `!isEmpty()` must remove something each pass.",
+   "Count the pushes and the pops: a drain loop should pop exactly as many times as it pushed.",
+   "Write the stack's contents after every push and pop on a 4-item input."
+  ],
+  "samples": [
+   "\"red\"",
+   "\"blue\""
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Stack|C1",
+   "Buggy|Concept checks — Stack|C2"
+  ]
+ },
+ "buggy-binary-search": {
+  "id": "buggy-binary-search",
+  "track": "Buggy",
+  "group": "Binary Search",
+  "title": "Binary Search bugs",
+  "why": "Binary search is short, so one flipped sign or bound is the whole bug. It passes for the middle value and fails at the ends.",
+  "idea": "After each comparison, the half that **can't** hold the target is thrown away. Check that the code throws away the right half by tracing lo, mid and hi.",
+  "intro": "Fresh example: search `[2, 5, 8, 12]` for 12, but the code moves `hi` left when `a[mid] < target`.",
+  "frames": [
+   {
+    "title": "First look",
+    "caption": "mid = 1, a[1] = 5 < 12. The target is to the right, but the code sets hi = 0.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "2",
+       "5",
+       "8",
+       "12"
+      ],
+      "tones": "ww..",
+      "pointers": [
+       {
+        "i": 0,
+        "label": "lo"
+       },
+       {
+        "i": 1,
+        "label": "mid",
+        "below": true
+       },
+       {
+        "i": 0,
+        "label": "hi"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Wrong half",
+    "caption": "Only index 0 is left. 2 < 12 again, so hi = -1 and the loop ends.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "2",
+       "5",
+       "8",
+       "12"
+      ],
+      "tones": "xxmm",
+      "pointers": [
+       {
+        "i": 0,
+        "label": "lo"
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "expected **3**, got **-1**"
+     }
+    ]
+   },
+   {
+    "title": "Right direction",
+    "caption": "When `a[mid] < target`, move **lo = mid + 1**. Then 12 is found at index 3.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "2",
+       "5",
+       "8",
+       "12"
+      ],
+      "tones": "mmmg",
+      "pointers": [
+       {
+        "i": 3,
+        "label": "lo"
+       },
+       {
+        "i": 3,
+        "label": "hi",
+        "below": true
+       }
+      ]
+     },
+     {
+      "kind": "code",
+      "text": "if (a[mid] < target) lo = mid + 1;\nelse hi = mid - 1;"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Trace three targets on a 4-item array: the first item, the last item, and one that's missing.",
+   "Check what it returns when the target is missing.",
+   "Write lo, mid and hi in a small table for each pass."
+  ],
+  "samples": [
+   "[2, 5, 8, 12]",
+   "[1, 3, 5, 7]"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Binary Search|C1",
+   "Buggy|Concept checks — Binary Search|C2"
+  ]
+ },
+ "buggy-linked-list": {
+  "id": "buggy-linked-list",
+  "track": "Buggy",
+  "group": "Linked List",
+  "title": "Linked List bugs",
+  "why": "List code juggles `next` pointers. A loop condition that stops one node early, or forgets the empty list, is the most common planted bug.",
+  "idea": "Decide what the loop needs: **every node** (`cur != null`) or **the last node** (`cur.next != null`). Then always test the empty list and a one-node list.",
+  "intro": "Fresh example: count the nodes of `3 -> 8 -> 4` with `while (cur.next != null)`.",
+  "frames": [
+   {
+    "title": "The code",
+    "caption": "It stops when there is no next node, so the last node is never counted.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "int n = 0;\nNode cur = head;\nwhile (cur.next != null) { n++; cur = cur.next; }\nreturn n;"
+     }
+    ]
+   },
+   {
+    "title": "Three nodes",
+    "caption": "It counts 3 and 8, then stops on 4.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "3",
+       "8",
+       "4"
+      ],
+      "tones": "ggx",
+      "index": false,
+      "arrows": true
+     },
+     {
+      "kind": "note",
+      "text": "expected **3**, got **2**"
+     }
+    ]
+   },
+   {
+    "title": "Empty list",
+    "caption": "head is null, so `cur.next` throws before the loop starts.",
+    "blocks": [
+     {
+      "kind": "note",
+      "text": "`head = null`: expected **0**, got **NullPointerException**"
+     },
+     {
+      "kind": "code",
+      "text": "while (cur != null) { n++; cur = cur.next; }"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "`cur != null` visits every node; `cur.next != null` stops at the last one. Pick the one the method needs.",
+   "Test null and one-node lists every time.",
+   "Draw the arrows before and after each step."
+  ],
+  "samples": [
+   "3 -> 8 -> 4",
+   "6 -> 1"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Linked List|C1",
+   "Buggy|Concept checks — Linked List|C2"
+  ]
+ },
+ "buggy-trees": {
+  "id": "buggy-trees",
+  "track": "Buggy",
+  "group": "Trees",
+  "title": "Tree bugs",
+  "why": "Recursive tree code is mostly the base case and how results combine. A base case that returns the wrong value silently changes every answer above it.",
+  "idea": "Ask: what should the function return for an **empty** tree? Then check a single node. If those two are right, the recursion usually is too.",
+  "intro": "Fresh example: count all the nodes of a tree, but the code returns 1 for `null`.",
+  "frames": [
+   {
+    "title": "The code",
+    "caption": "An empty subtree has no nodes, but this code counts it as one.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "int nodeCount(Node n) {\n    if (n == null) return 1;\n    return 1 + nodeCount(n.left) + nodeCount(n.right);\n}"
+     }
+    ]
+   },
+   {
+    "title": "Count it",
+    "caption": "Tree 5 with children 2 and 9. Each of the four null children adds 1, so 2 and 9 each report 3 and the root reports 1 + 3 + 3.",
+    "blocks": [
+     {
+      "kind": "tree",
+      "nodes": [
+       "5",
+       "2",
+       "9"
+      ],
+      "tones": "wxx"
+     },
+     {
+      "kind": "note",
+      "text": "expected **3**, got **7**"
+     }
+    ]
+   },
+   {
+    "title": "Base case",
+    "caption": "An empty tree has 0 nodes. With that base case, 2 and 9 each report 1 and the root reports 1 + 1 + 1.",
+    "blocks": [
+     {
+      "kind": "tree",
+      "nodes": [
+       "5",
+       "2",
+       "9"
+      ],
+      "tones": "ggg"
+     },
+     {
+      "kind": "code",
+      "text": "if (n == null) return 0;"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Check the `null` case and the single-node case before reading the rest.",
+   "Write the expected answer for each small tree before tracing the code.",
+   "Draw a 3-node tree that is lopsided, not just a balanced one."
+  ],
+  "samples": [
+   "nodeCount(",
+   "if (n == null) return 1;"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Trees|C1",
+   "Buggy|Concept checks — Trees|C2"
+  ]
+ },
+ "buggy-heap": {
+  "id": "buggy-heap",
+  "track": "Buggy",
+  "group": "Heap / Priority Queue",
+  "title": "Heap bugs",
+  "why": "A heap keeps its order only when items go in or come out. Code that changes an item while it sits inside the heap gets the wrong item from `poll()`.",
+  "idea": "Treat items inside a `PriorityQueue` as read-only. To change a priority, **remove, change, re-add**, or add a new entry and skip stale ones later.",
+  "intro": "Fresh example: tasks A (priority 5) and B (priority 3) are in a min-heap. The code then sets A's priority to 1 in place.",
+  "frames": [
+   {
+    "title": "Heap order",
+    "caption": "B (3) is on top, as it should be.",
+    "blocks": [
+     {
+      "kind": "stack",
+      "items": [
+       "A:5",
+       "B:3"
+      ],
+      "tones": ".w"
+     },
+     {
+      "kind": "note",
+      "text": "top is the smallest priority"
+     }
+    ]
+   },
+   {
+    "title": "Changed in place",
+    "caption": "A becomes 1, but the heap isn't told. B stays on top.",
+    "blocks": [
+     {
+      "kind": "stack",
+      "items": [
+       "A:1",
+       "B:3"
+      ],
+      "tones": "yx"
+     },
+     {
+      "kind": "note",
+      "text": "the heap only re-orders on add or remove"
+     }
+    ]
+   },
+   {
+    "title": "poll()",
+    "caption": "`poll()` returns B. The smallest priority is now A.",
+    "blocks": [
+     {
+      "kind": "chips",
+      "label": "polled",
+      "items": [
+       "B:3"
+      ],
+      "tone": "x"
+     },
+     {
+      "kind": "note",
+      "text": "expected **A**, got **B**: remove A, change it, then add it back"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Look for setters called on objects that are still inside a heap or a `TreeSet`.",
+   "Read a heap's order with repeated `poll()`, not by looping over it.",
+   "Trace a heap of three items by hand."
+  ],
+  "samples": [
+   "A:5",
+   "B:3"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Heap / Priority Queue|C1",
+   "Buggy|Concept checks — Heap / Priority Queue|C2"
+  ]
+ },
+ "buggy-backtracking": {
+  "id": "buggy-backtracking",
+  "track": "Buggy",
+  "group": "Backtracking",
+  "title": "Backtracking bugs",
+  "why": "Backtracking code is recursive, so one missing stop or wrong step repeats on every branch and gives missing, repeated or endless results.",
+  "idea": "The base case must **return** after saving a result, unless something else stops the recursion. Otherwise the path keeps growing forever.",
+  "intro": "Fresh example: build every 2-letter string from {x, y}. The base case saves the path but doesn't return.",
+  "frames": [
+   {
+    "title": "Save",
+    "caption": "The path [x, y] has length 2, so it's saved.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "x",
+       "y"
+      ],
+      "tones": "gg",
+      "index": false
+     },
+     {
+      "kind": "code",
+      "text": "if (path.size() == 2) save(path);\n// no return here"
+     }
+    ]
+   },
+   {
+    "title": "Keeps going",
+    "caption": "Without a return, the loop adds another letter: [x, y, x], then [x, y, x, x]…",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "x",
+       "y",
+       "x",
+       "x"
+      ],
+      "tones": "ggxx",
+      "index": false
+     }
+    ]
+   },
+   {
+    "title": "Crash",
+    "caption": "Nothing ever stops the recursion, so it ends with StackOverflowError.",
+    "blocks": [
+     {
+      "kind": "note",
+      "text": "expected **xx, xy, yx, yy**, got **StackOverflowError**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Draw the recursion tree for a 2-item input.",
+   "Count the results you expect before running it.",
+   "Check that every call gets closer to the base case."
+  ],
+  "samples": [
+   "{x, y}"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Backtracking|C1",
+   "Buggy|Concept checks — Backtracking|C2"
+  ]
+ },
+ "buggy-tries": {
+  "id": "buggy-tries",
+  "track": "Buggy",
+  "group": "Tries",
+  "title": "Trie bugs",
+  "why": "Trie code walks down one node per letter. If the walk doesn't actually move down, or the end of a word isn't marked, searches give wrong answers.",
+  "idea": "During insert, **move to the child** after each letter (`node = node.children[i]`). Draw the nodes for one short word and check the path.",
+  "intro": "Fresh example: insert \"to\", but the code always reads the child from the root instead of the current node.",
+  "frames": [
+   {
+    "title": "Expected",
+    "caption": "Inserting \"to\" should build root -> t -> o.",
+    "blocks": [
+     {
+      "kind": "graph",
+      "nodes": [
+       {
+        "id": "root",
+        "x": 50,
+        "y": 12
+       },
+       {
+        "id": "t",
+        "x": 50,
+        "y": 50
+       },
+       {
+        "id": "o",
+        "x": 50,
+        "y": 88
+       }
+      ],
+      "edges": [
+       [
+        "root",
+        "t"
+       ],
+       [
+        "t",
+        "o"
+       ]
+      ],
+      "tones": {
+       "t": "g",
+       "o": "g"
+      },
+      "directed": true
+     }
+    ]
+   },
+   {
+    "title": "What the code builds",
+    "caption": "Each letter hangs off the root: root -> t and root -> o.",
+    "blocks": [
+     {
+      "kind": "graph",
+      "nodes": [
+       {
+        "id": "root",
+        "x": 50,
+        "y": 12
+       },
+       {
+        "id": "t",
+        "x": 25,
+        "y": 70
+       },
+       {
+        "id": "o",
+        "x": 75,
+        "y": 70
+       }
+      ],
+      "edges": [
+       [
+        "root",
+        "t"
+       ],
+       [
+        "root",
+        "o"
+       ]
+      ],
+      "tones": {
+       "t": "x",
+       "o": "x"
+      },
+      "directed": true
+     },
+     {
+      "kind": "code",
+      "text": "node = root.children[i];   // should be node.children[i]"
+     }
+    ]
+   },
+   {
+    "title": "Search fails",
+    "caption": "Searching \"to\" goes root -> t, then t has no child o.",
+    "blocks": [
+     {
+      "kind": "note",
+      "text": "expected **true**, got **false**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Check that the current node really advances on every letter.",
+   "Draw the nodes after inserting one 2-letter word, then compare with the code.",
+   "Trace `search` on a word you just inserted, letter by letter."
+  ],
+  "samples": [
+   "\"to\"",
+   "\"go\""
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Tries|C1",
+   "Buggy|Concept checks — Tries|C2"
+  ]
+ },
+ "buggy-graphs": {
+  "id": "buggy-graphs",
+  "track": "Buggy",
+  "group": "Graphs",
+  "title": "Graph and grid bugs",
+  "why": "Grid searches depend on a small list of moves. One wrong pair in that list quietly skips a whole direction, and some cells are never reached.",
+  "idea": "Read the move list as directions: up, down, left, right must each appear **exactly once**. Then fill a 1-row grid from its middle cell.",
+  "intro": "Fresh example: a flood fill whose move list is `{0,1}, {1,0}, {0,1}, {-1,0}` as (row, col).",
+  "frames": [
+   {
+    "title": "Moves",
+    "caption": "{0,1} is right, {1,0} is down, {0,1} again, {-1,0} is up. Left is missing.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "int[][] moves = {{0,1}, {1,0}, {0,1}, {-1,0}};"
+     }
+    ]
+   },
+   {
+    "title": "Fill from the middle",
+    "caption": "Start at the middle cell of `1 1 1`. Right gets filled; left never does.",
+    "blocks": [
+     {
+      "kind": "grid",
+      "cells": [
+       [
+        "1",
+        "1",
+        "1"
+       ]
+      ],
+      "tones": [
+       "xgg"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Result",
+    "caption": "Two cells filled instead of three.",
+    "blocks": [
+     {
+      "kind": "note",
+      "text": "expected **3** cells, got **2**: the move list needs {0,-1}"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Check the move list for duplicates and missing directions.",
+   "Fill a tiny 1×3 grid by hand.",
+   "Compare the result with a picture you drew by hand."
+  ],
+  "samples": [
+   "{0,1}, {1,0}, {0,1}, {-1,0}"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Graphs|C1",
+   "Buggy|Concept checks — Graphs|C2"
+  ]
+ },
+ "buggy-1d-dp": {
+  "id": "buggy-1d-dp",
+  "track": "Buggy",
+  "group": "1-D Dynamic Programming",
+  "title": "1-D DP bugs",
+  "why": "A DP loop reads earlier cells like `dp[i - 1]` and `dp[i - 3]`. For the first few i those cells don't exist, and that is where DP code breaks.",
+  "idea": "For every `dp[i - k]` the loop reads, ask: is `i - k` at least 0 for the **first** i? Trace i = 1, 2, 3 by hand before trusting the loop.",
+  "intro": "Fresh example: count the ways to climb n stairs taking 1 or 3 steps. `dp[0] = 1`, then the loop adds `dp[i-1] + dp[i-3]` with no guard.",
+  "frames": [
+   {
+    "title": "The code",
+    "caption": "The loop starts at i = 1 and always reads three cells back.",
+    "blocks": [
+     {
+      "kind": "code",
+      "text": "int[] dp = new int[n + 1];\ndp[0] = 1;\nfor (int i = 1; i <= n; i++)\n    dp[i] = dp[i - 1] + dp[i - 3];"
+     }
+    ]
+   },
+   {
+    "title": "First pass",
+    "caption": "At i = 1, `dp[i - 3]` is `dp[-2]`. There is no such cell, so it throws before any count is made.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "·",
+       "·",
+       "·",
+       "·"
+      ],
+      "label": "dp[0..4]",
+      "tones": "gx...",
+      "pointers": [
+       {
+        "i": 1,
+        "label": "i"
+       }
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "n = 4: expected **3**, got **ArrayIndexOutOfBoundsException**"
+     }
+    ]
+   },
+   {
+    "title": "Guarded",
+    "caption": "Only add `dp[i - 3]` when it exists. Then dp[0..4] is 1, 1, 1, 2, 3.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "1",
+       "1",
+       "2",
+       "3"
+      ],
+      "label": "dp[0..4]",
+      "tones": "ggggg"
+     },
+     {
+      "kind": "code",
+      "text": "dp[i] = dp[i - 1];\nif (i >= 3) dp[i] += dp[i - 3];"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Say what `dp[i]` means in one sentence before checking the loop.",
+   "Compute the first five cells by hand and compare.",
+   "Check every index the loop reads, not just the one it writes."
+  ],
+  "samples": [
+   "1 or 3 steps"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — 1-D Dynamic Programming|C1",
+   "Buggy|Concept checks — 1-D Dynamic Programming|C2"
+  ]
+ },
+ "buggy-2d-dp": {
+  "id": "buggy-2d-dp",
+  "track": "Buggy",
+  "group": "2-D Dynamic Programming",
+  "title": "2-D DP bugs",
+  "why": "2-D tables need their first row and first column filled correctly. A wrong edge silently feeds every inner cell.",
+  "idea": "Fill the edges **by hand** for a 2×2 case and compare. On a min-path grid, the first row is a running total, because you can only arrive from the left.",
+  "intro": "Fresh example: cheapest right/down path in `[[1, 2], [5, 1]]`. The code copies the first row from the grid instead of summing it.",
+  "frames": [
+   {
+    "title": "Right table",
+    "caption": "First row 1, 3; first column 1, 6. The corner is 1 + min(3, 6) = 4.",
+    "blocks": [
+     {
+      "kind": "grid",
+      "cells": [
+       [
+        "1",
+        "3"
+       ],
+       [
+        "6",
+        "4"
+       ]
+      ],
+      "tones": [
+       "gg",
+       "gg"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Buggy table",
+    "caption": "First row copied as 1, 2. The corner becomes 1 + min(2, 6) = 3.",
+    "blocks": [
+     {
+      "kind": "grid",
+      "cells": [
+       [
+        "1",
+        "2"
+       ],
+       [
+        "6",
+        "3"
+       ]
+      ],
+      "tones": [
+       "gx",
+       "gx"
+      ]
+     },
+     {
+      "kind": "note",
+      "text": "expected **4**, got **3**"
+     }
+    ]
+   },
+   {
+    "title": "Sanity check",
+    "caption": "No path costs 3: right-then-down is 4 and down-then-right is 7. An answer smaller than any real path means an edge skipped a cost.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1 2 1",
+       "1 5 1"
+      ],
+      "label": "the two paths",
+      "tones": "gm",
+      "index": false
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Fill the first row and first column by hand on a 2×2 grid.",
+   "Write the expected table by hand before tracing the code.",
+   "Check the loop order fills a cell's inputs before the cell."
+  ],
+  "samples": [
+   "[[1, 2], [5, 1]]",
+   "[[1, 3], [1, 1]]"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — 2-D Dynamic Programming|C1",
+   "Buggy|Concept checks — 2-D Dynamic Programming|C2"
+  ]
+ },
+ "buggy-greedy": {
+  "id": "buggy-greedy",
+  "track": "Buggy",
+  "group": "Greedy",
+  "title": "Greedy bugs",
+  "why": "A greedy rule is only right if you can't break it. Planted bugs often use a rule that *sounds* right but sorts by the wrong thing.",
+  "idea": "Before trusting a greedy rule, **try to break it** with three items. If one small case beats it, the rule (or its sort key) is wrong.",
+  "intro": "Fresh example: fill a 2 kg bag (fractions allowed) by taking the highest **value** first, instead of the highest value per kg.",
+  "frames": [
+   {
+    "title": "Items",
+    "caption": "X: value 5, 2 kg. Y: value 3, 1 kg. Z: value 3, 1 kg.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "item",
+       "value",
+       "kg",
+       "per kg"
+      ],
+      "rows": [
+       [
+        "X",
+        "5",
+        "2",
+        "2.5"
+       ],
+       [
+        "Y",
+        "3",
+        "1",
+        "3"
+       ],
+       [
+        "Z",
+        "3",
+        "1",
+        "3"
+       ]
+      ],
+      "name": "items"
+     }
+    ]
+   },
+   {
+    "title": "By value",
+    "caption": "X has the biggest value, so it fills the whole bag: total 5.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "item",
+       "value",
+       "kg",
+       "per kg"
+      ],
+      "rows": [
+       [
+        "X",
+        "5",
+        "2",
+        "2.5"
+       ],
+       [
+        "Y",
+        "3",
+        "1",
+        "3"
+       ],
+       [
+        "Z",
+        "3",
+        "1",
+        "3"
+       ]
+      ],
+      "name": "items",
+      "tones": "x.."
+     },
+     {
+      "kind": "note",
+      "text": "total **5**"
+     }
+    ]
+   },
+   {
+    "title": "By value per kg",
+    "caption": "Y and Z are worth more per kg: total 6.",
+    "blocks": [
+     {
+      "kind": "table",
+      "cols": [
+       "item",
+       "value",
+       "kg",
+       "per kg"
+      ],
+      "rows": [
+       [
+        "X",
+        "5",
+        "2",
+        "2.5"
+       ],
+       [
+        "Y",
+        "3",
+        "1",
+        "3"
+       ],
+       [
+        "Z",
+        "3",
+        "1",
+        "3"
+       ]
+      ],
+      "name": "items",
+      "tones": ".gg"
+     },
+     {
+      "kind": "note",
+      "text": "expected **6**, got **5**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Check that the rule uses the right measure (here value per kg, not value).",
+   "Try tiny counter-examples: ties, a single big item, all negative values.",
+   "Write in one sentence why the greedy choice is safe."
+  ],
+  "samples": [
+   "2 kg",
+   "value per kg"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Greedy|C1",
+   "Buggy|Concept checks — Greedy|C2"
+  ]
+ },
+ "buggy-intervals": {
+  "id": "buggy-intervals",
+  "track": "Buggy",
+  "group": "Intervals",
+  "title": "Interval bugs",
+  "why": "Interval code breaks on overlaps and touching ends. Adding up lengths without merging first counts shared parts twice.",
+  "idea": "Overlapping intervals must be **merged before** you measure, or the shared part is counted twice. Check two intervals that overlap.",
+  "intro": "Fresh example: total time covered by `[10, 14]` and `[12, 17]`. The code sums each length.",
+  "frames": [
+   {
+    "title": "Sum each",
+    "caption": "4 + 5 = 9. The part from 12 to 14 is counted twice.",
+    "blocks": [
+     {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "a",
+        "start": 10,
+        "end": 14,
+        "tone": "w"
+       },
+       {
+        "label": "b",
+        "start": 12,
+        "end": 17,
+        "tone": "w"
+       },
+       {
+        "label": "shared",
+        "start": 12,
+        "end": 14,
+        "tone": "x"
+       }
+      ],
+      "min": 9,
+      "max": 18
+     },
+     {
+      "kind": "note",
+      "text": "got **9**"
+     }
+    ]
+   },
+   {
+    "title": "Merge first",
+    "caption": "[10, 14] and [12, 17] overlap, so they merge into [10, 17].",
+    "blocks": [
+     {
+      "kind": "bars",
+      "items": [
+       {
+        "label": "merged",
+        "start": 10,
+        "end": 17,
+        "tone": "g"
+       }
+      ],
+      "min": 9,
+      "max": 18
+     },
+     {
+      "kind": "note",
+      "text": "expected **7**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Draw the intervals on a number line and compare with the code's result.",
+   "Try one interval that sits completely inside another.",
+   "Check a single interval and an empty list."
+  ],
+  "samples": [
+   "[10, 14]",
+   "[12, 17]",
+   "[20, 23]",
+   "[22, 28]"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Intervals|C1",
+   "Buggy|Concept checks — Intervals|C2"
+  ]
+ },
+ "buggy-bit-manipulation": {
+  "id": "buggy-bit-manipulation",
+  "track": "Buggy",
+  "group": "Bit Manipulation",
+  "title": "Bit bugs",
+  "why": "Bit code is dense, so one missing shift changes the meaning. Testing a bit needs a **mask**, not the bit's position number.",
+  "idea": "To test bit k, build the mask `1 << k` and AND it with n. Write n and the mask in binary, one above the other.",
+  "intro": "Fresh example: is bit 2 of 5 set? The code uses `(n & k)` instead of `(n & (1 << k))`.",
+  "frames": [
+   {
+    "title": "Buggy test",
+    "caption": "5 is 101 and k = 2 is 010. 101 & 010 = 000, so it says \"not set\".",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "0",
+       "1"
+      ],
+      "label": "n = 5",
+      "tones": "w.w",
+      "index": false
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "0",
+       "1",
+       "0"
+      ],
+      "label": "k = 2 (used as a mask)",
+      "tones": ".x.",
+      "index": false
+     },
+     {
+      "kind": "note",
+      "text": "got **false**"
+     }
+    ]
+   },
+   {
+    "title": "Mask",
+    "caption": "1 << 2 is 100. 101 & 100 = 100, so bit 2 is set.",
+    "blocks": [
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "0",
+       "1"
+      ],
+      "label": "n = 5",
+      "tones": "g.w",
+      "index": false
+     },
+     {
+      "kind": "array",
+      "cells": [
+       "1",
+       "0",
+       "0"
+      ],
+      "label": "1 << 2",
+      "tones": "g..",
+      "index": false
+     },
+     {
+      "kind": "note",
+      "text": "expected **true**"
+     }
+    ]
+   }
+  ],
+  "gotchas": [
+   "Write n and the mask in binary, one above the other.",
+   "Test bit 0 first; it exposes shifts that are off by one.",
+   "Check the result for n = 0, which has no bits set."
+  ],
+  "samples": [
+   "(n & k)",
+   "1 << 2"
+  ],
+  "legend": [
+   {
+    "tone": "w",
+    "label": "in focus"
+   },
+   {
+    "tone": "g",
+    "label": "right"
+   },
+   {
+    "tone": "x",
+    "label": "wrong"
+   },
+   {
+    "tone": "y",
+    "label": "watch this"
+   }
+  ],
+  "checkKeys": [
+   "Buggy|Concept checks — Bit Manipulation|C1",
+   "Buggy|Concept checks — Bit Manipulation|C2"
+  ]
+ }
+}

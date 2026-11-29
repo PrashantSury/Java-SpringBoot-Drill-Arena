@@ -9,7 +9,7 @@ function renderInline(nodes: Inline[], keyPrefix = 'i'): React.ReactNode[] {
         return (
           <code
             key={key}
-            className="rounded-md border border-line bg-raised px-1.5 py-0.5 font-mono text-[0.85em] text-ink"
+            className="rounded-md border border-line bg-raised px-1.5 py-0.5 font-mono text-[0.85em] text-ink [overflow-wrap:anywhere]"
           >
             {n.value}
           </code>

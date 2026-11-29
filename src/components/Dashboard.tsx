@@ -14,9 +14,11 @@ interface Props {
   streakDays: number;
   onStartDrill: (filter?: CoverageDrillFilter) => void;
   onSelectQuestion: (key: string) => void;
+  onReadIdea?: (cardId: string) => void;
+  coverageFocus?: { track?: string; group?: string; leaf?: string; nonce?: number };
 }
 
-export const Dashboard: React.FC<Props> = ({ questions, records, streakDays, onStartDrill, onSelectQuestion }) => {
+export const Dashboard: React.FC<Props> = ({ questions, records, streakDays, onStartDrill, onSelectQuestion, onReadIdea, coverageFocus }) => {
   const statuses = questions.map((q) => ({ question: q, status: getEffectiveStatus(q, records[q.key]) }));
   const total = questions.length;
   const right = statuses.filter((s) => s.status === 'right').length;
@@ -200,7 +202,15 @@ export const Dashboard: React.FC<Props> = ({ questions, records, streakDays, onS
         )}
       </section>
 
-      <CoverageTree questions={questions} records={records} onSelectQuestion={onSelectQuestion} onStartDrill={onStartDrill} />
+      <CoverageTree
+        key={coverageFocus?.nonce ?? 0}
+        questions={questions}
+        records={records}
+        onSelectQuestion={onSelectQuestion}
+        onStartDrill={onStartDrill}
+        onReadIdea={onReadIdea}
+        initialPath={coverageFocus}
+      />
     </div>
   );
 };

@@ -30,7 +30,7 @@ describe('coverage mapping', () => {
   const tree = buildCoverageTree(questions, coverage);
 
   it('places every question in exactly one leaf and leaves no group empty', () => {
-    expect(questions).toHaveLength(905);
+    expect(questions).toHaveLength(1123);
     const keys = questions.map((q) => q.key);
     expect(new Set(keys).size).toBe(keys.length);
 
@@ -105,26 +105,39 @@ describe('coverage mapping', () => {
           (!group || q.coverage!.group === group) &&
           (!leaf || q.coverage!.leaf === leaf)
       ).length;
+    // Bank questions without the concept-card checks (those are covered in cards.test.ts).
+    const countBase = (track: string, group?: string, leaf?: string) =>
+      questions.filter(
+        (q) =>
+          q.track === track &&
+          !q.topic.startsWith('Concept checks') &&
+          (!group || q.coverage!.group === group) &&
+          (!leaf || q.coverage!.leaf === leaf)
+      ).length;
 
-    expect(count('DSA')).toBe(259);
-    expect(PATTERNS.map((p) => count('DSA', p))).toEqual([46, 13, 12, 31, 12, 17, 16, 12, 16, 8, 12, 16, 12, 12, 12, 12]);
-    expect(count('Buggy')).toBe(191);
-    expect(count('Buggy', 'Method')).toBe(3);
-    expect(PATTERNS.map((p) => count('Buggy', p))).toEqual([15, 12, 9, 23, 9, 12, 12, 9, 12, 9, 9, 12, 9, 12, 12, 12]);
+    expect(count('DSA')).toBe(293);
+    expect(countBase('DSA')).toBe(259);
+    expect(PATTERNS.map((p) => countBase('DSA', p))).toEqual([46, 13, 12, 31, 12, 17, 16, 12, 16, 8, 12, 16, 12, 12, 12, 12]);
+    expect(count('Buggy')).toBe(225);
+    expect(countBase('Buggy', 'Method')).toBe(3);
+    expect(countBase('Buggy')).toBe(191);
+    expect(PATTERNS.map((p) => countBase('Buggy', p))).toEqual([15, 12, 9, 23, 9, 12, 12, 9, 12, 9, 9, 12, 9, 12, 12, 12]);
     // The older buggy-round snippets keep their keys and now sit under their pattern.
     expect(count('Buggy', 'Stack', 'Day04 Largest Rectangle')).toBe(8);
     expect(count('Buggy', 'Stack', 'Day05 Decode String')).toBe(3);
     expect(count('Buggy', 'Arrays & Hashing', 'Day06 First Unique Code')).toBe(3);
     // Every new buggy question carries its Java snippet; problems sit one leaf per problem.
-    const buggyNew = questions.filter((q) => q.track === 'Buggy' && q.firstAsked.includes('not asked yet'));
+    const buggyNew = questions.filter((q) => q.track === 'Buggy' && !q.topic.startsWith('Concept checks') && q.firstAsked.includes('not asked yet'));
     expect(buggyNew).toHaveLength(174);
     expect(buggyNew.every((q) => q.snippet?.startsWith('```java'))).toBe(true);
     expect(byTrack.DSA.groups.find((g) => g.label === 'Stack')!.leaves.map((l) => l.label)).toContain(
       'Largest Rectangle in Histogram'
     );
-    expect(count('Spring Boot')).toBe(279);
-    expect(count('Spring Boot', 'Lab Chapters')).toBe(249);
-    expect(count('Spring Boot', 'Course Practice')).toBe(26);
+    expect(count('Spring Boot')).toBe(365);
+    expect(count('Spring Boot', 'Lab Chapters')).toBe(331);
+    expect(countBase('Spring Boot', 'Lab Chapters')).toBe(249);
+    expect(countBase('Spring Boot')).toBe(279);
+    expect(countBase('Spring Boot', 'Course Practice')).toBe(26);
     expect(count('Spring Boot', 'Bank Project', 'Task 1.1 — Auth tables')).toBe(4);
     expect(byTrack['Spring Boot'].groups[0].leaves).toHaveLength(41);
     expect(byTrack.DSA.groups[0].leaves.map((l) => l.label)).toEqual([
@@ -136,15 +149,18 @@ describe('coverage mapping', () => {
       'Top K Frequent Elements',
       'Product of Array Except Self',
       'Longest Consecutive Sequence',
+      'Concept checks',
+      'Concept checks · Big-O',
     ]);
     expect(byTrack['Spring Boot'].groups[0].leaves[0].label).toBe('Chapter 1 — Maven / pom');
     expect(byTrack['Spring Boot'].groups[0].leaves[9].label).toMatch(/^Chapter 10/);
 
-    expect(count('SQL')).toBe(176);
-    expect(count('SQL', 'Beginner')).toBe(39);
-    expect(count('SQL', 'Intermediate')).toBe(46);
-    expect(count('SQL', 'Advanced')).toBe(66);
-    expect(count('SQL', 'Backend integration')).toBe(25);
+    expect(count('SQL')).toBe(240);
+    expect(countBase('SQL')).toBe(176);
+    expect(countBase('SQL', 'Beginner')).toBe(39);
+    expect(countBase('SQL', 'Intermediate')).toBe(46);
+    expect(countBase('SQL', 'Advanced')).toBe(66);
+    expect(countBase('SQL', 'Backend integration')).toBe(25);
     // The retired track's 8 practice problems keep their keys and sit inside the matching chapters.
     const leafOf = (id: string) => questions.find((q) => q.key === `SQL|General|${id}`)!.coverage!.leaf;
     expect(leafOf('04.Q1')).toBe('PG Ch 7 — NULL handling');
@@ -153,7 +169,7 @@ describe('coverage mapping', () => {
     expect(leafOf('04.Q2')).toBe('PG Ch 10 — Subqueries & EXISTS');
     expect(leafOf('03.Q2')).toBe('PG Ch 12 — CASE & conditional aggregation');
     expect(['01.Q2', '02.Q2', '03.Q1'].map(leafOf)).toEqual(Array(3).fill('PG Ch 16 — Window functions'));
-    expect(count('SQL', 'Advanced', 'PG Ch 16 — Window functions')).toBe(8);
+    expect(countBase('SQL', 'Advanced', 'PG Ch 16 — Window functions')).toBe(8);
   });
 
   it('fails the build when a question is unmapped or a group is empty', () => {
@@ -181,8 +197,8 @@ describe('coverage mapping', () => {
   it('rolls status counts up from the questions', () => {
     const dsa = questions.filter((q) => q.track === 'DSA');
     const c = countStatuses(dsa);
-    expect(c.total).toBe(259);
-    expect(c.right + c.partial + c.wrong + c.unanswered).toBe(259);
+    expect(c.total).toBe(293);
+    expect(c.right + c.partial + c.wrong + c.unanswered).toBe(293);
     expect(c.answered).toBe(c.right + c.partial + c.wrong);
   });
 });

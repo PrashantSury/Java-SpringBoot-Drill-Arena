@@ -1427,3 +1427,139 @@ Here it **still works**: each step reads only `n & 1`, and the copied sign bits 
 **`Integer.reverse(n)`** (and `Integer.reverseBytes` for byte order).
 
 If it's called many times, use a **lookup table** of 256 reversed bytes and combine four byte lookups, or the divide-and-conquer swaps (swap halves, then 8-bit blocks, then 4, 2, 1), which take O(1) time with a few masks.
+
+## DSA|Concept checks — Arrays & Hashing|C1
+### Answer
+**B.** A set can only say yes or no. A map from value to index stores the position too, with the same O(1) average lookup.
+
+## DSA|Concept checks — Arrays & Hashing|C2
+### Answer
+**C.** n steps of O(1) average work is O(n) time, and the set may hold up to n values, so O(n) space.
+
+## DSA|Concept checks — Two Pointers|C1
+### Answer
+**A.** The input is sorted, so the biggest absolute value sits at the left end or the right end. Its square is the largest remaining one, so it can be placed at the back right away.
+
+## DSA|Concept checks — Two Pointers|C2
+### Answer
+**C.** The gap between the pointers shrinks by one each step, so the walk ends after about n steps: O(n).
+
+## DSA|Concept checks — Sliding Window|C1
+### Answer
+**A.** right walks the array once; left catches up only when the rule breaks.
+
+## DSA|Concept checks — Sliding Window|C2
+### Answer
+**A.** Over the whole walk, right moves n times and left moves at most n times.
+
+## DSA|Concept checks — Stack|C1
+### Answer
+**A.** x and y are pushed, the two `#` pop y and then x, and z is pushed. Only z is left.
+
+## DSA|Concept checks — Stack|C2
+### Answer
+**D.** `ArrayDeque` is fast and not synchronized. `Stack` extends the old `Vector` and locks on every call.
+
+## DSA|Concept checks — Binary Search|C1
+### Answer
+**C.** Each check halves the range. 2^20 is about a million, so around 20 checks.
+
+## DSA|Concept checks — Binary Search|C2
+### Answer
+**B.** "Fast enough?" flips once from no to yes as speed grows, so you can binary search on the speed. The others have no sorted yes/no structure.
+
+## DSA|Concept checks — Linked List|C1
+### Answer
+**B.** If `cur.next` is overwritten first, the rest of the list is lost (and in A, `n.next` would point at `n` itself).
+
+## DSA|Concept checks — Linked List|C2
+### Answer
+**C.** You follow `next` one node at a time from the head.
+
+## DSA|Concept checks — Trees|C1
+### Answer
+**D.** An empty subtree adds nothing, so 0 is the neutral value for a sum.
+
+## DSA|Concept checks — Trees|C2
+### Answer
+**C.** The recursion goes one level per node along the chain, so the depth is n.
+
+## DSA|Concept checks — Heap / Priority Queue|C1
+### Answer
+**C.** With no comparator it's a min-heap, so the smallest value, 2, comes out first.
+
+## DSA|Concept checks — Heap / Priority Queue|C2
+### Answer
+**A.** The iterator walks the backing array. Only the top is guaranteed to be the smallest.
+
+## DSA|Concept checks — Backtracking|C1
+### Answer
+**C.** Each item is either in or out: 2 × 2 × 2 × 2 = 16.
+
+## DSA|Concept checks — Backtracking|C2
+### Answer
+**A.** Cutting a branch early skips every string below it, which can be exponentially many.
+
+## DSA|Concept checks — Tries|C1
+### Answer
+**B.** The path m, o exists, so the prefix check is true. But no word ends at o, so the whole-word search is false.
+
+## DSA|Concept checks — Tries|C2
+### Answer
+**D.** You walk one node per character of the prefix, whatever the number of words.
+
+## DSA|Concept checks — Graphs|C1
+### Answer
+**C.** BFS explores in rings of distance 1, 2, 3 and so on, so the first arrival uses the fewest edges.
+
+## DSA|Concept checks — Graphs|C2
+### Answer
+**B.** Each node is queued once, and each edge is looked at a constant number of times.
+
+## DSA|Concept checks — 1-D Dynamic Programming|C1
+### Answer
+**B.** The formula reaches back two cells, so the first two need values before the loop starts at 2.
+
+## DSA|Concept checks — 1-D Dynamic Programming|C2
+### Answer
+**D.** Each call branches into two, and the same subproblems repeat many times. Storing each answer once fixes that.
+
+## DSA|Concept checks — 2-D Dynamic Programming|C1
+### Answer
+**B.** You arrive from above or from the left, so those two cells must already be filled.
+
+## DSA|Concept checks — 2-D Dynamic Programming|C2
+### Answer
+**B.** Down then right costs 1 + 2 + 1 = 4; right then down costs 1 + 4 + 1 = 6. The corner cell is 1 + min(5, 3) = 4.
+
+## DSA|Concept checks — Greedy|C1
+### Answer
+**B.** The 1 is too small for anyone. The kid who needs 2 gets the 4, and the kid who needs 3 gets nothing.
+
+## DSA|Concept checks — Greedy|C2
+### Answer
+**C.** Tests can miss the bad case. The exchange argument shows the greedy choice can always be part of a best answer.
+
+## DSA|Concept checks — Intervals|C1
+### Answer
+**B.** The later start is 7 and the earlier end is 9, so they share `[7, 9]`.
+
+## DSA|Concept checks — Intervals|C2
+### Answer
+**D.** Each step moves one pointer forward, so there are at most m + n steps.
+
+## DSA|Concept checks — Bit Manipulation|C1
+### Answer
+**B.** 40 is `101000` and 39 is `100111`. AND gives `100000`, which is 32: the lowest 1 of 40 is cleared.
+
+## DSA|Concept checks — Bit Manipulation|C2
+### Answer
+**A.** 101 ^ 011 = 110, which is 6: XOR keeps the bits that differ.
+
+## DSA|Concept checks — Time & Space Complexity|C1
+### Answer
+**C.** The inner loop runs n - 1, n - 2, … times, which adds up to about n²/2. Constants are dropped: O(n²).
+
+## DSA|Concept checks — Time & Space Complexity|C2
+### Answer
+**D.** Every level keeps a stack frame alive until it returns, so n levels use O(n) space.
