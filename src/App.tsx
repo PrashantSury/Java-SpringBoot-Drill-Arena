@@ -8,9 +8,12 @@ import {
   Network,
   Plus,
   Search,
+  Share2,
   Sun,
   Target,
   Upload,
+  Volume2,
+  VolumeX,
   Zap,
 } from 'lucide-react';
 import questionsData from './data/questions.json';
@@ -27,17 +30,20 @@ import { QuestionDetail } from './components/QuestionDetail';
 import { AddQuestionModal } from './components/AddQuestionModal';
 import { SearchView } from './components/SearchView';
 import { ConceptCardView, CoverageFocus } from './components/ConceptCardView';
+import { ArcadeView } from './components/arcade/ArcadeView';
+import { ArcadeSave, readSave, writeSave } from './arcade/state';
 
 const questions = questionsData as Question[];
 const storage = new LocalProgressStorage();
 const THEME_KEY = 'drill_arena_theme';
 
-type Tab = 'dashboard' | 'drill' | 'topics' | 'search';
+type Tab = 'dashboard' | 'drill' | 'topics' | 'arcade' | 'search';
 
 const NAV: { id: Tab; label: string; Icon: React.FC<{ className?: string }> }[] = [
   { id: 'dashboard', label: 'Home', Icon: LayoutDashboard },
   { id: 'drill', label: 'Drill', Icon: Target },
   { id: 'topics', label: 'Concepts', Icon: Network },
+  { id: 'arcade', label: 'Arcade', Icon: Share2 },
   { id: 'search', label: 'Browse', Icon: Search },
 ];
 
@@ -69,6 +75,32 @@ export default function App() {
   const [todaysTen, setTodaysTen] = useState(false);
   const [sessionNonce, setSessionNonce] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  // Arcade keeps its own versioned localStorage key; the bank's progress above is never touched by it.
+  const [arcade, setArcadeState] = useState<ArcadeSave>(readSave);
+  const [arcadeTitle, setArcadeTitle] = useState('Arcade');
+  const setArcade = useCallback((fn: (s: ArcadeSave) => ArcadeSave) => {
+    setArcadeState((s) => {
+      const next = fn(s);
+      writeSave(next);
+      return next;
+    });
+  }, []);
+
+  // Pinned pictures sit exactly under the sticky header, whatever its height.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const set = () => document.documentElement.style.setProperty('--da-header-h', `${el.getBoundingClientRect().height}px`);
+    set();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(set) : null;
+    ro?.observe(el);
+    window.addEventListener('resize', set);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', set);
+    };
+  }, []);
 
   useEffect(() => {
     storage.load().then(setState);
@@ -227,15 +259,27 @@ export default function App() {
 
       <div className="min-w-0 flex-1 pb-24 lg:pb-12">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 border-b border-line bg-canvas/80 backdrop-blur-md">
+        <header ref={headerRef} className="sticky top-0 z-30 border-b border-line bg-canvas/80 backdrop-blur-md">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
             <div className="lg:hidden">
               <Brand compact />
             </div>
             <div className="hidden text-sm font-medium text-muted lg:block">
-              {selectedQuestion ? 'Question' : cardId ? 'Read the idea' : NAV.find((n) => n.id === tab)?.label}
+              {selectedQuestion ? 'Question' : cardId ? 'Read the idea' : tab === 'arcade' ? arcadeTitle : NAV.find((n) => n.id === tab)?.label}
             </div>
             <div className="flex items-center gap-2">
+              {tab === 'arcade' && !selectedQuestion && !cardId && (
+                <button
+                  type="button"
+                  onClick={() => setArcade((a) => ({ ...a, sound: !a.sound }))}
+                  className="btn-ghost hidden min-w-[44px] px-0 sm:inline-flex"
+                  aria-pressed={arcade.sound}
+                  aria-label={arcade.sound ? 'Turn sound effects off' : 'Turn sound effects on'}
+                  title="Sound effects (short sounds only)"
+                >
+                  {arcade.sound ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
+                </button>
+              )}
               <span className="chip min-h-[32px] border border-line bg-surface px-3 text-xs text-muted" title="Day streak">
                 <Flame className="h-3.5 w-3.5 text-bad" aria-hidden />
                 <span className="font-semibold tabular-nums text-ink">{state.streakDays}</span>
@@ -326,7 +370,9 @@ export default function App() {
                 </div>
               </section>
             </div>
-          ) : tab === 'drill' ? null : tab === 'topics' ? (
+          ) : tab === 'drill' ? null : tab === 'arcade' ? (
+            <ArcadeView save={arcade} setSave={setArcade} onTitle={setArcadeTitle} />
+          ) : tab === 'topics' ? (
             <TopicMap
               questions={questions}
               records={state.records}
@@ -414,7 +460,7 @@ export default function App() {
         className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
         aria-label="Main"
       >
-        <div className="mx-auto grid max-w-md grid-cols-4">
+        <div className="mx-auto grid max-w-md grid-cols-5">
           {NAV.map(({ id, label, Icon }) => {
             const active = tab === id && !selectedQuestion;
             return (
