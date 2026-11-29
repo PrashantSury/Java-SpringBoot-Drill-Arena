@@ -88,6 +88,9 @@ describe('exportUpdatedMarkdown', () => {
     expect(byKey.get(KEY)?.status).toBe('right');
     expect(byKey.get('DSA|Arrays & Hashing — Two Sum|F2')?.status).toBe('unanswered');
     expect(reparsed.countsByTrack.DSA.right).toBe(6);
-    expect(out).toContain('**DSA 43**');
+    expect(out).toContain('**DSA 252**');
+    // Buggy code snippets survive the round trip.
+    expect(reparsed.questions.filter((q) => q.snippet).length).toBe(174);
+    expect(out.split('```').length).toBe(md.split('```').length);
   });
 });

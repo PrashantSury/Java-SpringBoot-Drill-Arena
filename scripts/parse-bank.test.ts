@@ -121,6 +121,48 @@ describe('table rows', () => {
   });
 });
 
+const SNIPPET_MD = `
+## Summary
+| Track | ✅ | 🔶 | ❌ | ⬜ | Total |
+|---|---:|---:|---:|---:|---:|
+| 🐞 Buggy | 0 | 0 | 0 | 3 | **3** |
+
+## 🐞 Buggy
+### Two Pointers — Palindrome
+
+\`\`\`java
+// a | b and ### stay inside the fence
+while (l < r) {
+\`\`\`
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | Find the bug | x | | ⬜ |
+| B2 | Which input exposes it? | x | | ⬜ |
+
+### Plain topic
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | No snippet here | x | | ⬜ |
+`;
+
+describe('topic code snippets', () => {
+  it('attaches a fenced block to every question in its topic, and only that topic', () => {
+    const { questions } = parseQuestionBank(SNIPPET_MD, SAMPLE_CONCEPTS);
+    expect(questions).toHaveLength(3);
+    const snippet = '```java\n// a | b and ### stay inside the fence\nwhile (l < r) {\n```';
+    expect(questions[0].snippet).toBe(snippet);
+    expect(questions[1].snippet).toBe(snippet);
+    expect(questions[2].snippet).toBeUndefined();
+    expect(questions[2].topic).toBe('Plain topic');
+  });
+
+  it('fails on an unclosed code fence', () => {
+    const broken = SNIPPET_MD.replace('while (l < r) {\n```', 'while (l < r) {');
+    expect(() => parseQuestionBank(broken, SAMPLE_CONCEPTS)).toThrow(/Unclosed/);
+  });
+});
+
 describe('sidecar answers', () => {
   it('splits answer and explanation, and ignores ## inside code fences', () => {
     const md = [
@@ -164,8 +206,8 @@ describe('the real question bank', () => {
   const sidecar = parseSidecarAnswers(path.join(ROOT, 'questions/answers'));
   const { questions } = parseQuestionBank(md, concepts, sidecar);
 
-  it('parses all 522 questions', () => {
-    expect(questions).toHaveLength(522);
+  it('parses all 905 questions', () => {
+    expect(questions).toHaveLength(905);
   });
 
   it('has a model answer for every question', () => {

@@ -5,7 +5,7 @@ import { QuestionProgress, Rating } from '../storage/ProgressStorage';
 import { getEffectiveStatus } from '../utils/queue';
 import { hasAttempted } from '../utils/gating';
 import { AttemptPanel } from './AttemptPanel';
-import { InlineMarkdown } from './Markdown';
+import { InlineMarkdown, Markdown } from './Markdown';
 import { StatusBadge, TrackChip } from './ui';
 
 interface Props {
@@ -53,6 +53,7 @@ export const QuestionDetail: React.FC<Props> = ({ question, record, onBack, onAt
           <h1 className="text-xl font-semibold leading-relaxed tracking-tight">
             <InlineMarkdown text={question.text} />
           </h1>
+          {question.snippet && <Markdown source={question.snippet} className="text-sm" />}
         </header>
 
         <dl className="grid grid-cols-2 gap-2">

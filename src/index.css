@@ -105,3 +105,10 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Show code exactly as typed: JetBrains Mono's ligatures turn != into ≠ and <= into ≤,
+   which hides the very characters a buggy-code question is about. */
+code, pre, kbd, samp, .font-mono {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}

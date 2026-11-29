@@ -30,7 +30,7 @@ describe('coverage mapping', () => {
   const tree = buildCoverageTree(questions, coverage);
 
   it('places every question in exactly one leaf and leaves no group empty', () => {
-    expect(questions).toHaveLength(522);
+    expect(questions).toHaveLength(905);
     const keys = questions.map((q) => q.key);
     expect(new Set(keys).size).toBe(keys.length);
 
@@ -53,16 +53,30 @@ describe('coverage mapping', () => {
     expect(missingCoverage).toEqual([]);
   });
 
+  const PATTERNS = [
+    'Arrays & Hashing',
+    'Two Pointers',
+    'Sliding Window',
+    'Stack',
+    'Binary Search',
+    'Linked List',
+    'Trees',
+    'Heap / Priority Queue',
+    'Backtracking',
+    'Tries',
+    'Graphs',
+    '1-D Dynamic Programming',
+    '2-D Dynamic Programming',
+    'Greedy',
+    'Intervals',
+    'Bit Manipulation',
+  ];
+
   it('uses the intended hierarchy and labels', () => {
     const byTrack = Object.fromEntries(tree.map((t) => [t.id, t]));
     expect(tree.map((t) => t.label)).toEqual(['DSA', 'Buggy', 'Spring Boot', 'PostgreSQL']);
-    expect(byTrack.DSA.groups.map((g) => g.label)).toEqual(['Arrays & Hashing', 'Stack']);
-    expect(byTrack.Buggy.groups.map((g) => g.label)).toEqual([
-      'Method',
-      'Monotonic stack',
-      'Stack',
-      'Frequency counting',
-    ]);
+    expect(byTrack.DSA.groups.map((g) => g.label)).toEqual(PATTERNS);
+    expect(byTrack.Buggy.groups.map((g) => g.label)).toEqual(['Method', ...PATTERNS]);
     expect(byTrack['Spring Boot'].groups.map((g) => g.label)).toEqual([
       'Lab Chapters',
       'Course Practice',
@@ -92,14 +106,22 @@ describe('coverage mapping', () => {
           (!leaf || q.coverage!.leaf === leaf)
       ).length;
 
-    expect(count('DSA')).toBe(50);
-    expect(count('DSA', 'Arrays & Hashing')).toBe(31);
-    expect(count('DSA', 'Stack')).toBe(19);
-    expect(count('Buggy')).toBe(17);
+    expect(count('DSA')).toBe(259);
+    expect(PATTERNS.map((p) => count('DSA', p))).toEqual([46, 13, 12, 31, 12, 17, 16, 12, 16, 8, 12, 16, 12, 12, 12, 12]);
+    expect(count('Buggy')).toBe(191);
     expect(count('Buggy', 'Method')).toBe(3);
-    expect(count('Buggy', 'Monotonic stack', 'Day04 Largest Rectangle')).toBe(8);
+    expect(PATTERNS.map((p) => count('Buggy', p))).toEqual([15, 12, 9, 23, 9, 12, 12, 9, 12, 9, 9, 12, 9, 12, 12, 12]);
+    // The older buggy-round snippets keep their keys and now sit under their pattern.
+    expect(count('Buggy', 'Stack', 'Day04 Largest Rectangle')).toBe(8);
     expect(count('Buggy', 'Stack', 'Day05 Decode String')).toBe(3);
-    expect(count('Buggy', 'Frequency counting', 'Day06 First Unique Code')).toBe(3);
+    expect(count('Buggy', 'Arrays & Hashing', 'Day06 First Unique Code')).toBe(3);
+    // Every new buggy question carries its Java snippet; problems sit one leaf per problem.
+    const buggyNew = questions.filter((q) => q.track === 'Buggy' && q.firstAsked.includes('not asked yet'));
+    expect(buggyNew).toHaveLength(174);
+    expect(buggyNew.every((q) => q.snippet?.startsWith('```java'))).toBe(true);
+    expect(byTrack.DSA.groups.find((g) => g.label === 'Stack')!.leaves.map((l) => l.label)).toContain(
+      'Largest Rectangle in Histogram'
+    );
     expect(count('Spring Boot')).toBe(279);
     expect(count('Spring Boot', 'Lab Chapters')).toBe(249);
     expect(count('Spring Boot', 'Course Practice')).toBe(26);
@@ -111,6 +133,9 @@ describe('coverage mapping', () => {
       'Two Sum',
       'Group Anagrams',
       'Frequency counting pack',
+      'Top K Frequent Elements',
+      'Product of Array Except Self',
+      'Longest Consecutive Sequence',
     ]);
     expect(byTrack['Spring Boot'].groups[0].leaves[0].label).toBe('Chapter 1 — Maven / pom');
     expect(byTrack['Spring Boot'].groups[0].leaves[9].label).toMatch(/^Chapter 10/);
@@ -148,7 +173,7 @@ describe('coverage mapping', () => {
 
     const orphanGroup: CoverageConfig = {
       ...coverage,
-      groupOrder: { ...coverage.groupOrder, DSA: [...coverage.groupOrder.DSA, 'Two pointers'] },
+      groupOrder: { ...coverage.groupOrder, DSA: [...coverage.groupOrder.DSA, 'Not a pattern'] },
     };
     expect(() => assignCoverage(questions, orphanGroup)).toThrow(/Empty coverage groups/);
   });
@@ -156,8 +181,8 @@ describe('coverage mapping', () => {
   it('rolls status counts up from the questions', () => {
     const dsa = questions.filter((q) => q.track === 'DSA');
     const c = countStatuses(dsa);
-    expect(c.total).toBe(50);
-    expect(c.right + c.partial + c.wrong + c.unanswered).toBe(50);
+    expect(c.total).toBe(259);
+    expect(c.right + c.partial + c.wrong + c.unanswered).toBe(259);
     expect(c.answered).toBe(c.right + c.partial + c.wrong);
   });
 });

@@ -28,6 +28,8 @@ export interface ParsedQuestion {
   options: { label: string; text: string }[] | null;
   answer?: string;
   explanation?: string;
+  /** Code block shown with every question of its topic (a fenced block right under the `###` heading). */
+  snippet?: string;
   coverage?: CoverageRef;
 }
 
@@ -194,9 +196,27 @@ export function parseQuestionBank(
   let section: 'none' | 'summary' | 'track' = 'none';
   let currentTrack = '';
   let currentTopic = '';
+  let topicSnippet: string | undefined;
+  let fence: string[] | null = null;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
+
+    // A fenced code block inside a topic becomes that topic's snippet. Lines inside a fence are never rows or headings.
+    if (section === 'track' && line.startsWith('```')) {
+      if (fence === null) {
+        fence = [lines[i]];
+      } else {
+        fence.push(lines[i]);
+        topicSnippet = fence.join('\n');
+        fence = null;
+      }
+      continue;
+    }
+    if (fence !== null) {
+      fence.push(lines[i]);
+      continue;
+    }
 
     if (line.startsWith('## ')) {
       const heading = line.slice(3).trim();
@@ -211,11 +231,13 @@ export function parseQuestionBank(
       section = 'track';
       currentTrack = normalizeTrack(heading);
       currentTopic = 'General';
+      topicSnippet = undefined;
       continue;
     }
 
     if (line.startsWith('### ') && section === 'track') {
       currentTopic = cleanTopicHeading(line.slice(4));
+      topicSnippet = undefined;
       continue;
     }
 
@@ -280,8 +302,13 @@ export function parseQuestionBank(
         options,
         answer: optionalAnswer || sidecar.answer,
         explanation: sidecar.explanation,
+        ...(topicSnippet ? { snippet: topicSnippet } : {}),
       });
     }
+  }
+
+  if (fence !== null) {
+    throw new Error('Unclosed ``` code fence in QUESTION-BANK.md');
   }
 
   if (options.strictSidecar ?? true) {
@@ -332,7 +359,15 @@ if (isMain) {
 
   const outDir = path.join(root, 'src/data');
   fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, 'questions.json'), JSON.stringify(questions, null, 2));
+  // Model answers go to their own file, which the app loads lazily (only once a question is open),
+  // so the main bundle stays small. questions.json keeps a hasAnswer flag instead.
+  const answers: Record<string, { answer: string; explanation?: string }> = {};
+  const slim = questions.map(({ answer, explanation, ...rest }) => {
+    if (answer) answers[rest.key] = explanation ? { answer, explanation } : { answer };
+    return { ...rest, hasAnswer: Boolean(answer) };
+  });
+  fs.writeFileSync(path.join(outDir, 'questions.json'), JSON.stringify(slim));
+  fs.writeFileSync(path.join(outDir, 'answers.json'), JSON.stringify(answers));
 
   console.log('\n✅ QUESTION-BANK.md validated and parsed successfully:');
   console.table(countsByTrack);

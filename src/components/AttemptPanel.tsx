@@ -15,6 +15,7 @@ import { QuestionProgress, Rating } from '../storage/ProgressStorage';
 import { buildExplainPrompt } from '../utils/queue';
 import { canRevealAnswer, isValidAttempt, MIN_ATTEMPT_LENGTH } from '../utils/gating';
 import { extractCorrectOption } from '../utils/options';
+import { useModelAnswer } from '../utils/modelAnswers';
 import { InlineMarkdown, Markdown } from './Markdown';
 import { copyToClipboard } from './ui';
 
@@ -44,7 +45,8 @@ function optionText(q: Question, label: string | null): string {
 export const AttemptPanel: React.FC<Props> = ({ question, record, onAttempt, onRate, onRated, timed }) => {
   const unlocked = canRevealAnswer(record);
   const isMcq = Boolean(question.options);
-  const correct = isMcq ? extractCorrectOption(question.answer) : null;
+  const { model, loading: answerLoading } = useModelAnswer(question);
+  const correct = isMcq ? extractCorrectOption(model?.answer) : null;
 
   const [draft, setDraft] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
@@ -261,20 +263,22 @@ export const AttemptPanel: React.FC<Props> = ({ question, record, onAttempt, onR
               </span>
               <h3 className="text-sm font-semibold">Model answer</h3>
             </div>
-            {question.answer ? (
-              <Markdown source={question.answer} />
+            {answerLoading ? (
+              <p className="text-sm text-muted">Loading the model answer…</p>
+            ) : model?.answer ? (
+              <Markdown source={model.answer} />
             ) : (
               <p className="text-sm text-muted">
                 No model answer yet. Add one in <code className="font-mono">questions/answers/</code>.
               </p>
             )}
-            {question.explanation && (
+            {model?.explanation && (
               <details className="group mt-4 rounded-xl border border-line bg-surface/70 p-3.5" open>
                 <summary className="cursor-pointer select-none text-sm font-semibold text-muted marker:text-subtle">
                   Why
                 </summary>
                 <div className="mt-2">
-                  <Markdown source={question.explanation} className="text-sm" />
+                  <Markdown source={model.explanation} className="text-sm" />
                 </div>
               </details>
             )}

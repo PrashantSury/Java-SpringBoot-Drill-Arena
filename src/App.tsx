@@ -14,7 +14,6 @@ import {
   Zap,
 } from 'lucide-react';
 import questionsData from './data/questions.json';
-import rawBankMd from '../QUESTION-BANK.md?raw';
 import { Question } from './types';
 import { trackDisplayName } from './components/ui';
 import { LocalProgressStorage, exportUpdatedMarkdown } from './storage/LocalProgressStorage';
@@ -275,7 +274,11 @@ export default function App() {
                   <button
                     type="button"
                     className="btn-outline"
-                    onClick={() => downloadFile(exportUpdatedMarkdown(rawBankMd, questions, state), 'QUESTION-BANK.md', 'text/markdown')}
+                    onClick={async () => {
+                      // Loaded on demand: the raw bank is only needed for this download.
+                      const { default: rawBankMd } = await import('../QUESTION-BANK.md?raw');
+                      downloadFile(exportUpdatedMarkdown(rawBankMd, questions, state), 'QUESTION-BANK.md', 'text/markdown');
+                    }}
                   >
                     <Download className="h-4 w-4" /> QUESTION-BANK.md
                   </button>

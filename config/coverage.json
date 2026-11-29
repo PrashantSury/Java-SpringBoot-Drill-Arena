@@ -21,13 +21,40 @@
   "groupOrder": {
     "DSA": [
       "Arrays & Hashing",
-      "Stack"
+      "Two Pointers",
+      "Sliding Window",
+      "Stack",
+      "Binary Search",
+      "Linked List",
+      "Trees",
+      "Heap / Priority Queue",
+      "Backtracking",
+      "Tries",
+      "Graphs",
+      "1-D Dynamic Programming",
+      "2-D Dynamic Programming",
+      "Greedy",
+      "Intervals",
+      "Bit Manipulation"
     ],
     "Buggy": [
       "Method",
-      "Monotonic stack",
+      "Arrays & Hashing",
+      "Two Pointers",
+      "Sliding Window",
       "Stack",
-      "Frequency counting"
+      "Binary Search",
+      "Linked List",
+      "Trees",
+      "Heap / Priority Queue",
+      "Backtracking",
+      "Tries",
+      "Graphs",
+      "1-D Dynamic Programming",
+      "2-D Dynamic Programming",
+      "Greedy",
+      "Intervals",
+      "Bit Manipulation"
     ],
     "Spring Boot": [
       "Lab Chapters",
@@ -123,6 +150,414 @@
       ]
     },
     {
+      "track": "DSA",
+      "group": "Arrays & Hashing",
+      "leaf": "Top K Frequent Elements",
+      "topics": [
+        "Arrays & Hashing — Top K Frequent Elements"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Arrays & Hashing",
+      "leaf": "Product of Array Except Self",
+      "topics": [
+        "Arrays & Hashing — Product of Array Except Self"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Arrays & Hashing",
+      "leaf": "Longest Consecutive Sequence",
+      "topics": [
+        "Arrays & Hashing — Longest Consecutive Sequence"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Two Pointers",
+      "leaf": "Valid Palindrome",
+      "topics": [
+        "Two Pointers — Valid Palindrome"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Two Pointers",
+      "leaf": "3Sum",
+      "topics": [
+        "Two Pointers — 3Sum"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Two Pointers",
+      "leaf": "Container With Most Water",
+      "topics": [
+        "Two Pointers — Container With Most Water"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Sliding Window",
+      "leaf": "Best Time to Buy and Sell Stock",
+      "topics": [
+        "Sliding Window — Best Time to Buy and Sell Stock"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Sliding Window",
+      "leaf": "Longest Substring Without Repeating Characters",
+      "topics": [
+        "Sliding Window — Longest Substring Without Repeating Characters"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Sliding Window",
+      "leaf": "Minimum Window Substring",
+      "topics": [
+        "Sliding Window — Minimum Window Substring"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Stack",
+      "leaf": "Min Stack",
+      "topics": [
+        "Stack — Min Stack"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Stack",
+      "leaf": "Evaluate Reverse Polish Notation",
+      "topics": [
+        "Stack — Evaluate Reverse Polish Notation"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Stack",
+      "leaf": "Largest Rectangle in Histogram",
+      "topics": [
+        "Stack — Largest Rectangle in Histogram"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Binary Search",
+      "leaf": "Search in Rotated Sorted Array",
+      "topics": [
+        "Binary Search — Search in Rotated Sorted Array"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Binary Search",
+      "leaf": "Koko Eating Bananas",
+      "topics": [
+        "Binary Search — Koko Eating Bananas"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Binary Search",
+      "leaf": "Median of Two Sorted Arrays",
+      "topics": [
+        "Binary Search — Median of Two Sorted Arrays"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Linked List",
+      "leaf": "Reverse Linked List",
+      "topics": [
+        "Linked List — Reverse Linked List"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Linked List",
+      "leaf": "Merge Two Sorted Lists",
+      "topics": [
+        "Linked List — Merge Two Sorted Lists"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Linked List",
+      "leaf": "LRU Cache",
+      "topics": [
+        "Linked List — LRU Cache"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Linked List",
+      "leaf": "Reorder List",
+      "topics": [
+        "Linked List — Reorder List"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Trees",
+      "leaf": "Maximum Depth of Binary Tree",
+      "topics": [
+        "Trees — Maximum Depth of Binary Tree"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Trees",
+      "leaf": "Validate Binary Search Tree",
+      "topics": [
+        "Trees — Validate Binary Search Tree"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Trees",
+      "leaf": "Binary Tree Level Order Traversal",
+      "topics": [
+        "Trees — Binary Tree Level Order Traversal"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Trees",
+      "leaf": "Lowest Common Ancestor",
+      "topics": [
+        "Trees — Lowest Common Ancestor"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Heap / Priority Queue",
+      "leaf": "Kth Largest Element",
+      "topics": [
+        "Heap / Priority Queue — Kth Largest Element"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Heap / Priority Queue",
+      "leaf": "K Closest Points to Origin",
+      "topics": [
+        "Heap / Priority Queue — K Closest Points to Origin"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Heap / Priority Queue",
+      "leaf": "Task Scheduler",
+      "topics": [
+        "Heap / Priority Queue — Task Scheduler"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Backtracking",
+      "leaf": "Subsets",
+      "topics": [
+        "Backtracking — Subsets"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Backtracking",
+      "leaf": "Permutations",
+      "topics": [
+        "Backtracking — Permutations"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Backtracking",
+      "leaf": "Combination Sum",
+      "topics": [
+        "Backtracking — Combination Sum"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Backtracking",
+      "leaf": "N-Queens",
+      "topics": [
+        "Backtracking — N-Queens"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Tries",
+      "leaf": "Implement Trie",
+      "topics": [
+        "Tries — Implement Trie"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Tries",
+      "leaf": "Word Search II",
+      "topics": [
+        "Tries — Word Search II"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Graphs",
+      "leaf": "Number of Islands",
+      "topics": [
+        "Graphs — Number of Islands"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Graphs",
+      "leaf": "Clone Graph",
+      "topics": [
+        "Graphs — Clone Graph"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Graphs",
+      "leaf": "Course Schedule",
+      "topics": [
+        "Graphs — Course Schedule"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "1-D Dynamic Programming",
+      "leaf": "Climbing Stairs",
+      "topics": [
+        "1-D Dynamic Programming — Climbing Stairs"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "1-D Dynamic Programming",
+      "leaf": "House Robber",
+      "topics": [
+        "1-D Dynamic Programming — House Robber"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "1-D Dynamic Programming",
+      "leaf": "Coin Change",
+      "topics": [
+        "1-D Dynamic Programming — Coin Change"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "1-D Dynamic Programming",
+      "leaf": "Longest Increasing Subsequence",
+      "topics": [
+        "1-D Dynamic Programming — Longest Increasing Subsequence"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "2-D Dynamic Programming",
+      "leaf": "Unique Paths",
+      "topics": [
+        "2-D Dynamic Programming — Unique Paths"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "2-D Dynamic Programming",
+      "leaf": "Longest Common Subsequence",
+      "topics": [
+        "2-D Dynamic Programming — Longest Common Subsequence"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "2-D Dynamic Programming",
+      "leaf": "Edit Distance",
+      "topics": [
+        "2-D Dynamic Programming — Edit Distance"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Greedy",
+      "leaf": "Maximum Subarray",
+      "topics": [
+        "Greedy — Maximum Subarray"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Greedy",
+      "leaf": "Jump Game",
+      "topics": [
+        "Greedy — Jump Game"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Greedy",
+      "leaf": "Gas Station",
+      "topics": [
+        "Greedy — Gas Station"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Intervals",
+      "leaf": "Merge Intervals",
+      "topics": [
+        "Intervals — Merge Intervals"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Intervals",
+      "leaf": "Insert Interval",
+      "topics": [
+        "Intervals — Insert Interval"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Intervals",
+      "leaf": "Meeting Rooms",
+      "topics": [
+        "Intervals — Meeting Rooms"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Bit Manipulation",
+      "leaf": "Single Number",
+      "topics": [
+        "Bit Manipulation — Single Number"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Bit Manipulation",
+      "leaf": "Counting Bits",
+      "topics": [
+        "Bit Manipulation — Counting Bits"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Bit Manipulation",
+      "leaf": "Reverse Bits",
+      "topics": [
+        "Bit Manipulation — Reverse Bits"
+      ]
+    },
+    {
       "track": "Buggy",
       "group": "Method",
       "leaf": "General method checks",
@@ -133,7 +568,7 @@
     },
     {
       "track": "Buggy",
-      "group": "Monotonic stack",
+      "group": "Stack",
       "leaf": "Day04 Largest Rectangle",
       "topics": [
         "Day04 Largest Rectangle"
@@ -149,10 +584,474 @@
     },
     {
       "track": "Buggy",
-      "group": "Frequency counting",
+      "group": "Arrays & Hashing",
       "leaf": "Day06 First Unique Code",
       "topics": [
         "Day06 First Unique Code"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Arrays & Hashing",
+      "leaf": "First unique character returns the wrong number",
+      "topics": [
+        "Arrays & Hashing — First unique character returns the wrong number"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Arrays & Hashing",
+      "leaf": "Anagram check with a 26-slot array",
+      "topics": [
+        "Arrays & Hashing — Anagram check with a 26-slot array"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Arrays & Hashing",
+      "leaf": "Prefix sums stored in int",
+      "topics": [
+        "Arrays & Hashing — Prefix sums stored in int"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Arrays & Hashing",
+      "leaf": "Two Sum stores before it looks",
+      "topics": [
+        "Arrays & Hashing — Two Sum stores before it looks"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Two Pointers",
+      "leaf": "Palindrome check that never moves right",
+      "topics": [
+        "Two Pointers — Palindrome check that never moves right"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Two Pointers",
+      "leaf": "Sorted Two Sum with lo <= hi",
+      "topics": [
+        "Two Pointers — Sorted Two Sum with lo <= hi"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Two Pointers",
+      "leaf": "3Sum without duplicate skipping on l",
+      "topics": [
+        "Two Pointers — 3Sum without duplicate skipping on l"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Two Pointers",
+      "leaf": "Container With Most Water moves the wrong side",
+      "topics": [
+        "Two Pointers — Container With Most Water moves the wrong side"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Sliding Window",
+      "leaf": "Longest substring off by one",
+      "topics": [
+        "Sliding Window — Longest substring off by one"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Sliding Window",
+      "leaf": "Minimum size subarray shrinks only once",
+      "topics": [
+        "Sliding Window — Minimum size subarray shrinks only once"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Sliding Window",
+      "leaf": "At most K distinct with stale map entries",
+      "topics": [
+        "Sliding Window — At most K distinct with stale map entries"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Stack",
+      "leaf": "Valid Parentheses pops an empty stack",
+      "topics": [
+        "Stack — Valid Parentheses pops an empty stack"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Stack",
+      "leaf": "Daily Temperatures with the comparison flipped",
+      "topics": [
+        "Stack — Daily Temperatures with the comparison flipped"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Stack",
+      "leaf": "Min Stack loses a duplicate minimum",
+      "topics": [
+        "Stack — Min Stack loses a duplicate minimum"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Stack",
+      "leaf": "Decode String reads one digit at a time",
+      "topics": [
+        "Stack — Decode String reads one digit at a time"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Binary Search",
+      "leaf": "First Bad Version with (lo + hi) / 2",
+      "topics": [
+        "Binary Search — First Bad Version with (lo + hi) / 2"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Binary Search",
+      "leaf": "Exact search with lo < hi",
+      "topics": [
+        "Binary Search — Exact search with lo < hi"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Binary Search",
+      "leaf": "Last index <= target with lo = mid",
+      "topics": [
+        "Binary Search — Last index <= target with lo = mid"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Linked List",
+      "leaf": "Reverse loses the rest of the list",
+      "topics": [
+        "Linked List — Reverse loses the rest of the list"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Linked List",
+      "leaf": "Remove elements without a dummy head",
+      "topics": [
+        "Linked List — Remove elements without a dummy head"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Linked List",
+      "leaf": "Merge Two Sorted Lists drops the tail",
+      "topics": [
+        "Linked List — Merge Two Sorted Lists drops the tail"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Linked List",
+      "leaf": "Cycle check that only guards fast",
+      "topics": [
+        "Linked List — Cycle check that only guards fast"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Trees",
+      "leaf": "Minimum depth counts a missing child",
+      "topics": [
+        "Trees — Minimum depth counts a missing child"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Trees",
+      "leaf": "Validate BST checks only the parent",
+      "topics": [
+        "Trees — Validate BST checks only the parent"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Trees",
+      "leaf": "Insert into BST ignores the recursive result",
+      "topics": [
+        "Trees — Insert into BST ignores the recursive result"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Trees",
+      "leaf": "Path Sum counts paths that end at null",
+      "topics": [
+        "Trees — Path Sum counts paths that end at null"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Heap / Priority Queue",
+      "leaf": "Kth largest with a max-heap",
+      "topics": [
+        "Heap / Priority Queue — Kth largest with a max-heap"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Heap / Priority Queue",
+      "leaf": "Comparator written as a - b",
+      "topics": [
+        "Heap / Priority Queue — Comparator written as a - b"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Heap / Priority Queue",
+      "leaf": "Kth smallest polls one too many",
+      "topics": [
+        "Heap / Priority Queue — Kth smallest polls one too many"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Backtracking",
+      "leaf": "Subsets never undoes the choice",
+      "topics": [
+        "Backtracking — Subsets never undoes the choice"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Backtracking",
+      "leaf": "Permutations adds the shared list",
+      "topics": [
+        "Backtracking — Permutations adds the shared list"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Backtracking",
+      "leaf": "Combination Sum restarts at index 0",
+      "topics": [
+        "Backtracking — Combination Sum restarts at index 0"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Backtracking",
+      "leaf": "Subsets II skips too much",
+      "topics": [
+        "Backtracking — Subsets II skips too much"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Tries",
+      "leaf": "Trie search ignores isEnd",
+      "topics": [
+        "Tries — Trie search ignores isEnd"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Tries",
+      "leaf": "Trie child index uses 'A'",
+      "topics": [
+        "Tries — Trie child index uses 'A'"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Tries",
+      "leaf": "Word Search II never restores the board",
+      "topics": [
+        "Tries — Word Search II never restores the board"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Graphs",
+      "leaf": "Number of Islands with an off-by-one bounds check",
+      "topics": [
+        "Graphs — Number of Islands with an off-by-one bounds check"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Graphs",
+      "leaf": "Reachability without a visited set",
+      "topics": [
+        "Graphs — Reachability without a visited set"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Graphs",
+      "leaf": "Course Schedule cycle check with one boolean",
+      "topics": [
+        "Graphs — Course Schedule cycle check with one boolean"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "1-D Dynamic Programming",
+      "leaf": "House Robber with the wrong second base case",
+      "topics": [
+        "1-D Dynamic Programming — House Robber with the wrong second base case"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "1-D Dynamic Programming",
+      "leaf": "Coin Change table one slot short",
+      "topics": [
+        "1-D Dynamic Programming — Coin Change table one slot short"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "1-D Dynamic Programming",
+      "leaf": "Coin Change with Integer.MAX_VALUE as infinity",
+      "topics": [
+        "1-D Dynamic Programming — Coin Change with Integer.MAX_VALUE as infinity"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "1-D Dynamic Programming",
+      "leaf": "LIS with dp never initialised",
+      "topics": [
+        "1-D Dynamic Programming — LIS with dp never initialised"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "2-D Dynamic Programming",
+      "leaf": "Unique Paths returns dp[n-1][m-1]",
+      "topics": [
+        "2-D Dynamic Programming — Unique Paths returns dp[n-1][m-1]"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "2-D Dynamic Programming",
+      "leaf": "Unique Paths II first row ignores earlier obstacles",
+      "topics": [
+        "2-D Dynamic Programming — Unique Paths II first row ignores earlier obstacles"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "2-D Dynamic Programming",
+      "leaf": "0/1 knapsack loops capacity upward",
+      "topics": [
+        "2-D Dynamic Programming — 0/1 knapsack loops capacity upward"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Greedy",
+      "leaf": "Kadane that assumes an empty subarray",
+      "topics": [
+        "Greedy — Kadane that assumes an empty subarray"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Greedy",
+      "leaf": "Gas Station never resets the tank",
+      "topics": [
+        "Greedy — Gas Station never resets the tank"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Greedy",
+      "leaf": "Jump Game II jumps as far as possible",
+      "topics": [
+        "Greedy — Jump Game II jumps as far as possible"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Greedy",
+      "leaf": "Non-overlapping intervals sorted by start",
+      "topics": [
+        "Greedy — Non-overlapping intervals sorted by start"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Intervals",
+      "leaf": "Merge Intervals without sorting",
+      "topics": [
+        "Intervals — Merge Intervals without sorting"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Intervals",
+      "leaf": "Merge Intervals with < for touching",
+      "topics": [
+        "Intervals — Merge Intervals with < for touching"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Intervals",
+      "leaf": "Merge Intervals that changes the caller's data",
+      "topics": [
+        "Intervals — Merge Intervals that changes the caller's data"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Intervals",
+      "leaf": "Meeting Rooms II frees a room too late",
+      "topics": [
+        "Intervals — Meeting Rooms II frees a room too late"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Bit Manipulation",
+      "leaf": "Counting set bits with >>",
+      "topics": [
+        "Bit Manipulation — Counting set bits with >>"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Bit Manipulation",
+      "leaf": "Counting Bits with + and & precedence",
+      "topics": [
+        "Bit Manipulation — Counting Bits with + and & precedence"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Bit Manipulation",
+      "leaf": "Long bit count with an int mask",
+      "topics": [
+        "Bit Manipulation — Long bit count with an int mask"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Bit Manipulation",
+      "leaf": "Midpoint with + and >> precedence",
+      "topics": [
+        "Bit Manipulation — Midpoint with + and >> precedence"
       ]
     },
     {

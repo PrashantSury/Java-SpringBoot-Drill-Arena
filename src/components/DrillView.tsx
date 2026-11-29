@@ -4,7 +4,7 @@ import { Question } from '../types';
 import { QuestionProgress, Rating } from '../storage/ProgressStorage';
 import { getEffectiveStatus } from '../utils/queue';
 import { AttemptPanel } from './AttemptPanel';
-import { InlineMarkdown } from './Markdown';
+import { InlineMarkdown, Markdown } from './Markdown';
 import { EmptyState, StatusBadge, TrackChip } from './ui';
 
 interface Props {
@@ -131,6 +131,7 @@ export const DrillView: React.FC<Props> = ({
           <h2 className="text-lg font-semibold leading-relaxed tracking-tight sm:text-xl">
             <InlineMarkdown text={current.text} />
           </h2>
+          {current.snippet && <Markdown source={current.snippet} className="text-sm" />}
           {current.concepts.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {current.concepts.map((c) => (

@@ -1,6 +1,7 @@
 node_modules/
 dist/
 src/data/questions.json
+src/data/answers.json
 *.log
 .DS_Store
 .env

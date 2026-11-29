@@ -2,7 +2,7 @@
 
 Questions asked in chat or assigned as “answer in chat / letters only”, through **Day 36** (graded **27 Nov 2026, IST**).
 
-Sources: `PrashantSury/java-switch-journey` `main`, and `PrashantSury/spring-boot-labs` `my-solutions` **Ch 1–3 + L1–L8** only. Labs **Ch 4–41** interview questions and letters-only checks (from each chapter's `TASKS.md` / `interview-answer.md`) are included as `⬜` **not asked yet**, one topic per chapter; items that repeat a question already in this bank are left out. Banking-app Tasks **1.2–1.8** have not been asked yet, so they are out. The **🐘 PostgreSQL** syllabus (Ch 1–32, beginner → backend integration) was added on **29 Nov 2026** as `⬜` **not asked yet**, one topic per chapter.
+Sources: `PrashantSury/java-switch-journey` `main`, and `PrashantSury/spring-boot-labs` `my-solutions` **Ch 1–3 + L1–L8** only. Labs **Ch 4–41** interview questions and letters-only checks (from each chapter's `TASKS.md` / `interview-answer.md`) are included as `⬜` **not asked yet**, one topic per chapter; items that repeat a question already in this bank are left out. Banking-app Tasks **1.2–1.8** have not been asked yet, so they are out. The **🧩 DSA** track (all 16 NeetCode patterns) and the **🐞 Buggy** pattern snippets were filled out on **29 Nov 2026** as `⬜` **not asked yet**. The **🐘 PostgreSQL** syllabus (Ch 1–32, beginner → backend integration) was added on **29 Nov 2026** as `⬜` **not asked yet**, one topic per chapter.
 
 Carry-over questions are listed once, at the day they were first asked. Later repeats are noted, not counted again. **No answers in this file.**
 
@@ -14,17 +14,19 @@ Carry-over questions are listed once, at the day they were first asked. Later re
 
 | Track | ✅ | 🔶 | ❌ | ⬜ | Total |
 |---|---:|---:|---:|---:|---:|
-| 🧩 DSA | 5 | 1 | 0 | 44 | **50** |
-| 🐞 Buggy | 3 | 2 | 0 | 12 | **17** |
+| 🧩 DSA | 5 | 1 | 0 | 253 | **259** |
+| 🐞 Buggy | 3 | 2 | 0 | 186 | **191** |
 | 🌱 Spring Boot | 13 | 5 | 1 | 260 | **279** |
 | 🐘 PostgreSQL | 0 | 0 | 0 | 176 | **176** |
-| **All** | **21** | **8** | **1** | **492** | **522** |
+| **All** | **21** | **8** | **1** | **875** | **905** |
 
-Not yet answered (`⬜`) by track: **DSA 44** · **Buggy 12** · **Spring Boot 260** · **PostgreSQL 176**.
+Not yet answered (`⬜`) by track: **DSA 253** · **Buggy 186** · **Spring Boot 260** · **PostgreSQL 176**.
 
 ---
 
 ## 🧩 DSA
+
+Organised by the 16 NeetCode patterns, in the usual learning order. Within a pattern, problems already asked in chat come first; the rest were added on **29 Nov 2026** as `⬜` **not asked yet** (4–6 questions per problem: pattern recognition, complexity, edge cases, and a small trace).
 
 ### Arrays & Hashing — Contains Duplicate (first asked Day 26)
 
@@ -88,6 +90,109 @@ Day 33 numbered these Q2–Q4. From Day 34 they were Q1–Q3 of the daily table.
 | P1 | `int[26]` vs `HashMap<Character,Integer>`: when does each win, and what changes for Unicode input? | Day 33 | carried Day 36 pending; overlaps Valid Anagram F2 | ⬜ |
 | Q11 | Why does `"ab"` vs `"ba"` give the same `int[26]`, while `"ac"` vs `"bb"` give the same sum? Which one is a valid anagram key, and why? | Day 34 | Day 35–36 (listed in the Day06 block of the daily table) | ✅ |
 
+### Arrays & Hashing — Top K Frequent Elements
+
+Pattern: **Arrays & Hashing** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Top K Frequent Elements: given `nums` and `k`, return the `k` most frequent values. Which two steps make up every good solution, and which data structures do you reach for? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | Bucket sort for Top K: why can the bucket array have size `n + 1`, and what is the time complexity? A. Size k; O(n log n) · B. Size n + 1, because no value can appear more than n times; O(n) · C. Size of the largest value; O(max) · D. Size 26; O(1) | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | With a heap, why keep a min-heap of size k (ordered by frequency) instead of putting every value in a max-heap? Give the complexities of both. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | `nums = [4, 4, 1, 2, 2, 2, 3]`, `k = 2`. What does Top K return, and what edge cases should your method handle? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q5 | In Java, what's wrong with the heap comparator `(a, b) -> count.get(a) - count.get(b)` in general, and what's the safe version? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Arrays & Hashing — Product of Array Except Self
+
+Pattern: **Arrays & Hashing** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Product of Array Except Self: return `out[i]` = product of all elements except `nums[i]`, in O(n) and without division. What is the idea? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What are the time and the extra space of the two-pass solution, if the output array doesn't count? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Why is "multiply everything, then divide by `nums[i]`" not acceptable even if division were allowed? Think about zeros. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Trace the two-pass algorithm on `[1, 2, 3, 4]`. What is the array after the left pass, and what is the final answer? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q5 | Which edge cases would you test, and when do you need `long` instead of `int`? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Arrays & Hashing — Longest Consecutive Sequence
+
+Pattern: **Arrays & Hashing** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Longest Consecutive Sequence: return the length of the longest run of consecutive integers in an unsorted array, in O(n). What is the trick? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | There's a `while` loop inside the `for` loop. Why is the algorithm still O(n)? A. The inner loop runs at most twice · B. The inner walk only starts at sequence starts, so every value is stepped over at most once across all walks · C. The set is sorted · D. It is really O(n log n) | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | What does `[100, 4, 200, 1, 3, 2]` return? And `[0, 3, 7, 2, 5, 8, 4, 6, 0, 1]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Which edge cases matter, and what goes wrong at `Integer.MAX_VALUE` if you write `set.contains(x + 1)`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q5 | Sorting first also solves it. Compare sorting with the set approach, and say when you'd pick sorting. | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Two Pointers — Valid Palindrome
+
+Pattern: **Two Pointers** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Valid Palindrome: after lower-casing and keeping only letters and digits, does the string read the same both ways? Describe the O(1)-space two-pointer solution. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What are the time and space of the two-pointer version, and of "clean the string into a new `StringBuilder`, then reverse it and compare"? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | What do these return: `"A man, a plan, a canal: Panama"`, `"race a car"`, `" "`, `"0P"`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Should the loop condition be `left < right` or `left <= right`? Does it matter here, and where does the skipping loop need its own bounds check? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Two Pointers — 3Sum
+
+Pattern: **Two Pointers** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | 3Sum: find all unique triplets that sum to 0. Outline the O(n²) approach. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What are the time and space of sort + two pointers? A. O(n log n), O(1) · B. O(n²), O(1) extra besides the output (O(log n) for the sort) · C. O(n³), O(1) · D. O(n), O(n) | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | What does 3Sum return for `[-1, 0, 1, 2, -1, -4]`, and for `[0, 0, 0, 0]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Why not just put every triplet in a `HashSet<List<Integer>>` to remove duplicates? And which inputs test the duplicate skipping? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q5 | Two Sum used a hash map; 3Sum uses sorting + two pointers. Why does sorting fit 3Sum better? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Two Pointers — Container With Most Water
+
+Pattern: **Two Pointers** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Container With Most Water: pick two lines that hold the most water. Describe the two-pointer method and the rule for which pointer to move. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | Why is it safe to discard the shorter line when you move past it? Give the one-sentence proof idea. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | What does `[1, 8, 6, 2, 5, 4, 8, 3, 7]` return? And what are the time and space? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Which edge cases would you check, and can the area overflow `int`? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Sliding Window — Best Time to Buy and Sell Stock
+
+Pattern: **Sliding Window** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Best Time to Buy and Sell Stock (one buy, then one sell): describe the one-pass solution. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does it return for `[7, 1, 5, 3, 6, 4]` and for `[7, 6, 4, 3, 1]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | What are the time and space, and why is the brute force worse? A. O(n²) and O(1) for one pass · B. O(n) time and O(1) space for one pass; the brute force tries every pair, O(n²) · C. O(n log n) for both · D. O(n) for both | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Which edge cases do you test? And what's wrong with initialising `minPrice = 0`? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Sliding Window — Longest Substring Without Repeating Characters
+
+Pattern: **Sliding Window** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Longest Substring Without Repeating Characters: describe the sliding window. What do you store, and when does the left edge move? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What do `"abcabcbb"`, `"bbbbb"`, `"pwwkew"` and `""` return? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | With the last-index map, why must you write `left = Math.max(left, last[c] + 1)` and not just `left = last[c] + 1`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | What are the time and space? Why is an `int[128]` fine for ASCII but not for every Java string? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Sliding Window — Minimum Window Substring
+
+Pattern: **Sliding Window** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Minimum Window Substring: find the smallest window of `s` that contains every character of `t` (with multiplicity). Outline the algorithm. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does `s = "ADOBECODEBANC"`, `t = "ABC"` return? And `s = "a"`, `t = "aa"`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | What is the time complexity, and why don't you rescan the whole window on every step? A. O(\|s\| × \|t\|) · B. O(\|s\| + \|t\|): each index of `s` enters and leaves the window at most once, and the `formed` counter answers "is it valid?" in O(1) · C. O(\|s\|²) · D. O(\|t\|) | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Which edge cases would you test? | NeetCode patterns (not asked yet) | | ⬜ |
+
 ### Stack — CarFleet (first asked Day 09)
 
 | # | Question | First asked | Repeated | Status |
@@ -136,9 +241,474 @@ Still listed pending on Day 36.
 |---|---|---|---|---|
 | R1 | `RemoveKAdjacentDuplicates` keeps a stack of (character, count). A run can be popped many times. Why is the total still O(n)? (How many times can one character be pushed? How many times can one entry be popped? So what is the most work the whole loop can do?) | scored 3/5 on 29 Oct (Day 07/09) | re-asked Day 10–14; closed in chat **5 Nov** | ✅ |
 
+### Stack — Min Stack
+
+Pattern: **Stack** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Min Stack: support `push`, `pop`, `top` and `getMin`, all in O(1). Give two designs. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | In the "push to the min stack only when `x` is a new minimum" version, why must the condition be `x <= min` and not `x < min`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Sequence: `push(-2)`, `push(0)`, `push(-3)`, `getMin()`, `pop()`, `top()`, `getMin()`. What do the three reads return? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | What should `pop`, `top` and `getMin` do on an empty stack, and why is `Stack<Integer>` not the best Java choice? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Stack — Evaluate Reverse Polish Notation
+
+Pattern: **Stack** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Evaluate Reverse Polish Notation, e.g. `["2", "1", "+", "3", "*"]`: describe the algorithm and what it returns for that input. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | For the tokens `["4", "13", "5", "/", "+"]`, what is the result, and why does the pop order matter? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | What does Java's `/` do with `-7 / 2`, and does RPN evaluation need anything special for it? A. -4, floor division · B. -3, truncation toward zero, which matches the usual RPN problem statement · C. An exception · D. -3.5 | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | What are the time and space, and which invalid inputs should a robust version reject? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Stack — Largest Rectangle in Histogram
+
+Pattern: **Stack** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Largest Rectangle in Histogram: what are the time and space of the monotonic-stack solution, and of the brute force that expands from every bar? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does the algorithm return for `[2, 1, 5, 6, 2, 3]`, and for `[2, 4]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Why do many solutions add a bar of height 0 at the end (iterate to `i == n` with height 0)? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Which inputs would you test, and where can `int` overflow? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Binary Search — Search in Rotated Sorted Array
+
+Pattern: **Binary Search** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Search in Rotated Sorted Array (distinct values, e.g. `[4,5,6,7,0,1,2]`): how do you still get O(log n)? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does a search for 0 in `[4, 5, 6, 7, 0, 1, 2]` return, and a search for 3? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Why is the check `nums[lo] <= nums[mid]` and not `<`? A. Style only · B. When `lo == mid` (a range of 1–2 elements), the left half is the single element `nums[lo]`, which is sorted; with `<` you'd wrongly treat it as unsorted and search the wrong side · C. To handle duplicates · D. To avoid overflow | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Which edge cases would you test, and what changes if duplicates are allowed (Search in Rotated Sorted Array II)? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Binary Search — Koko Eating Bananas
+
+Pattern: **Binary Search** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Koko Eating Bananas: find the minimum speed `k` so that she eats all piles within `h` hours. Why is this a binary search, and over what? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | How do you compute `ceil(pile / k)` with integers, and why might the sum of hours need `long`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | `piles = [3, 6, 7, 11]`, `h = 8`. What is the answer? What are the time and space? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Write the loop shape for "smallest k that works" and say why `hi = mid` (not `mid - 1`) and the `lo < hi` condition fit together. | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Binary Search — Median of Two Sorted Arrays
+
+Pattern: **Binary Search** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Median of Two Sorted Arrays in O(log(min(m, n))): what are you binary-searching for? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | Why binary search over the **shorter** array, and how do you handle a cut at the very edge (`i == 0` or `i == m`)? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | What is the median of `[1, 3]` and `[2]`, and of `[1, 2]` and `[3, 4]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | The simple approach merges both arrays. Give its complexity, and name the edge cases the partition approach must survive. | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Linked List — Reverse Linked List
+
+Pattern: **Linked List** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Reverse a singly linked list iteratively: write the loop and say what each of the three pointers is for. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What are the time and space of the iterative and the recursive versions? A. Both O(n) time and O(1) space · B. Both O(n) time; iterative O(1) space, recursive O(n) call stack · C. Recursive O(log n) · D. Iterative O(n²) | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Write the recursive version and explain the line `head.next.next = head`. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | What should the method return for an empty list and a one-node list, and which test catches "forgot to save `next`"? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Linked List — Merge Two Sorted Lists
+
+Pattern: **Linked List** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Merge Two Sorted Lists: why does a dummy head node make the code simpler? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What are the time and space of the iterative merge, and of the recursive one? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Merge `1→2→4` and `1→3→4`. What is the result, and does it matter which `1` goes first? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Which edge cases would you test? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Linked List — LRU Cache
+
+Pattern: **Linked List** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Design an LRU Cache with O(1) `get` and `put`. Which two structures, and what does each give you? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | Why do implementations use dummy head and tail nodes, and why must each node store its key? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Capacity 2: `put(1,1)`, `put(2,2)`, `get(1)`, `put(3,3)`, `get(2)`, `put(4,4)`, `get(1)`, `get(3)`, `get(4)`. What do the five `get` calls return? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | In Java, how can `LinkedHashMap` give you an LRU cache in a few lines, and what's the catch for a cache shared between threads? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q5 | Which edge cases would you test in your own LRU implementation? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Linked List — Reorder List
+
+Pattern: **Linked List** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Reorder List: turn `L0→L1→…→Ln` into `L0→Ln→L1→Ln-1→…` in place. Which three steps? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does `1→2→3→4→5` become, and `1→2→3→4`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | What goes wrong if you forget to cut the first half (`slow.next = null`) before reversing the second half? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Which inputs would you test, and why is an O(n)-space solution (copy into an `ArrayList`, then relink with two indices) still worth mentioning? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Trees — Maximum Depth of Binary Tree
+
+Pattern: **Trees** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Maximum Depth of Binary Tree: give the recursive solution and its base case. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What are the time and space of the recursive DFS? A. O(n) time, O(1) space · B. O(n) time, O(h) space for the call stack, where h is the height: O(log n) if balanced, O(n) if skewed · C. O(log n) time · D. O(n²) time | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Tree `[3, 9, 20, null, null, 15, 7]` (level order): what's the max depth? And for a root with only a left chain of 4 nodes? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | How would you compute the **minimum** depth, and what's the classic bug when you copy the max-depth code? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Trees — Validate Binary Search Tree
+
+Pattern: **Trees** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Validate BST: why is checking `node.left.val < node.val < node.right.val` at every node not enough? Give a counterexample. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | Describe the correct recursive check with bounds, and what to use for the initial bounds in Java. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | An in-order traversal also validates a BST. Why, and what are the time and space? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Is a tree with duplicate values `[2, 2, 2]` a valid BST in LeetCode 98, and which other edge cases would you test? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Trees — Binary Tree Level Order Traversal
+
+Pattern: **Trees** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Level order traversal: return a list of levels. How do you know where one level ends when using a queue? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does `[3, 9, 20, null, null, 15, 7]` return? What are the time and space? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Which Java queue would you use, and why does `ArrayDeque` throw if you're careless with children? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | How would you change the code for zigzag order, or for the right side view? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Trees — Lowest Common Ancestor
+
+Pattern: **Trees** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Lowest Common Ancestor in a **binary search tree**: how do you find it in O(h) without visiting the whole tree? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | LCA in a general **binary tree** (no ordering): give the recursive idea. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | BST `[6, 2, 8, 0, 4, 7, 9, null, null, 3, 5]`: what is LCA(2, 8)? And LCA(2, 4)? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | The general-tree recursion assumes both nodes exist. What does it return if only `p` is in the tree, and how would you handle that? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Heap / Priority Queue — Kth Largest Element
+
+Pattern: **Heap / Priority Queue** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Kth Largest Element in an Array: describe the min-heap solution and its complexity. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What is the 2nd largest in `[3, 2, 1, 5, 6, 4]`, and the 4th largest in `[3, 2, 3, 1, 2, 4, 5, 5, 6]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Quickselect solves it in average O(n). What is its worst case, and how do you make that unlikely? A. O(n log n); sort first · B. O(n²) with consistently bad pivots; pick a random pivot (or shuffle first) · C. O(n); nothing to do · D. O(k²) | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | How do you create a max-heap in Java, and why is `new PriorityQueue<>((a, b) -> b - a)` risky? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Heap / Priority Queue — K Closest Points to Origin
+
+Pattern: **Heap / Priority Queue** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | K Closest Points to Origin: which heap and comparator, and why compare squared distances? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | `points = [[1, 3], [-2, 2]]`, `k = 1`. What's the answer? And for `[[3, 3], [5, -1], [-2, 4]]`, `k = 2`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | When can `x*x + y*y` overflow `int`, and what should the comparator look like? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Besides the heap, name another approach and when it's better. | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Heap / Priority Queue — Task Scheduler
+
+Pattern: **Heap / Priority Queue** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Task Scheduler: tasks labelled A–Z, the same task needs a cooldown of `n` between runs. What's the minimum number of intervals? Give the formula idea. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | `tasks = [A, A, A, B, B, B]`, `n = 2`. What's the answer? And with `n = 0`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Describe the heap + queue simulation, and when you'd prefer it to the formula. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Why is the final `max(tasks.length, ...)` needed? Give an input where the formula alone is too small. | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Backtracking — Subsets
+
+Pattern: **Backtracking** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Subsets (all subsets of distinct numbers): describe the backtracking template. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | How many subsets does `[1, 2, 3]` have, and what are the time and space? A. 6; O(n²) · B. 8 = 2ⁿ; O(n × 2ⁿ) time to build them, O(n) recursion depth · C. 9; O(n!) · D. 3; O(n) | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Give an iterative or bitmask alternative, and the limit where it stops being practical in Java. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Subsets II has duplicates, e.g. `[1, 2, 2]`. What changes, and what is the answer? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Backtracking — Permutations
+
+Pattern: **Backtracking** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Permutations of distinct numbers: how does the backtracking differ from Subsets? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | How many permutations does `[1, 2, 3]` have, and what is the time complexity? A. 6 = n!; O(n × n!) · B. 8; O(2ⁿ) · C. 9; O(n²) · D. 3; O(n) | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Permutations II (with duplicates, e.g. `[1, 1, 2]`): what is the standard skip rule, and the result? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | What does `result.add(path)` (without `new ArrayList<>(path)`) produce, and why? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Backtracking — Combination Sum
+
+Pattern: **Backtracking** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Combination Sum: candidates (distinct, positive) can be reused any number of times; find all combinations that sum to `target`. What changes in the template? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | `candidates = [2, 3, 6, 7]`, `target = 7`. What's returned? And for `[2]`, `target = 1`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | What's the difference in Combination Sum II (each candidate used once, the input may contain duplicates)? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Why does the problem say all candidates are positive? What breaks with 0 or negative numbers? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Backtracking — N-Queens
+
+Pattern: **Backtracking** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | N-Queens: place n queens so none attack each other. How do you check "is this square safe?" in O(1)? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | How many solutions are there for n = 4, n = 1 and n = 2 (or 3)? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | With `boolean[] diag` indexed by `r - c`, what goes wrong, and what is the fix? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | What is the time complexity of the backtracking, roughly, and why is it far better than trying every placement? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Tries — Implement Trie
+
+Pattern: **Tries** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Implement a Trie with `insert`, `search` and `startsWith`. What does each node hold, and why is there an `isEnd` flag? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | After `insert("apple")`: what do `search("apple")`, `search("app")` and `startsWith("app")` return? Then `insert("app")` and `search("app")`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | What are the time and space of the trie operations? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | With `children = new TrieNode[26]` and index `c - 'a'`, which inputs break it, and how do you guard? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Tries — Word Search II
+
+Pattern: **Tries** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Word Search II: find every word from a list that can be traced on a letter grid. Why build a trie of the words instead of running Word Search once per word? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | During the DFS, how do you avoid reusing a cell in the same word, and how do you avoid reporting a word twice? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | `board = [[o,a,a,n],[e,t,a,e],[i,h,k,r],[i,f,l,v]]`, `words = [oath, pea, eat, rain]`. What's returned? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Name one optimisation that matters on large inputs, and the rough complexity. | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Graphs — Number of Islands
+
+Pattern: **Graphs** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Number of Islands on a grid of '1' (land) and '0' (water): describe the DFS/BFS solution. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What are the time and space? A. O(R × C) time; O(R × C) worst case for the recursion stack or queue · B. O(R + C) · C. O((R × C)²) · D. O(1) space | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | How many islands does this grid have: `[[1,1,0,0,0],[1,1,0,0,0],[0,0,1,0,0],[0,0,0,1,1]]`? Do diagonal cells connect? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Which edge cases would you test, and when would you choose Union-Find instead? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Graphs — Clone Graph
+
+Pattern: **Graphs** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Clone Graph: deep-copy a connected undirected graph given one node. What extra structure do you need, and why? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | Sketch the DFS version. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | What happens if you put the copy into the map only **after** cloning its neighbours? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | What are the time and space, and which edge cases matter? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Graphs — Course Schedule
+
+Pattern: **Graphs** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Course Schedule: given prerequisite pairs, can all courses be finished? What graph question is this really? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | Describe Kahn's algorithm and how it answers the question. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | `numCourses = 2`: what about prerequisites `[[1, 0]]`, and `[[1, 0], [0, 1]]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | In the DFS version, why do you need three states (unvisited / visiting / done) instead of a plain `visited` boolean? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### 1-D Dynamic Programming — Climbing Stairs
+
+Pattern: **1-D Dynamic Programming** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Climbing Stairs (1 or 2 steps at a time): what is the recurrence and the base cases? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does it return for n = 1, 2, 3, 5? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Naive recursion vs memo vs two variables: give the time and space of each. A. All O(n) · B. Naive O(2ⁿ) time, O(n) stack; memo O(n) time and space; two variables O(n) time, O(1) space · C. Naive O(n²) · D. Memo O(log n) | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | For which n does an `int` result overflow, and what would you return instead? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### 1-D Dynamic Programming — House Robber
+
+Pattern: **1-D Dynamic Programming** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | House Robber: you can't rob two adjacent houses. Give the recurrence. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does it return for `[1, 2, 3, 1]` and for `[2, 7, 9, 3, 1]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Why is "take every other house, odd or even indices, whichever is bigger" wrong? Give a counterexample. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Which edge cases would you test, and what changes in House Robber II, where the houses are in a circle? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### 1-D Dynamic Programming — Coin Change
+
+Pattern: **1-D Dynamic Programming** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Coin Change: the fewest coins that make `amount` (unlimited coins of each kind). Define `dp`, the base case and the transition. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does it return for `coins = [1, 2, 5]`, `amount = 11`; `coins = [2]`, `amount = 3`; and `amount = 0`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Why is `amount + 1` a safer "impossible" value than `Integer.MAX_VALUE`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Why does greedy (always take the biggest coin first) fail? And what are the DP's time and space? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### 1-D Dynamic Programming — Longest Increasing Subsequence
+
+Pattern: **1-D Dynamic Programming** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Longest Increasing Subsequence: give the O(n²) DP. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does LIS return for `[10, 9, 2, 5, 3, 7, 101, 18]` and for `[7, 7, 7, 7]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Explain the O(n log n) "patience" method, and what the `tails` array does and doesn't contain. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Why is the answer `max(dp)` and not `dp[n - 1]`? Give an input where `dp[n - 1]` is wrong. | NeetCode patterns (not asked yet) | | ⬜ |
+
+### 2-D Dynamic Programming — Unique Paths
+
+Pattern: **2-D Dynamic Programming** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Unique Paths: a robot moves only right or down on an m × n grid. Give the DP and its base cases. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does it return for m = 3, n = 7, and for m = 3, n = 2? What is the closed form? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | How do you cut the space from O(m × n) to O(n)? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Unique Paths II adds obstacles. How do the base cases change, and which test catches the classic bug? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### 2-D Dynamic Programming — Longest Common Subsequence
+
+Pattern: **2-D Dynamic Programming** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Longest Common Subsequence of `a` and `b`: define `dp[i][j]` and the transition. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What is the LCS of `"abcde"` and `"ace"`, and of `"abc"` and `"def"`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Why is the table `(m + 1) × (n + 1)` with `a[i-1]`, instead of `m × n` with `a[i]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | What are the time and space, and how can you rebuild the actual subsequence? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### 2-D Dynamic Programming — Edit Distance
+
+Pattern: **2-D Dynamic Programming** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Edit Distance (insert, delete, replace, each costing 1): define `dp[i][j]`, the base cases and the transition. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What is the edit distance from `"horse"` to `"ros"`, and from `"intention"` to `"execution"`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | A solution initialises the whole first row and column to 0. Which test catches it, and what does it return? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | What are the time and space, and how do you cut the space to one row? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Greedy — Maximum Subarray
+
+Pattern: **Greedy** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Maximum Subarray (Kadane's algorithm): describe the one-pass rule. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does it return for `[-2, 1, -3, 4, -1, 2, 1, -5, 4]`, and for `[-3, -1, -2]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | A version sets `cur = 0` when it goes negative and starts `best = 0`. Which input breaks it? A. `[1, 2, 3]` · B. `[-3, -1, -2]`, which returns 0 instead of -1 · C. `[5]` · D. An empty array | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | How would you also return the start and end indices, and when do you need `long`? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Greedy — Jump Game
+
+Pattern: **Greedy** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Jump Game: `nums[i]` is the maximum jump from index i. Can you reach the last index? Give the greedy solution. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does it return for `[2, 3, 1, 1, 4]` and for `[3, 2, 1, 0, 4]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Jump Game II asks for the **minimum number of jumps** (the end is reachable). Describe the greedy BFS-by-levels idea. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Which edge cases would you test? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Greedy — Gas Station
+
+Pattern: **Greedy** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Gas Station: find the start index from which you can drive around the circle once, or -1. Give the one-pass greedy solution. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | `gas = [1, 2, 3, 4, 5]`, `cost = [3, 4, 5, 1, 2]`. What's the answer? And for `gas = [2, 3, 4]`, `cost = [3, 4, 3]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Why can you skip every station between the old start and the failure point? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | What are the time and space, compared with the brute force? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Intervals — Merge Intervals
+
+Pattern: **Intervals** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Merge Intervals: describe the algorithm. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does `[[1, 3], [2, 6], [8, 10], [15, 18]]` return? And `[[1, 4], [4, 5]]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | What are the time and space? A. O(n) · B. O(n log n) for the sort, plus O(n) for the output (O(log n) for the sort itself) · C. O(n²) · D. O(log n) | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Why `max(current.end, next.end)` and not just `next.end`? Give a failing input. | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Intervals — Insert Interval
+
+Pattern: **Intervals** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Insert Interval: insert `newInterval` into a list of sorted, non-overlapping intervals and merge as needed. Describe the three-phase walk. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does `intervals = [[1, 3], [6, 9]]`, `newInterval = [2, 5]` return? And `[[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]]` with `[4, 8]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Which edge cases would you test? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Should you modify the input list or intervals in place? What can go wrong if you do? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Intervals — Meeting Rooms
+
+Pattern: **Intervals** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Meeting Rooms I: can one person attend every meeting? And Meeting Rooms II: what's the minimum number of rooms? Give the approach for each. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | `[[0, 30], [5, 10], [15, 20]]`: what do Meeting Rooms I and II return? And `[[7, 10], [2, 4]]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Meetings `[1, 5]` and `[5, 8]` share the time 5. Do they need two rooms, and how does that show up in the code? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Describe the sort-starts-and-ends (chronological) alternative for Meeting Rooms II. | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Bit Manipulation — Single Number
+
+Pattern: **Bit Manipulation** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Single Number: every element appears twice except one. Find it in O(n) time and O(1) space. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does it return for `[4, 1, 2, 1, 2]` and for `[-3, 7, -3]`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Single Number II: every element appears **three** times except one. Why doesn't XOR work, and what does? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Compare XOR with a `HashSet` or `HashMap` count, and say which edge cases you'd test. | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Bit Manipulation — Counting Bits
+
+Pattern: **Bit Manipulation** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Counting Bits: return the number of 1 bits for every i from 0 to n, in O(n). Give a DP recurrence. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does it return for n = 5? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Why is `i & (i - 1)` "clear the lowest set bit"? Show it on 12. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | What does `Integer.bitCount(-1)` return, and why? | NeetCode patterns (not asked yet) | | ⬜ |
+
+### Bit Manipulation — Reverse Bits
+
+Pattern: **Bit Manipulation** (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Reverse Bits of a 32-bit integer: describe the loop. | NeetCode patterns (not asked yet) | | ⬜ |
+| Q2 | What does reversing `0b00000000000000000000000000000001` (1) give, printed as a Java `int`? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q3 | Inside the loop, `n >>= 1` is used instead of `n >>>= 1`. Does the loop still give the right answer for 32 iterations, and when does the difference matter elsewhere? | NeetCode patterns (not asked yet) | | ⬜ |
+| Q4 | Java has a built-in for this. Name it, and the follow-up interview answer for "called many times". | NeetCode patterns (not asked yet) | | ⬜ |
+
 ---
 
 ## 🐞 Buggy
+
+**Method** (how to run a buggy round) comes first, then one section per NeetCode pattern. Each new topic shows a short Java snippet with **one planted bug** (added **29 Nov 2026**, `⬜` **not asked yet**): find it, name a test input that exposes it, and fix it. Every snippet's buggy and fixed versions were run against the inputs quoted in the answers.
 
 ### Method (general, first asked Day 09)
 
@@ -147,6 +717,287 @@ Still listed pending on Day 36.
 | C1 | A test fails. What is the best first step? (a) rewrite the method · (b) read the test name and its input, and decide which kind of input it represents · (c) delete the test · (d) add a `try/catch` | Day 09 | | ⬜ |
 | C2 | A test is named “edge: …”. What does that tell you? (a) the test is optional · (b) the input sits at a boundary of what is valid or usual · (c) the test is expected to fail · (d) the test is slow | Day 09 | | ⬜ |
 | C3 | Which fix is best in a buggy round? (a) the smallest change that fixes the failing tests without breaking the passing ones · (b) a full rewrite · (c) catching and ignoring the exception · (d) commenting out the failing tests | Day 09 | | ⬜ |
+
+### Day06 First Unique Code (first asked Day 33)
+
+Day 33 numbered these Q5–Q7. From Day 34 they were Q8–Q10 of the daily table. Graded **27 Nov**.
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q8 | The method returns a **position in `codes`**. Positions in a string of length `n` run from `0` to ___. | Day 33 | Day 34–36 | ✅ |
+| Q9 | So the last loop variable stands for ___ (and a better name for it is ___). | Day 33 | Day 34–36 | ✅ |
+| Q10 | What happens at row 4 when `codes.length()` is 4, and on a 30-character string whose unique code sits at position 28? | Day 33 | Day 34–36 | 🔶 |
+
+### Arrays & Hashing — First unique character returns the wrong number
+
+Pattern: **Arrays & Hashing**. Bug themes for this pattern: index vs position in frequency counting, character-range guards, sum overflow.
+
+```java
+// Return the INDEX of the first character that appears once in s (lowercase a-z), or -1.
+int firstUniqChar(String s) {
+    int[] count = new int[26];
+    for (char c : s.toCharArray()) count[c - 'a']++;
+    for (int i = 0; i < s.length(); i++) {
+        if (count[s.charAt(i) - 'a'] == 1) return s.charAt(i) - 'a';
+    }
+    return -1;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `count` should have size 128 · B. It returns the letter's alphabet slot (`s.charAt(i) - 'a'`) instead of the position `i` · C. The second loop should start at 1 · D. It should return 0 instead of -1 | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Arrays & Hashing — Anagram check with a 26-slot array
+
+Pattern: **Arrays & Hashing**. Bug themes for this pattern: index vs position in frequency counting, character-range guards, sum overflow.
+
+```java
+// Spec: s and t may contain ANY printable ASCII characters (letters of both cases, digits, spaces).
+boolean isAnagram(String s, String t) {
+    if (s.length() != t.length()) return false;
+    int[] count = new int[26];
+    for (int i = 0; i < s.length(); i++) {
+        count[s.charAt(i) - 'a']++;
+        count[t.charAt(i) - 'a']--;
+    }
+    for (int c : count) if (c != 0) return false;
+    return true;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The length check is wrong · B. It never resets `count` · C. `c - 'a'` only works for `'a'`–`'z'`; any other character gives an index outside 0–25 · D. It should sort both strings first | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Arrays & Hashing — Prefix sums stored in int
+
+Pattern: **Arrays & Hashing**. Bug themes for this pattern: index vs position in frequency counting, character-range guards, sum overflow.
+
+```java
+// Answer many range-sum queries. nums.length <= 10^5 and |nums[i]| <= 10^9.
+class RangeSum {
+    private final int[] prefix;
+    RangeSum(int[] nums) {
+        prefix = new int[nums.length + 1];
+        for (int i = 0; i < nums.length; i++) prefix[i + 1] = prefix[i] + nums[i];
+    }
+    long query(int l, int r) {          // sum of nums[l..r], inclusive
+        return prefix[r + 1] - prefix[l];
+    }
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `query` should use `prefix[r] - prefix[l]` · B. The prefix array is `int`, so running sums above about 2.1 × 10⁹ overflow; the `long` return type doesn't help because the subtraction is done in `int` first · C. The array should have size `nums.length` · D. Negative numbers aren't handled | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Arrays & Hashing — Two Sum stores before it looks
+
+Pattern: **Arrays & Hashing**. Bug themes for this pattern: index vs position in frequency counting, character-range guards, sum overflow.
+
+```java
+// Return indices of two DIFFERENT elements that add up to target.
+int[] twoSum(int[] nums, int target) {
+    Map<Integer, Integer> seen = new HashMap<>();
+    for (int i = 0; i < nums.length; i++) {
+        seen.put(nums[i], i);
+        Integer j = seen.get(target - nums[i]);
+        if (j != null) return new int[]{j, i};
+    }
+    return new int[0];
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. It puts `nums[i]` in the map **before** looking up its complement, so an element can pair with itself · B. It should use a `TreeMap` · C. `target - nums[i]` can overflow · D. It should return `null` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Two Pointers — Palindrome check that never moves right
+
+Pattern: **Two Pointers**. Bug themes for this pattern: `l < r` vs `l <= r`, skipping duplicates, a pointer that never moves.
+
+```java
+// Ignore non-alphanumeric characters and case.
+boolean isPalindrome(String s) {
+    int l = 0, r = s.length() - 1;
+    while (l < r) {
+        while (l < r && !Character.isLetterOrDigit(s.charAt(l))) l++;
+        while (l < r && !Character.isLetterOrDigit(s.charAt(r))) r--;
+        if (Character.toLowerCase(s.charAt(l)) != Character.toLowerCase(s.charAt(r))) return false;
+        l++;
+    }
+    return true;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. It should use `<=` in the loop · B. After a match only `l` moves; `r` stays put, so later characters are compared with the same right character · C. `toLowerCase` breaks digits · D. The skip loops need `\|\|` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Two Pointers — Sorted Two Sum with lo <= hi
+
+Pattern: **Two Pointers**. Bug themes for this pattern: `l < r` vs `l <= r`, skipping duplicates, a pointer that never moves.
+
+```java
+// numbers is sorted ascending. Return 1-based indices of two DIFFERENT elements that sum to target,
+// or {-1, -1} if there are none.
+int[] twoSumSorted(int[] numbers, int target) {
+    int l = 0, r = numbers.length - 1;
+    while (l <= r) {
+        int sum = numbers[l] + numbers[r];
+        if (sum == target) return new int[]{l + 1, r + 1};
+        if (sum < target) l++; else r--;
+    }
+    return new int[]{-1, -1};
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The loop condition `l <= r` lets both pointers sit on the **same** element, so it can be used twice · B. It should move `r` when `sum < target` · C. The indices should be 0-based · D. `sum` can't overflow, so nothing is wrong | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Two Pointers — 3Sum without duplicate skipping on l
+
+Pattern: **Two Pointers**. Bug themes for this pattern: `l < r` vs `l <= r`, skipping duplicates, a pointer that never moves.
+
+```java
+// Return all UNIQUE triplets that sum to 0.
+List<List<Integer>> threeSum(int[] nums) {
+    Arrays.sort(nums);
+    List<List<Integer>> res = new ArrayList<>();
+    for (int i = 0; i < nums.length - 2; i++) {
+        if (i > 0 && nums[i] == nums[i - 1]) continue;
+        int l = i + 1, r = nums.length - 1;
+        while (l < r) {
+            int sum = nums[i] + nums[l] + nums[r];
+            if (sum == 0) {
+                res.add(List.of(nums[i], nums[l], nums[r]));
+                l++;
+                r--;
+            } else if (sum < 0) l++; else r--;
+        }
+    }
+    return res;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The array shouldn't be sorted · B. Duplicates of `nums[i]` aren't skipped · C. After a match, `l` can land on the same value again, so the same triplet is added twice · D. The loop should run to `nums.length` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Two Pointers — Container With Most Water moves the wrong side
+
+Pattern: **Two Pointers**. Bug themes for this pattern: `l < r` vs `l <= r`, skipping duplicates, a pointer that never moves.
+
+```java
+int maxArea(int[] h) {
+    int l = 0, r = h.length - 1, best = 0;
+    while (l < r) {
+        best = Math.max(best, Math.min(h[l], h[r]) * (r - l));
+        if (h[l] < h[r]) r--; else l++;
+    }
+    return best;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. It moves the **taller** wall inward instead of the shorter one · B. The area should use `max` of the heights · C. The width should be `r - l + 1` · D. `best` should start at `Integer.MIN_VALUE` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Sliding Window — Longest substring off by one
+
+Pattern: **Sliding Window**. Bug themes for this pattern: a window that doesn't shrink, stale counts, `right - left + 1`.
+
+```java
+int lengthOfLongestSubstring(String s) {
+    Set<Character> window = new HashSet<>();
+    int left = 0, best = 0;
+    for (int right = 0; right < s.length(); right++) {
+        while (window.contains(s.charAt(right))) {
+            window.remove(s.charAt(left));
+            left++;
+        }
+        window.add(s.charAt(right));
+        best = Math.max(best, right - left);
+    }
+    return best;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The `while` should be an `if` · B. The window length is `right - left + 1`, not `right - left` · C. `left` should reset to `right` · D. It should use a `TreeSet` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Sliding Window — Minimum size subarray shrinks only once
+
+Pattern: **Sliding Window**. Bug themes for this pattern: a window that doesn't shrink, stale counts, `right - left + 1`.
+
+```java
+// Smallest length of a contiguous subarray with sum >= target (all nums positive); 0 if none.
+int minSubArrayLen(int target, int[] nums) {
+    int left = 0, sum = 0, best = Integer.MAX_VALUE;
+    for (int right = 0; right < nums.length; right++) {
+        sum += nums[right];
+        if (sum >= target) {
+            best = Math.min(best, right - left + 1);
+            sum -= nums[left++];
+        }
+    }
+    return best == Integer.MAX_VALUE ? 0 : best;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `best` should start at 0 · B. The window shrinks by at most one element per step (`if`), so it never gets as small as it could · C. The window length should be `right - left` · D. Positive numbers aren't needed | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Sliding Window — At most K distinct with stale map entries
+
+Pattern: **Sliding Window**. Bug themes for this pattern: a window that doesn't shrink, stale counts, `right - left + 1`.
+
+```java
+// Length of the longest substring with at most k distinct characters.
+int longestKDistinct(String s, int k) {
+    Map<Character, Integer> count = new HashMap<>();
+    int left = 0, best = 0;
+    for (int right = 0; right < s.length(); right++) {
+        count.merge(s.charAt(right), 1, Integer::sum);
+        while (count.size() > k) {
+            char out = s.charAt(left++);
+            count.put(out, count.get(out) - 1);
+        }
+        best = Math.max(best, right - left + 1);
+    }
+    return best;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `merge` doesn't add new keys · B. When a count drops to 0 the key stays in the map, so `count.size()` never goes back down and the window keeps shrinking past `right` · C. `best` uses the wrong length · D. `k` should be compared with `>=` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
 
 ### Day04 Largest Rectangle (first asked Day 09)
 
@@ -171,15 +1022,1122 @@ Pattern checks in the Day 26 buggy-round spec. No chat grade on record.
 | C2 | An iterative version is preferred over recursion here mainly because: A. Recursion can't handle letters · B. Deep nesting (1 000+ levels) can overflow the thread stack, while a heap `Deque` grows as needed · C. Iteration is always faster · D. Recursion can't return a String | Day 26 | | ⬜ |
 | C3 | Why check the size in `long` before calling `repeat`? A. `repeat` is slow · B. `length * times` can overflow `int` and turn negative, so the guard would pass and the bomb would still run · C. `long` is faster than `int` · D. Strings can't be longer than 1 000 000 | Day 26 | | ⬜ |
 
-### Day06 First Unique Code (first asked Day 33)
+### Stack — Valid Parentheses pops an empty stack
 
-Day 33 numbered these Q5–Q7. From Day 34 they were Q8–Q10 of the daily table. Graded **27 Nov**.
+Pattern: **Stack**. Bug themes for this pattern: popping an empty stack, the wrong monotonic direction, nesting.
+
+```java
+boolean isValid(String s) {
+    Deque<Character> stack = new ArrayDeque<>();
+    for (char c : s.toCharArray()) {
+        if (c == '(' || c == '[' || c == '{') {
+            stack.push(c);
+        } else {
+            char open = stack.pop();
+            if ((c == ')' && open != '(') || (c == ']' && open != '[') || (c == '}' && open != '{')) return false;
+        }
+    }
+    return stack.isEmpty();
+}
+```
 
 | # | Question | First asked | Repeated | Status |
 |---|---|---|---|---|
-| Q8 | The method returns a **position in `codes`**. Positions in a string of length `n` run from `0` to ___. | Day 33 | Day 34–36 | ✅ |
-| Q9 | So the last loop variable stands for ___ (and a better name for it is ___). | Day 33 | Day 34–36 | ✅ |
-| Q10 | What happens at row 4 when `codes.length()` is 4, and on a 30-character string whose unique code sits at position 28? | Day 33 | Day 34–36 | 🔶 |
+| B1 | What is the bug in this snippet? A. It should use a `Queue` · B. A closing bracket with nothing open calls `pop()` on an empty `ArrayDeque`, which throws · C. The final `isEmpty()` check is wrong · D. Characters can't be pushed onto a `Deque` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Stack — Daily Temperatures with the comparison flipped
+
+Pattern: **Stack**. Bug themes for this pattern: popping an empty stack, the wrong monotonic direction, nesting.
+
+```java
+// ans[i] = days to wait after day i for a WARMER temperature (0 if never).
+int[] dailyTemperatures(int[] t) {
+    int[] ans = new int[t.length];
+    Deque<Integer> stack = new ArrayDeque<>();   // indices still waiting
+    for (int i = 0; i < t.length; i++) {
+        while (!stack.isEmpty() && t[i] < t[stack.peek()]) {
+            int j = stack.pop();
+            ans[j] = i - j;
+        }
+        stack.push(i);
+    }
+    return ans;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The stack should hold temperatures, not indices · B. `ans[j]` should be `i - j + 1` · C. It resolves a waiting day when a **colder** day arrives, so it computes "next colder" instead of "next warmer" · D. It should loop from the end | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Stack — Min Stack loses a duplicate minimum
+
+Pattern: **Stack**. Bug themes for this pattern: popping an empty stack, the wrong monotonic direction, nesting.
+
+```java
+class MinStack {
+    private final Deque<Integer> stack = new ArrayDeque<>();
+    private final Deque<Integer> mins = new ArrayDeque<>();
+    void push(int x) {
+        stack.push(x);
+        if (mins.isEmpty() || x < mins.peek()) mins.push(x);
+    }
+    void pop() {
+        if (stack.pop().equals(mins.peek())) mins.pop();
+    }
+    int getMin() { return mins.peek(); }
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `equals` should be `==` · B. A second copy of the current minimum isn't pushed onto `mins` (`<` instead of `<=`), so popping one copy removes the minimum while another copy is still on the stack · C. `getMin` should scan the stack · D. `mins` should be a queue | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Stack — Decode String reads one digit at a time
+
+Pattern: **Stack**. Bug themes for this pattern: popping an empty stack, the wrong monotonic direction, nesting.
+
+```java
+// "3[a2[c]]" -> "accaccacc"; counts can have several digits.
+String decodeString(String s) {
+    Deque<Integer> counts = new ArrayDeque<>();
+    Deque<StringBuilder> outer = new ArrayDeque<>();
+    StringBuilder cur = new StringBuilder();
+    int k = 0;
+    for (char c : s.toCharArray()) {
+        if (Character.isDigit(c)) {
+            k = c - '0';
+        } else if (c == '[') {
+            counts.push(k); outer.push(cur);
+            cur = new StringBuilder(); k = 0;
+        } else if (c == ']') {
+            StringBuilder prev = outer.pop();
+            prev.append(cur.toString().repeat(counts.pop()));
+            cur = prev;
+        } else {
+            cur.append(c);
+        }
+    }
+    return cur.toString();
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The nesting is handled wrong · B. `repeat` can't take a variable · C. Each digit **replaces** `k` instead of extending it, so multi-digit counts keep only their last digit · D. `cur` should be a `String` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Binary Search — First Bad Version with (lo + hi) / 2
+
+Pattern: **Binary Search**. Bug themes for this pattern: `(lo + hi) / 2` overflow, `lo <= hi` vs `lo < hi`, `lo = mid` infinite loops.
+
+```java
+// Versions 1..n; isBad(v) is false...false, true...true. n can be up to Integer.MAX_VALUE.
+int firstBadVersion(int n) {
+    int lo = 1, hi = n;
+    while (lo < hi) {
+        int mid = (lo + hi) / 2;
+        if (isBad(mid)) hi = mid; else lo = mid + 1;
+    }
+    return lo;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `hi = mid` should be `hi = mid - 1` · B. `lo + hi` can overflow `int` when both are large, giving a negative `mid` · C. The loop should be `lo <= hi` · D. It should return `hi + 1` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Binary Search — Exact search with lo < hi
+
+Pattern: **Binary Search**. Bug themes for this pattern: `(lo + hi) / 2` overflow, `lo <= hi` vs `lo < hi`, `lo = mid` infinite loops.
+
+```java
+// Return the index of target in sorted nums, or -1.
+int search(int[] nums, int target) {
+    int lo = 0, hi = nums.length - 1;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] == target) return mid;
+        if (nums[mid] < target) lo = mid + 1; else hi = mid - 1;
+    }
+    return -1;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `mid` can overflow · B. With `hi = mid - 1`, the search range is inclusive, so a single remaining candidate (`lo == hi`) must still be checked; `lo < hi` skips it · C. It should be `lo = mid` · D. It needs a sorted copy | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Binary Search — Last index <= target with lo = mid
+
+Pattern: **Binary Search**. Bug themes for this pattern: `(lo + hi) / 2` overflow, `lo <= hi` vs `lo < hi`, `lo = mid` infinite loops.
+
+```java
+// nums sorted ascending. Return the LAST index i with nums[i] <= target, or -1 if none.
+int lastAtMost(int[] nums, int target) {
+    int lo = -1, hi = nums.length - 1;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] <= target) lo = mid; else hi = mid - 1;
+    }
+    return lo;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `hi` should start at `nums.length` · B. `mid` rounds **down**, so when `hi == lo + 1`, `mid == lo` and `lo = mid` makes no progress · C. It should return `hi` · D. `<=` should be `<` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Linked List — Reverse loses the rest of the list
+
+Pattern: **Linked List**. Bug themes for this pattern: a lost `next`, a dropped tail, a missing dummy head, cycles.
+
+```java
+// class ListNode { int val; ListNode next; }
+ListNode reverseList(ListNode head) {
+    ListNode prev = null, cur = head;
+    while (cur != null) {
+        cur.next = prev;
+        prev = cur;
+        cur = cur.next;
+    }
+    return prev;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `prev` should start at `head` · B. `cur.next` is overwritten before it's saved, so `cur = cur.next` jumps back to `prev` and the rest of the list is lost · C. It should return `head` · D. The loop should check `cur.next != null` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Linked List — Remove elements without a dummy head
+
+Pattern: **Linked List**. Bug themes for this pattern: a lost `next`, a dropped tail, a missing dummy head, cycles.
+
+```java
+// Remove every node whose value equals val.
+ListNode removeElements(ListNode head, int val) {
+    ListNode cur = head;
+    while (cur != null && cur.next != null) {
+        if (cur.next.val == val) cur.next = cur.next.next;
+        else cur = cur.next;
+    }
+    return head;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. It only ever checks `cur.next`, so the **head** node itself is never tested and can't be removed · B. It should use recursion · C. `cur = cur.next` should always run · D. `val` should be compared with `equals` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Linked List — Merge Two Sorted Lists drops the tail
+
+Pattern: **Linked List**. Bug themes for this pattern: a lost `next`, a dropped tail, a missing dummy head, cycles.
+
+```java
+ListNode mergeTwoLists(ListNode a, ListNode b) {
+    ListNode dummy = new ListNode(0), tail = dummy;
+    while (a != null && b != null) {
+        if (a.val <= b.val) { tail.next = a; a = a.next; }
+        else { tail.next = b; b = b.next; }
+        tail = tail.next;
+    }
+    return dummy.next;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. It should compare with `<` · B. When one list runs out, the rest of the other list is never attached · C. `dummy` should start as `null` · D. `tail` should not move | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Linked List — Cycle check that only guards fast
+
+Pattern: **Linked List**. Bug themes for this pattern: a lost `next`, a dropped tail, a missing dummy head, cycles.
+
+```java
+boolean hasCycle(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+        if (slow == fast) return true;
+    }
+    return false;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `slow` should move two steps · B. When `fast` is on the last node, `fast.next` is `null`, and `fast.next.next` throws · C. It should compare values, not nodes · D. A `HashSet` is required | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Trees — Minimum depth counts a missing child
+
+Pattern: **Trees**. Bug themes for this pattern: the null base case, BST checks against the parent only, an ignored recursive return.
+
+```java
+// class TreeNode { int val; TreeNode left, right; }
+// Min depth = number of nodes on the shortest path from the root down to a LEAF.
+int minDepth(TreeNode root) {
+    if (root == null) return 0;
+    return 1 + Math.min(minDepth(root.left), minDepth(root.right));
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The null case should return 1 · B. A node with **one** child takes `min(0, …)` from the missing side, so it's treated as a leaf · C. It should use `max` · D. It needs BFS to be correct | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Trees — Validate BST checks only the parent
+
+Pattern: **Trees**. Bug themes for this pattern: the null base case, BST checks against the parent only, an ignored recursive return.
+
+```java
+boolean isValidBST(TreeNode root) {
+    if (root == null) return true;
+    if (root.left != null && root.left.val >= root.val) return false;
+    if (root.right != null && root.right.val <= root.val) return false;
+    return isValidBST(root.left) && isValidBST(root.right);
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. Duplicates should be allowed · B. Each node is compared only with its direct children, but a BST needs **every** node in the left subtree to be smaller than the root (and every node on the right larger) · C. The recursion should be `\|\|` · D. The null case should return false | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Trees — Insert into BST ignores the recursive result
+
+Pattern: **Trees**. Bug themes for this pattern: the null base case, BST checks against the parent only, an ignored recursive return.
+
+```java
+TreeNode insertIntoBST(TreeNode root, int val) {
+    if (root == null) return new TreeNode(val);
+    if (val < root.val) insertIntoBST(root.left, val);
+    else insertIntoBST(root.right, val);
+    return root;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The comparison should be `<=` · B. The new node is returned by the recursive call but **never linked** to its parent · C. It should return the new node · D. It must rebalance | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Trees — Path Sum counts paths that end at null
+
+Pattern: **Trees**. Bug themes for this pattern: the null base case, BST checks against the parent only, an ignored recursive return.
+
+```java
+// True if some ROOT-TO-LEAF path sums to target.
+boolean hasPathSum(TreeNode root, int target) {
+    if (root == null) return target == 0;
+    return hasPathSum(root.left, target - root.val) || hasPathSum(root.right, target - root.val);
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. It should subtract after recursing · B. The base case accepts **any** null child, so a path can "end" at a node that still has another child, and an empty tree matches target 0 · C. `\|\|` should be `&&` · D. Negative values break it | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Heap / Priority Queue — Kth largest with a max-heap
+
+Pattern: **Heap / Priority Queue**. Bug themes for this pattern: min vs max comparators, `a - b` overflow, polling the wrong number of times.
+
+```java
+int findKthLargest(int[] nums, int k) {
+    PriorityQueue<Integer> heap = new PriorityQueue<>(Collections.reverseOrder());
+    for (int x : nums) {
+        heap.offer(x);
+        if (heap.size() > k) heap.poll();
+    }
+    return heap.peek();
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `k` should be 0-based · B. With a **max**-heap, `poll()` throws away the largest values, so it keeps the k smallest and returns the k-th **smallest** · C. It should use `add` instead of `offer` · D. It should sort first | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Heap / Priority Queue — Comparator written as a - b
+
+Pattern: **Heap / Priority Queue**. Bug themes for this pattern: min vs max comparators, `a - b` overflow, polling the wrong number of times.
+
+```java
+// Return the k smallest values in ascending order. Values can be anywhere in the int range.
+List<Integer> smallestK(int[] nums, int k) {
+    PriorityQueue<Integer> heap = new PriorityQueue<>((a, b) -> a - b);
+    for (int x : nums) heap.offer(x);
+    List<Integer> out = new ArrayList<>();
+    for (int i = 0; i < k; i++) out.add(heap.poll());
+    return out;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `poll` returns the largest element · B. `a - b` overflows when the values are far apart (e.g. `1 - Integer.MIN_VALUE`), flipping the sign, so the heap order is wrong · C. The heap needs an initial capacity · D. `List.add` can't take `null` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Heap / Priority Queue — Kth smallest polls one too many
+
+Pattern: **Heap / Priority Queue**. Bug themes for this pattern: min vs max comparators, `a - b` overflow, polling the wrong number of times.
+
+```java
+// Return the k-th smallest value (k is 1-based, 1 <= k <= nums.length).
+int kthSmallest(int[] nums, int k) {
+    PriorityQueue<Integer> heap = new PriorityQueue<>();
+    for (int x : nums) heap.offer(x);
+    for (int i = 0; i < k; i++) heap.poll();
+    return heap.peek();
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. It should be a max-heap · B. It removes k elements and then peeks, so it returns the (k+1)-th smallest · C. `offer` should be `add` · D. `peek` should be `poll` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Backtracking — Subsets never undoes the choice
+
+Pattern: **Backtracking**. Bug themes for this pattern: not undoing a choice, a shared list that isn't copied, duplicates.
+
+```java
+List<List<Integer>> subsets(int[] nums) {
+    List<List<Integer>> res = new ArrayList<>();
+    dfs(nums, 0, new ArrayList<>(), res);
+    return res;
+}
+void dfs(int[] nums, int start, List<Integer> path, List<List<Integer>> res) {
+    res.add(new ArrayList<>(path));
+    for (int i = start; i < nums.length; i++) {
+        path.add(nums[i]);
+        dfs(nums, i + 1, path, res);
+    }
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The copy `new ArrayList<>(path)` is wrong · B. After exploring a choice, it's never removed from `path`, so later branches start with stale elements · C. It should recurse with `i` · D. The result should be a `Set` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Backtracking — Permutations adds the shared list
+
+Pattern: **Backtracking**. Bug themes for this pattern: not undoing a choice, a shared list that isn't copied, duplicates.
+
+```java
+List<List<Integer>> permute(int[] nums) {
+    List<List<Integer>> res = new ArrayList<>();
+    dfs(nums, new boolean[nums.length], new ArrayList<>(), res);
+    return res;
+}
+void dfs(int[] nums, boolean[] used, List<Integer> path, List<List<Integer>> res) {
+    if (path.size() == nums.length) { res.add(path); return; }
+    for (int i = 0; i < nums.length; i++) {
+        if (used[i]) continue;
+        used[i] = true; path.add(nums[i]);
+        dfs(nums, used, path, res);
+        used[i] = false; path.remove(path.size() - 1);
+    }
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `used` is never reset · B. It adds a **reference** to the one shared `path` list; backtracking later empties that list, so every entry in `res` ends up the same empty list · C. The loop should start at `start` · D. `remove` uses the wrong index | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Backtracking — Combination Sum restarts at index 0
+
+Pattern: **Backtracking**. Bug themes for this pattern: not undoing a choice, a shared list that isn't copied, duplicates.
+
+```java
+// Candidates are distinct and positive; each may be used many times.
+// Return each combination ONCE (order inside a combination doesn't matter).
+List<List<Integer>> combinationSum(int[] cands, int target) {
+    List<List<Integer>> res = new ArrayList<>();
+    dfs(cands, target, new ArrayList<>(), res);
+    return res;
+}
+void dfs(int[] cands, int remaining, List<Integer> path, List<List<Integer>> res) {
+    if (remaining == 0) { res.add(new ArrayList<>(path)); return; }
+    for (int i = 0; i < cands.length; i++) {
+        if (cands[i] > remaining) continue;
+        path.add(cands[i]);
+        dfs(cands, remaining - cands[i], path, res);
+        path.remove(path.size() - 1);
+    }
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. Every level loops from index 0, so the same combination is produced in every order · B. It should recurse with `i + 1` · C. The `continue` should be `break` · D. Copying the path is unnecessary | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Backtracking — Subsets II skips too much
+
+Pattern: **Backtracking**. Bug themes for this pattern: not undoing a choice, a shared list that isn't copied, duplicates.
+
+```java
+// nums may contain duplicates. Return all subsets with no duplicate subsets.
+List<List<Integer>> subsetsWithDup(int[] nums) {
+    Arrays.sort(nums);
+    List<List<Integer>> res = new ArrayList<>();
+    dfs(nums, 0, new ArrayList<>(), res);
+    return res;
+}
+void dfs(int[] nums, int start, List<Integer> path, List<List<Integer>> res) {
+    res.add(new ArrayList<>(path));
+    for (int i = start; i < nums.length; i++) {
+        if (i > 0 && nums[i] == nums[i - 1]) continue;
+        path.add(nums[i]);
+        dfs(nums, i + 1, path, res);
+        path.remove(path.size() - 1);
+    }
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The array shouldn't be sorted · B. `i > 0` also skips a duplicate when it's the **first** choice at a deeper level, so subsets that use the value twice disappear · C. It should recurse with `i` · D. It needs a `HashSet` of lists | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Tries — Trie search ignores isEnd
+
+Pattern: **Tries**. Bug themes for this pattern: a missing `isEnd`, prefix vs word, the child index.
+
+```java
+class Trie {
+    private final Trie[] next = new Trie[26];
+    private boolean isEnd;
+    void insert(String w) {
+        Trie node = this;
+        for (char c : w.toCharArray()) {
+            if (node.next[c - 'a'] == null) node.next[c - 'a'] = new Trie();
+            node = node.next[c - 'a'];
+        }
+        node.isEnd = true;
+    }
+    boolean search(String w) {
+        Trie node = this;
+        for (char c : w.toCharArray()) {
+            node = node.next[c - 'a'];
+            if (node == null) return false;
+        }
+        return true;
+    }
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `insert` never sets `isEnd` · B. `search` returns true as soon as the **path** exists, so any prefix of a stored word counts as a word · C. `c - 'a'` is wrong · D. Each node should hold a `String` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Tries — Trie child index uses 'A'
+
+Pattern: **Tries**. Bug themes for this pattern: a missing `isEnd`, prefix vs word, the child index.
+
+```java
+// Words are lowercase a-z.
+class Trie {
+    private final Trie[] next = new Trie[26];
+    private boolean isEnd;
+    void insert(String w) {
+        Trie node = this;
+        for (char c : w.toCharArray()) {
+            int i = c - 'A';
+            if (node.next[i] == null) node.next[i] = new Trie();
+            node = node.next[i];
+        }
+        node.isEnd = true;
+    }
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The array should have 52 slots · B. For lowercase letters, `c - 'A'` is 32 to 57, outside a 26-slot array · C. `isEnd` should be set inside the loop · D. A `HashMap` is required | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Tries — Word Search II never restores the board
+
+Pattern: **Tries**. Bug themes for this pattern: a missing `isEnd`, prefix vs word, the child index.
+
+```java
+class Node { Node[] next = new Node[26]; String word; }
+
+List<String> findWords(char[][] board, String[] words) {
+    Node root = new Node();
+    for (String w : words) {
+        Node n = root;
+        for (char c : w.toCharArray()) {
+            if (n.next[c - 'a'] == null) n.next[c - 'a'] = new Node();
+            n = n.next[c - 'a'];
+        }
+        n.word = w;
+    }
+    List<String> out = new ArrayList<>();
+    for (int r = 0; r < board.length; r++)
+        for (int c = 0; c < board[0].length; c++) dfs(board, r, c, root, out);
+    return out;
+}
+void dfs(char[][] b, int r, int c, Node node, List<String> out) {
+    if (r < 0 || c < 0 || r >= b.length || c >= b[0].length) return;
+    char ch = b[r][c];
+    if (ch == '#' || node.next[ch - 'a'] == null) return;
+    node = node.next[ch - 'a'];
+    if (node.word != null) { out.add(node.word); node.word = null; }
+    b[r][c] = '#';
+    dfs(b, r + 1, c, node, out); dfs(b, r - 1, c, node, out);
+    dfs(b, r, c + 1, node, out); dfs(b, r, c - 1, node, out);
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. Words should be stored in a `Set` · B. Cells are marked `'#'` while visited but never changed back, so later searches from other starting cells can't use them · C. `node.word = null` loses answers · D. The bounds check is wrong | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Graphs — Number of Islands with an off-by-one bounds check
+
+Pattern: **Graphs**. Bug themes for this pattern: no visited set, grid bounds, cycle colours.
+
+```java
+int numIslands(char[][] g) {
+    int count = 0;
+    for (int r = 0; r < g.length; r++)
+        for (int c = 0; c < g[0].length; c++)
+            if (g[r][c] == '1') { count++; sink(g, r, c); }
+    return count;
+}
+void sink(char[][] g, int r, int c) {
+    if (r < 0 || c < 0 || r > g.length || c > g[0].length || g[r][c] != '1') return;
+    g[r][c] = '0';
+    sink(g, r + 1, c); sink(g, r - 1, c); sink(g, r, c + 1); sink(g, r, c - 1);
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. It should mark cells `'2'` · B. The bounds check uses `>` instead of `>=`, so `r == g.length` (or `c == g[0].length`) gets through and is used as an index · C. Diagonals are missing · D. `count++` is in the wrong place | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Graphs — Reachability without a visited set
+
+Pattern: **Graphs**. Bug themes for this pattern: no visited set, grid bounds, cycle colours.
+
+```java
+// Directed graph as adjacency lists. Is dst reachable from src?
+boolean canReach(List<List<Integer>> adj, int src, int dst) {
+    if (src == dst) return true;
+    for (int nb : adj.get(src))
+        if (canReach(adj, nb, dst)) return true;
+    return false;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. It should use BFS · B. Nothing records visited nodes, so on any cycle the recursion goes round forever · C. `src == dst` should return false · D. The graph should be undirected | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Graphs — Course Schedule cycle check with one boolean
+
+Pattern: **Graphs**. Bug themes for this pattern: no visited set, grid bounds, cycle colours.
+
+```java
+// prereq[i] = {a, b} means take b before a.
+boolean canFinish(int n, int[][] prereq) {
+    List<List<Integer>> adj = new ArrayList<>();
+    for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+    for (int[] p : prereq) adj.get(p[1]).add(p[0]);
+    boolean[] visited = new boolean[n];
+    for (int i = 0; i < n; i++) if (hasCycle(adj, i, visited)) return false;
+    return true;
+}
+boolean hasCycle(List<List<Integer>> adj, int u, boolean[] visited) {
+    if (visited[u]) return true;
+    visited[u] = true;
+    for (int v : adj.get(u)) if (hasCycle(adj, v, visited)) return true;
+    return false;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The edges point the wrong way · B. A single `visited` flag can't tell "on the current path" (a real cycle) from "already finished earlier" (safe), so any node reached a second time is reported as a cycle · C. It should start only from node 0 · D. Self-loops aren't handled | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### 1-D Dynamic Programming — House Robber with the wrong second base case
+
+Pattern: **1-D Dynamic Programming**. Bug themes for this pattern: base cases, `dp` size off by one, `MAX_VALUE + 1` overflow.
+
+```java
+int rob(int[] nums) {
+    int[] dp = new int[nums.length];
+    dp[0] = nums[0];
+    dp[1] = nums[1];
+    for (int i = 2; i < nums.length; i++)
+        dp[i] = Math.max(dp[i - 1], dp[i - 2] + nums[i]);
+    return dp[nums.length - 1];
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The recurrence should use `dp[i - 3]` · B. `dp[1]` means the best of the first **two** houses, which is `max(nums[0], nums[1])`, not `nums[1]` (and a 1-house input crashes on `dp[1]`) · C. It should return `dp[0]` · D. It needs a 2-D table | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### 1-D Dynamic Programming — Coin Change table one slot short
+
+Pattern: **1-D Dynamic Programming**. Bug themes for this pattern: base cases, `dp` size off by one, `MAX_VALUE + 1` overflow.
+
+```java
+int coinChange(int[] coins, int amount) {
+    int[] dp = new int[amount];
+    Arrays.fill(dp, amount + 1);
+    dp[0] = 0;
+    for (int a = 1; a < amount; a++)
+        for (int c : coins)
+            if (c <= a) dp[a] = Math.min(dp[a], dp[a - c] + 1);
+    return dp[amount - 1] > amount ? -1 : dp[amount - 1];
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The fill value should be `Integer.MAX_VALUE` · B. `dp[a]` is the answer for amount `a`, so the table needs `amount + 1` slots; this one stops at `amount - 1` and returns the answer for the wrong amount · C. The coins must be sorted · D. `dp[0]` should be 1 | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### 1-D Dynamic Programming — Coin Change with Integer.MAX_VALUE as infinity
+
+Pattern: **1-D Dynamic Programming**. Bug themes for this pattern: base cases, `dp` size off by one, `MAX_VALUE + 1` overflow.
+
+```java
+int coinChange(int[] coins, int amount) {
+    int[] dp = new int[amount + 1];
+    Arrays.fill(dp, Integer.MAX_VALUE);
+    dp[0] = 0;
+    for (int a = 1; a <= amount; a++)
+        for (int c : coins)
+            if (c <= a) dp[a] = Math.min(dp[a], dp[a - c] + 1);
+    return dp[amount] == Integer.MAX_VALUE ? -1 : dp[amount];
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The table is one slot short · B. When `dp[a - c]` is still "impossible" (`MAX_VALUE`), `+ 1` overflows to `Integer.MIN_VALUE`, which then wins the `min` · C. `dp[0]` should be `MAX_VALUE` · D. The loops are in the wrong order | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### 1-D Dynamic Programming — LIS with dp never initialised
+
+Pattern: **1-D Dynamic Programming**. Bug themes for this pattern: base cases, `dp` size off by one, `MAX_VALUE + 1` overflow.
+
+```java
+int lengthOfLIS(int[] nums) {
+    int[] dp = new int[nums.length];
+    for (int i = 0; i < nums.length; i++)
+        for (int j = 0; j < i; j++)
+            if (nums[j] < nums[i]) dp[i] = Math.max(dp[i], dp[j] + 1);
+    int best = 0;
+    for (int d : dp) best = Math.max(best, d);
+    return best;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. It should return `dp[n - 1]` · B. Every `dp[i]` must start at **1** (the element alone); Java's default 0 makes every length one too short · C. The inner loop should go to `n` · D. It should use `<=` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### 2-D Dynamic Programming — Unique Paths returns dp[n-1][m-1]
+
+Pattern: **2-D Dynamic Programming**. Bug themes for this pattern: row/column swaps, first row/column init, loop order.
+
+```java
+int uniquePaths(int m, int n) {      // m rows, n columns
+    int[][] dp = new int[m][n];
+    for (int r = 0; r < m; r++) dp[r][0] = 1;
+    for (int c = 0; c < n; c++) dp[0][c] = 1;
+    for (int r = 1; r < m; r++)
+        for (int c = 1; c < n; c++)
+            dp[r][c] = dp[r - 1][c] + dp[r][c - 1];
+    return dp[n - 1][m - 1];
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The first row should be 0 · B. The return swaps rows and columns: `dp` is `m × n`, so the bottom-right cell is `dp[m - 1][n - 1]` · C. The transition should subtract · D. It overflows for 3 × 7 | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### 2-D Dynamic Programming — Unique Paths II first row ignores earlier obstacles
+
+Pattern: **2-D Dynamic Programming**. Bug themes for this pattern: row/column swaps, first row/column init, loop order.
+
+```java
+// grid[r][c] == 1 is an obstacle. Move only right or down from top-left to bottom-right.
+int uniquePathsWithObstacles(int[][] grid) {
+    int m = grid.length, n = grid[0].length;
+    int[][] dp = new int[m][n];
+    for (int r = 0; r < m; r++) dp[r][0] = grid[r][0] == 1 ? 0 : 1;
+    for (int c = 0; c < n; c++) dp[0][c] = grid[0][c] == 1 ? 0 : 1;
+    for (int r = 1; r < m; r++)
+        for (int c = 1; c < n; c++)
+            dp[r][c] = grid[r][c] == 1 ? 0 : dp[r - 1][c] + dp[r][c - 1];
+    return dp[m - 1][n - 1];
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The obstacle check in the main loop is wrong · B. In the first row and column, a cell **after** an obstacle can't be reached either, but the code sets it to 1 · C. The answer should be `dp[0][0]` · D. Obstacles should be -1 | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### 2-D Dynamic Programming — 0/1 knapsack loops capacity upward
+
+Pattern: **2-D Dynamic Programming**. Bug themes for this pattern: row/column swaps, first row/column init, loop order.
+
+```java
+// 0/1 knapsack: each item can be taken AT MOST ONCE. Return the best total value within capacity W.
+int knapsack(int[] wt, int[] val, int W) {
+    int[] dp = new int[W + 1];
+    for (int i = 0; i < wt.length; i++)
+        for (int w = wt[i]; w <= W; w++)
+            dp[w] = Math.max(dp[w], dp[w - wt[i]] + val[i]);
+    return dp[W];
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `dp` should be 2-D, a 1-D array can't work · B. Looping `w` **upward** lets `dp[w - wt[i]]` already include item i from this same round, so an item can be taken many times · C. It should be `min` · D. `dp[0]` must be -1 | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Greedy — Kadane that assumes an empty subarray
+
+Pattern: **Greedy**. Bug themes for this pattern: running-sum resets, all-negative input, the wrong greedy choice.
+
+```java
+// Maximum sum of a NON-EMPTY contiguous subarray.
+int maxSubArray(int[] nums) {
+    int best = 0, cur = 0;
+    for (int x : nums) {
+        cur = Math.max(0, cur + x);
+        best = Math.max(best, cur);
+    }
+    return best;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. It should reset when `cur` is positive · B. Starting `best` at 0 and clamping `cur` at 0 treats the **empty** subarray (sum 0) as allowed, so all-negative input returns 0 · C. It needs a prefix-sum array · D. `best` should be updated before `cur` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Greedy — Gas Station never resets the tank
+
+Pattern: **Greedy**. Bug themes for this pattern: running-sum resets, all-negative input, the wrong greedy choice.
+
+```java
+int canCompleteCircuit(int[] gas, int[] cost) {
+    int total = 0, tank = 0, start = 0;
+    for (int i = 0; i < gas.length; i++) {
+        total += gas[i] - cost[i];
+        tank += gas[i] - cost[i];
+        if (tank < 0) start = i + 1;
+    }
+    return total >= 0 ? start : -1;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `total` should reset too · B. When the tank goes negative, the start moves but the **tank keeps its old deficit**, so later stations still look like failures · C. It should return `start - 1` · D. It needs two passes | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Greedy — Jump Game II jumps as far as possible
+
+Pattern: **Greedy**. Bug themes for this pattern: running-sum resets, all-negative input, the wrong greedy choice.
+
+```java
+// Minimum number of jumps to reach the last index (it is always reachable).
+int jump(int[] nums) {
+    int i = 0, jumps = 0;
+    while (i < nums.length - 1) {
+        i += nums[i];          // greedy: always take the longest jump
+        jumps++;
+    }
+    return jumps;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `jumps` should start at 1 · B. The greedy choice is wrong: the longest jump from **here** can land somewhere with a short reach; you should pick, among the reachable cells, the one that reaches furthest next · C. It should loop backwards · D. It needs a `while (true)` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Greedy — Non-overlapping intervals sorted by start
+
+Pattern: **Greedy**. Bug themes for this pattern: running-sum resets, all-negative input, the wrong greedy choice.
+
+```java
+// Minimum number of intervals to remove so the rest don't overlap (touching ends are fine).
+int eraseOverlapIntervals(int[][] in) {
+    Arrays.sort(in, (a, b) -> Integer.compare(a[0], b[0]));
+    int removed = 0, end = Integer.MIN_VALUE;
+    for (int[] iv : in) {
+        if (iv[0] >= end) end = iv[1];
+        else removed++;
+    }
+    return removed;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. Touching intervals should be removed · B. The greedy keeps the interval that **starts** first, but it should keep the one that **ends** first, which leaves the most room for the rest · C. `end` should start at 0 · D. It should count kept intervals | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Intervals — Merge Intervals without sorting
+
+Pattern: **Intervals**. Bug themes for this pattern: not sorting, `<` vs `<=` for touching intervals, mutating the input.
+
+```java
+int[][] merge(int[][] intervals) {
+    List<int[]> out = new ArrayList<>();
+    for (int[] iv : intervals) {
+        if (!out.isEmpty() && iv[0] <= out.get(out.size() - 1)[1]) {
+            int[] last = out.get(out.size() - 1);
+            last[1] = Math.max(last[1], iv[1]);
+        } else {
+            out.add(new int[]{iv[0], iv[1]});
+        }
+    }
+    return out.toArray(new int[0][]);
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. It should use `<` for touching intervals · B. It assumes the input is sorted by start; it only ever compares with the **last** output interval, which is only safe on sorted input · C. `Math.max` should be `Math.min` · D. The output needs a `Set` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Intervals — Merge Intervals with < for touching
+
+Pattern: **Intervals**. Bug themes for this pattern: not sorting, `<` vs `<=` for touching intervals, mutating the input.
+
+```java
+// Intervals that touch (one ends where the next starts) must be merged.
+int[][] merge(int[][] intervals) {
+    int[][] a = intervals.clone();
+    Arrays.sort(a, (x, y) -> Integer.compare(x[0], y[0]));
+    List<int[]> out = new ArrayList<>();
+    for (int[] iv : a) {
+        if (!out.isEmpty() && iv[0] < out.get(out.size() - 1)[1]) {
+            int[] last = out.get(out.size() - 1);
+            last[1] = Math.max(last[1], iv[1]);
+        } else {
+            out.add(new int[]{iv[0], iv[1]});
+        }
+    }
+    return out.toArray(new int[0][]);
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The sort is wrong · B. `iv[0] < last[1]` treats intervals that touch (`[1, 4]` and `[4, 5]`) as separate, but the spec says they merge · C. `clone()` is a deep copy · D. `Math.max` is wrong | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Intervals — Merge Intervals that changes the caller's data
+
+Pattern: **Intervals**. Bug themes for this pattern: not sorting, `<` vs `<=` for touching intervals, mutating the input.
+
+```java
+int[][] merge(int[][] intervals) {
+    Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
+    List<int[]> out = new ArrayList<>();
+    for (int[] iv : intervals) {
+        if (!out.isEmpty() && iv[0] <= out.get(out.size() - 1)[1]) {
+            int[] last = out.get(out.size() - 1);
+            last[1] = Math.max(last[1], iv[1]);
+        } else {
+            out.add(iv);
+        }
+    }
+    return out.toArray(new int[0][]);
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The merged result is wrong · B. It sorts the caller's array in place **and** puts the caller's own `int[]` objects into the output, then changes them (`last[1] = …`), so the input is silently modified · C. It should use `LinkedList` · D. Nothing is wrong | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Intervals — Meeting Rooms II frees a room too late
+
+Pattern: **Intervals**. Bug themes for this pattern: not sorting, `<` vs `<=` for touching intervals, mutating the input.
+
+```java
+// Minimum rooms. A meeting ending at t frees its room for one starting at t.
+int minMeetingRooms(int[][] meetings) {
+    int[][] m = meetings.clone();
+    Arrays.sort(m, (a, b) -> Integer.compare(a[0], b[0]));
+    PriorityQueue<Integer> ends = new PriorityQueue<>();
+    for (int[] mt : m) {
+        if (!ends.isEmpty() && ends.peek() < mt[0]) ends.poll();
+        ends.offer(mt[1]);
+    }
+    return ends.size();
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. It should sort by end · B. A room whose meeting ends exactly when the next starts isn't reused (`<` instead of `<=`) · C. The heap should be a max-heap · D. It should return the number of polls | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Bit Manipulation — Counting set bits with >>
+
+Pattern: **Bit Manipulation**. Bug themes for this pattern: `>>` vs `>>>`, `&` precedence, `int` vs `long` masks.
+
+```java
+// Number of 1 bits in n, treating n as 32 unsigned bits.
+int hammingWeight(int n) {
+    int count = 0;
+    while (n != 0) {
+        count += n & 1;
+        n >>= 1;
+    }
+    return count;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `n & 1` should be `n \| 1` · B. `>>` is an **arithmetic** shift: for negative `n` it copies the sign bit in from the left, so `n` never reaches 0 · C. The loop should run while `n > 0` · D. `count` should be `long` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Bit Manipulation — Counting Bits with + and & precedence
+
+Pattern: **Bit Manipulation**. Bug themes for this pattern: `>>` vs `>>>`, `&` precedence, `int` vs `long` masks.
+
+```java
+// bits[i] = number of 1 bits in i, for 0 <= i <= n.
+int[] countBits(int n) {
+    int[] bits = new int[n + 1];
+    for (int i = 1; i <= n; i++) bits[i] = bits[i >> 1] + i & 1;
+    return bits;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. `i >> 1` should be `i >>> 1` · B. In Java, `+` binds tighter than `&`, so this computes `(bits[i >> 1] + i) & 1`, which is always 0 or 1 · C. The array is one too short · D. `bits[0]` must be set to 1 | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Bit Manipulation — Long bit count with an int mask
+
+Pattern: **Bit Manipulation**. Bug themes for this pattern: `>>` vs `>>>`, `&` precedence, `int` vs `long` masks.
+
+```java
+// Count the 1 bits in a long.
+int bitCountLong(long x) {
+    int count = 0;
+    for (int i = 0; i < 64; i++)
+        if ((x & (1 << i)) != 0) count++;
+    return count;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The loop should go to 63 · B. `1 << i` is an `int` shift: Java masks the distance to 5 bits (`1 << 32 == 1`), and `1 << 31` is negative, so it sign-extends to a long with bits 31–63 set · C. `!= 0` should be `> 0` · D. `count` overflows | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
+
+### Bit Manipulation — Midpoint with + and >> precedence
+
+Pattern: **Bit Manipulation**. Bug themes for this pattern: `>>` vs `>>>`, `&` precedence, `int` vs `long` masks.
+
+```java
+// Return the index of target in sorted nums, or -1.
+int search(int[] nums, int target) {
+    int lo = 0, hi = nums.length - 1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) >> 1;
+        if (nums[mid] == target) return mid;
+        if (nums[mid] < target) lo = mid + 1; else hi = mid - 1;
+    }
+    return -1;
+}
+```
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| B1 | What is the bug in this snippet? A. The loop should be `lo < hi` · B. `+` binds tighter than `>>`, so this is `(lo + (hi - lo)) >> 1` = `hi >> 1`, which ignores `lo` · C. `>>` should be `>>>` · D. `hi` should start at `nums.length` | Pattern snippets (not asked yet) | | ⬜ |
+| B2 | Give one test input that exposes the bug: what does this code return (or throw), and what should it return? | Pattern snippets (not asked yet) | | ⬜ |
+| B3 | Write the smallest fix, and explain why it works. | Pattern snippets (not asked yet) | | ⬜ |
 
 No formal chat questions were found on record for Day00, Day01 ArrayStack, Day02 RPN, or Day03 Next Greater (beyond the count-stack O(n) re-ask, which is listed under DSA).
 
@@ -1209,12 +3167,14 @@ Practice problems from the retired SQL track. The app shows each one inside its 
 
 ## Not yet answered (`⬜`), by track
 
-Counts only: **DSA 44** · **Buggy 12** · **Spring Boot 260** · **PostgreSQL 176**.
+Counts only: **DSA 253** · **Buggy 186** · **Spring Boot 260** · **PostgreSQL 176**.
 
 Highest-priority open items already on the daily backlog:
 
 - 🧩 Two Sum put question (Day 33 Q1); Score of Parentheses Q1–Q3; CarFleet follow-ups (the single-pair prompt is 🔶, the rest ⬜); Daily Temperatures, Generate Parentheses, Contains Duplicate, Valid Anagram, and Group Anagrams follow-ups; frequency-pack `int[26]` vs `HashMap`
 - 🐞 Day04 interview follow-ups and knowledge checks; Day05 Decode String checks; general buggy-method checks
+- 🧩 NeetCode patterns: 51 new problems across all 16 patterns (209 new `⬜` items)
+- 🐞 Pattern snippets: 58 planted-bug Java snippets, 3–4 per pattern (174 new `⬜` items)
 - 🐘 PostgreSQL syllabus Ch 1–32 (168 new `⬜` items, one topic per chapter, grouped Beginner → Backend integration)
 - 🌱 Labs Ch 4–41 (219 new `⬜` items, one topic per chapter, `I*` = interview task, `K*` = letters-only checks)
 - 🌱 Day 02 Q1 + Q3 and Day 03 Q1 + Q2 re-answers; B2 Q3, Q6 and the catch-all sentence (plus the rest of the B2 set); Ch 3 re-answer (Q1 parts 2–3, Q2, Q3, L1–L8, floor vs cap); Ch 2 extra practice Q1–Q3 and the Ch 2 knowledge checks

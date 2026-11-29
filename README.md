@@ -1,6 +1,6 @@
 # Drill Arena
 
-A spaced-repetition drill app for Java backend interviews: **DSA, buggy-code rounds, Spring Boot and PostgreSQL**. It's built from one Markdown file, `QUESTION-BANK.md` (522 questions), and every question has a model answer that **stays locked until you attempt it**.
+A spaced-repetition drill app for Java backend interviews: **DSA, buggy-code rounds, Spring Boot and PostgreSQL**. It's built from one Markdown file, `QUESTION-BANK.md` (905 questions), and every question has a model answer that **stays locked until you attempt it**.
 
 **Live:** https://prashantsury.github.io/drill-arena/ (once GitHub Pages is enabled, see [Deploy](#deploy))
 
@@ -13,7 +13,7 @@ A spaced-repetition drill app for Java backend interviews: **DSA, buggy-code rou
 
 The drill order is wrong → due → partial → unanswered → right. **Today's 10** takes the top ten.
 
-The home page **Coverage** section shows one card per track with a progress ring and chips for its groups: DSA and Buggy by pattern then problem, Spring Boot by lab chapter / course practice / bank project, and PostgreSQL by level (Beginner, Intermediate, Advanced, Backend integration) then chapter (a 32-chapter syllabus). Tap a chip to drill down with breadcrumbs to the questions, each with a lock while its answer is still gated.
+The home page **Coverage** section shows one card per track with a progress ring and chips for its groups: DSA by the 16 NeetCode patterns (Arrays & Hashing → Bit Manipulation) then problem, Buggy by the same patterns (after a short *Method* group) then code snippet, Spring Boot by lab chapter / course practice / bank project, and PostgreSQL by level (Beginner, Intermediate, Advanced, Backend integration) then chapter (a 32-chapter syllabus). Tap a chip to drill down with breadcrumbs to the questions, each with a lock while its answer is still gated.
 
 Progress is stored in your browser's `localStorage`. You can export or import it as JSON, or download an updated `QUESTION-BANK.md` with your ratings applied and the summary counts recalculated.
 
@@ -47,6 +47,8 @@ Node 20+.
 2. Paste the row under the right `###` topic in `QUESTION-BANK.md`, and add 1 to that track's row in `## Summary`.
 3. Paste the answer stub into `questions/answers/<track>.md` and write the answer.
 4. `npm test`, then commit and push.
+
+**Code snippets.** A fenced code block placed under a `###` topic heading (before its table) is shown above every question in that topic. The Buggy track uses this: each topic is one Java snippet with a planted bug, and its questions ask you to find the bug, name an input that exposes it, and fix it. An unclosed fence fails the build.
 
 ## Deploy
 
