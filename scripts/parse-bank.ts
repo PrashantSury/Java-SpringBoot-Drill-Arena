@@ -7,6 +7,7 @@ import {
   normalizeTrack,
   splitTableRow,
 } from '../src/shared/bankFormat';
+import { assignCoverage, CoverageConfig, CoverageRef } from '../src/utils/coverage';
 
 export { normalizeTrack, splitTableRow };
 
@@ -27,6 +28,7 @@ export interface ParsedQuestion {
   options: { label: string; text: string }[] | null;
   answer?: string;
   explanation?: string;
+  coverage?: CoverageRef;
 }
 
 export interface TrackSummary {
@@ -179,7 +181,7 @@ export function parseQuestionBank(
   markdown: string,
   conceptConfig: Record<string, string[]>,
   sidecarAnswers: SidecarMap = {},
-  options: { strictSidecar?: boolean } = {}
+  options: { strictSidecar?: boolean; coverage?: CoverageConfig } = {}
 ): {
   questions: ParsedQuestion[];
   countsByTrack: Record<string, TrackSummary>;
@@ -314,7 +316,8 @@ export function parseQuestionBank(
     }
   }
 
-  return { questions, countsByTrack };
+  const covered = options.coverage ? assignCoverage(questions, options.coverage) : questions;
+  return { questions: covered, countsByTrack };
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
@@ -322,9 +325,10 @@ if (isMain) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const md = fs.readFileSync(path.join(root, 'QUESTION-BANK.md'), 'utf-8');
   const concepts = JSON.parse(fs.readFileSync(path.join(root, 'config/concepts.json'), 'utf-8'));
+  const coverage = JSON.parse(fs.readFileSync(path.join(root, 'config/coverage.json'), 'utf-8')) as CoverageConfig;
   const sidecar = parseSidecarAnswers(path.join(root, 'questions/answers'));
 
-  const { questions, countsByTrack } = parseQuestionBank(md, concepts, sidecar);
+  const { questions, countsByTrack } = parseQuestionBank(md, concepts, sidecar, { coverage });
 
   const outDir = path.join(root, 'src/data');
   fs.mkdirSync(outDir, { recursive: true });

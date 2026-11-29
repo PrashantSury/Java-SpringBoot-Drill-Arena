@@ -1,0 +1,237 @@
+{
+  "trackOrder": [
+    "DSA",
+    "Buggy",
+    "Spring Boot",
+    "SQL"
+  ],
+  "trackLabels": {
+    "DSA": "DSA",
+    "Buggy": "Buggy",
+    "Spring Boot": "Spring Boot",
+    "SQL": "PostgreSQL"
+  },
+  "trackEmoji": {
+    "DSA": "🧩",
+    "Buggy": "🐞",
+    "Spring Boot": "🌱",
+    "SQL": "🐘"
+  },
+  "topicOnlyTracks": [
+    "SQL"
+  ],
+  "groupOrder": {
+    "DSA": [
+      "Arrays & Hashing",
+      "Stack"
+    ],
+    "Buggy": [
+      "Method",
+      "Monotonic stack",
+      "Stack",
+      "Frequency counting"
+    ],
+    "Spring Boot": [
+      "Lab Chapters",
+      "Course Practice",
+      "Bank Project"
+    ],
+    "SQL": [
+      "Joins, aggregation & NULLs",
+      "Top-N per group & ties",
+      "Anti-joins (NOT EXISTS / NOT IN)"
+    ]
+  },
+  "rules": [
+    {
+      "track": "DSA",
+      "group": "Arrays & Hashing",
+      "leaf": "Contains Duplicate",
+      "topics": [
+        "Arrays & Hashing — Contains Duplicate"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Arrays & Hashing",
+      "leaf": "Valid Anagram",
+      "topics": [
+        "Arrays & Hashing — Valid Anagram"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Arrays & Hashing",
+      "leaf": "Two Sum",
+      "topics": [
+        "Arrays & Hashing — Two Sum"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Arrays & Hashing",
+      "leaf": "Group Anagrams",
+      "topics": [
+        "Arrays & Hashing — Group Anagrams"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Arrays & Hashing",
+      "leaf": "Frequency counting pack",
+      "topics": [
+        "Arrays & Hashing — frequency counting pack"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Stack",
+      "leaf": "Car Fleet",
+      "topics": [
+        "Stack — CarFleet"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Stack",
+      "leaf": "Daily Temperatures",
+      "topics": [
+        "Stack — Daily Temperatures"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Stack",
+      "leaf": "Generate Parentheses",
+      "topics": [
+        "Stack — Generate Parentheses"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Stack",
+      "leaf": "Score of Parentheses",
+      "topics": [
+        "Stack — Score of Parentheses"
+      ]
+    },
+    {
+      "track": "DSA",
+      "group": "Stack",
+      "leaf": "Remove K Adjacent Duplicates",
+      "topics": [
+        "Stack — Remove K Adjacent Duplicates (count-stack O(n))"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Method",
+      "leaf": "General method checks",
+      "topics": [
+        "Method (general, first asked Day 09)",
+        "Method (general)"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Monotonic stack",
+      "leaf": "Day04 Largest Rectangle",
+      "topics": [
+        "Day04 Largest Rectangle"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Stack",
+      "leaf": "Day05 Decode String",
+      "topics": [
+        "Day05 Decode String"
+      ]
+    },
+    {
+      "track": "Buggy",
+      "group": "Frequency counting",
+      "leaf": "Day06 First Unique Code",
+      "topics": [
+        "Day06 First Unique Code"
+      ]
+    },
+    {
+      "track": "Spring Boot",
+      "group": "Lab Chapters",
+      "topicPrefix": "Labs Chapter ",
+      "leafFromTopic": {
+        "stripPrefix": "Labs "
+      }
+    },
+    {
+      "track": "Spring Boot",
+      "group": "Course Practice",
+      "leaf": "Day 02 — HTTP mapping",
+      "topics": [
+        "Course-practice — Day 02 (HTTP mapping)"
+      ]
+    },
+    {
+      "track": "Spring Boot",
+      "group": "Course Practice",
+      "leaf": "Day 03 — HTTP semantics",
+      "topics": [
+        "Course-practice — Day 03 (HTTP semantics)"
+      ]
+    },
+    {
+      "track": "Spring Boot",
+      "group": "Course Practice",
+      "leaf": "Day 04 — Request flow, DTOs, errors",
+      "topics": [
+        "Course-practice — Day 04 (request flow, DTOs, errors)"
+      ]
+    },
+    {
+      "track": "Spring Boot",
+      "group": "Course Practice",
+      "leaf": "Part B2 — Catch-all",
+      "topics": [
+        "Course-practice — Part B2 / catch-all"
+      ]
+    },
+    {
+      "track": "Spring Boot",
+      "group": "Bank Project",
+      "leaf": "Task 1.1 — Auth tables",
+      "topics": [
+        "Banking app — Task 1.1 auth tables"
+      ]
+    },
+    {
+      "track": "SQL",
+      "group": "Joins, aggregation & NULLs",
+      "leaf": "Joins, aggregation & NULLs",
+      "ids": [
+        "01.Q1",
+        "02.Q1",
+        "03.Q2",
+        "04.Q1"
+      ]
+    },
+    {
+      "track": "SQL",
+      "group": "Top-N per group & ties",
+      "leaf": "Top-N per group & ties",
+      "ids": [
+        "01.Q2",
+        "02.Q2",
+        "03.Q1"
+      ]
+    },
+    {
+      "track": "SQL",
+      "group": "Anti-joins (NOT EXISTS / NOT IN)",
+      "leaf": "Anti-joins (NOT EXISTS / NOT IN)",
+      "ids": [
+        "04.Q2"
+      ]
+    }
+  ]
+}

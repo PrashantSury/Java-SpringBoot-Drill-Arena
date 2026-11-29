@@ -1,5 +1,11 @@
 export type QuestionStatus = 'right' | 'partial' | 'wrong' | 'unanswered';
 
+export interface CoverageRef {
+  trackLabel: string;
+  group: string;
+  leaf: string;
+}
+
 export interface Question {
   key: string;
   track: string;
@@ -15,4 +21,5 @@ export interface Question {
   options: { label: string; text: string }[] | null;
   answer?: string;
   explanation?: string;
+  coverage?: CoverageRef;
 }

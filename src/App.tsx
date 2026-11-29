@@ -16,10 +16,12 @@ import {
 import questionsData from './data/questions.json';
 import rawBankMd from '../QUESTION-BANK.md?raw';
 import { Question } from './types';
+import { trackDisplayName } from './components/ui';
 import { LocalProgressStorage, exportUpdatedMarkdown } from './storage/LocalProgressStorage';
 import { EMPTY_STATE, Rating, UserProgressState } from './storage/ProgressStorage';
 import { buildPriorityQueue, isDueForReview } from './utils/queue';
 import { Dashboard } from './components/Dashboard';
+import { CoverageDrillFilter } from './components/CoverageTree';
 import { DrillView } from './components/DrillView';
 import { TopicMap } from './components/TopicMap';
 import { QuestionDetail } from './components/QuestionDetail';
@@ -60,6 +62,8 @@ export default function App() {
   const [trackFilter, setTrackFilter] = useState('');
   const [topicFilter, setTopicFilter] = useState('');
   const [conceptFilter, setConceptFilter] = useState('');
+  const [coverageGroup, setCoverageGroup] = useState('');
+  const [coverageLeaf, setCoverageLeaf] = useState('');
   const [todaysTen, setTodaysTen] = useState(false);
   const [sessionNonce, setSessionNonce] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -103,17 +107,21 @@ export default function App() {
       if (trackFilter && q.track !== trackFilter) return false;
       if (topicFilter && q.topic !== topicFilter) return false;
       if (conceptFilter && !q.concepts.includes(conceptFilter)) return false;
+      if (coverageGroup && q.coverage?.group !== coverageGroup) return false;
+      if (coverageLeaf && q.coverage?.leaf !== coverageLeaf) return false;
       return true;
     });
     return todaysTen ? base.slice(0, 10) : base;
-  }, [state.records, trackFilter, topicFilter, conceptFilter, todaysTen]);
+  }, [state.records, trackFilter, topicFilter, conceptFilter, coverageGroup, coverageLeaf, todaysTen]);
 
-  const sessionKey = `${trackFilter}|${topicFilter}|${conceptFilter}|${todaysTen}|${sessionNonce}`;
+  const sessionKey = `${trackFilter}|${topicFilter}|${conceptFilter}|${coverageGroup}|${coverageLeaf}|${todaysTen}|${sessionNonce}`;
 
-  const startDrill = (f?: { track?: string; topic?: string; concept?: string; todaysTen?: boolean }) => {
+  const startDrill = (f?: CoverageDrillFilter) => {
     setTrackFilter(f?.track ?? '');
     setTopicFilter(f?.topic ?? '');
     setConceptFilter(f?.concept ?? '');
+    setCoverageGroup(f?.coverageGroup ?? '');
+    setCoverageLeaf(f?.coverageLeaf ?? '');
     setTodaysTen(Boolean(f?.todaysTen));
     setSessionNonce((n) => n + 1);
     setSelectedKey(null);
@@ -300,7 +308,7 @@ export default function App() {
                   <option value="">All tracks</option>
                   {tracks.map((t) => (
                     <option key={t} value={t}>
-                      {t}
+                      {trackDisplayName(t)}
                     </option>
                   ))}
                 </select>

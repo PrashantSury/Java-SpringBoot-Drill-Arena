@@ -1,6 +1,6 @@
 # Drill Arena
 
-A spaced-repetition drill app for Java backend interviews: **DSA, buggy-code rounds, Spring Boot and SQL**. It's built from one Markdown file, `QUESTION-BANK.md` (354 questions), and every question has a model answer that **stays locked until you attempt it**.
+A spaced-repetition drill app for Java backend interviews: **DSA, buggy-code rounds, Spring Boot and PostgreSQL**. It's built from one Markdown file, `QUESTION-BANK.md` (354 questions), and every question has a model answer that **stays locked until you attempt it**.
 
 **Live:** https://prashantsury.github.io/drill-arena/ (once GitHub Pages is enabled, see [Deploy](#deploy))
 
@@ -12,6 +12,8 @@ A spaced-repetition drill app for Java backend interviews: **DSA, buggy-code rou
 4. **Try again** hides the answer again so you can re-answer from memory.
 
 The drill order is wrong → due → partial → unanswered → right. **Today's 10** takes the top ten.
+
+The home page **Coverage** section is a collapsible map: DSA and Buggy by pattern then problem, Spring Boot by lab chapter / course practice / bank project, and PostgreSQL by topic. Each row shows answered/total, a status mix, and a lock on questions whose answer is still gated.
 
 Progress is stored in your browser's `localStorage`. You can export or import it as JSON, or download an updated `QUESTION-BANK.md` with your ratings applied and the summary counts recalculated.
 
@@ -34,6 +36,7 @@ Node 20+.
 | `QUESTION-BANK.md` | Questions, grouped by `## Track` and `### Topic`, one table row per question |
 | `questions/answers/*.md` | Model answers, one `## Track\|Topic\|ID` block each ([format](questions/answers/README.md)) |
 | `config/concepts.json` | Keywords that tag questions with cross-track concepts |
+| `config/coverage.json` | Hierarchical coverage map (track → pattern/group → problem/topic). The build fails if any question is left out or a group is empty |
 | `scripts/parse-bank.ts` | Validates the bank and the answers, then writes `src/data/questions.json` (generated, not committed) |
 | `src/utils/gating.ts` | The rule that decides when an answer can be shown |
 | `src/storage/` | `LocalProgressStorage` (browser) and `ApiProgressStorage` (future Spring Boot backend) |
