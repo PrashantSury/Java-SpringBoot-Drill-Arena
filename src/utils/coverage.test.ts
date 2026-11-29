@@ -30,7 +30,7 @@ describe('coverage mapping', () => {
   const tree = buildCoverageTree(questions, coverage);
 
   it('places every question in exactly one leaf and leaves no group empty', () => {
-    expect(questions).toHaveLength(354);
+    expect(questions).toHaveLength(522);
     const keys = questions.map((q) => q.key);
     expect(new Set(keys).size).toBe(keys.length);
 
@@ -68,12 +68,21 @@ describe('coverage mapping', () => {
       'Course Practice',
       'Bank Project',
     ]);
-    expect(byTrack.SQL.topicOnly).toBe(true);
+    expect(byTrack.SQL.topicOnly).toBe(false);
+    expect(byTrack.SQL.label).toBe('PostgreSQL');
     expect(byTrack.SQL.groups.map((g) => g.label)).toEqual([
-      'Joins, aggregation & NULLs',
-      'Top-N per group & ties',
-      'Anti-joins (NOT EXISTS / NOT IN)',
+      'Beginner',
+      'Intermediate',
+      'Advanced',
+      'Backend integration',
     ]);
+    // Chapters stay in syllabus order (1..32), even though the 8 older practice problems come first in the bank.
+    const pgLeaves = byTrack.SQL.groups.flatMap((g) => g.leaves.map((l) => l.label));
+    expect(pgLeaves).toHaveLength(32);
+    expect(pgLeaves.map((l) => Number(l.match(/^PG Ch (\d+) — /)?.[1]))).toEqual(
+      Array.from({ length: 32 }, (_, i) => i + 1)
+    );
+    expect(byTrack.SQL.groups.map((g) => g.leaves.length)).toEqual([7, 8, 12, 5]);
 
     const count = (track: string, group?: string, leaf?: string) =>
       questions.filter(
@@ -106,10 +115,20 @@ describe('coverage mapping', () => {
     expect(byTrack['Spring Boot'].groups[0].leaves[0].label).toBe('Chapter 1 — Maven / pom');
     expect(byTrack['Spring Boot'].groups[0].leaves[9].label).toMatch(/^Chapter 10/);
 
-    expect(count('SQL')).toBe(8);
-    expect(count('SQL', 'Joins, aggregation & NULLs')).toBe(4);
-    expect(count('SQL', 'Top-N per group & ties')).toBe(3);
-    expect(count('SQL', 'Anti-joins (NOT EXISTS / NOT IN)')).toBe(1);
+    expect(count('SQL')).toBe(176);
+    expect(count('SQL', 'Beginner')).toBe(39);
+    expect(count('SQL', 'Intermediate')).toBe(46);
+    expect(count('SQL', 'Advanced')).toBe(66);
+    expect(count('SQL', 'Backend integration')).toBe(25);
+    // The retired track's 8 practice problems keep their keys and sit inside the matching chapters.
+    const leafOf = (id: string) => questions.find((q) => q.key === `SQL|General|${id}`)!.coverage!.leaf;
+    expect(leafOf('04.Q1')).toBe('PG Ch 7 — NULL handling');
+    expect(leafOf('02.Q1')).toBe('PG Ch 8 — Joins');
+    expect(leafOf('01.Q1')).toBe('PG Ch 9 — Aggregation');
+    expect(leafOf('04.Q2')).toBe('PG Ch 10 — Subqueries & EXISTS');
+    expect(leafOf('03.Q2')).toBe('PG Ch 12 — CASE & conditional aggregation');
+    expect(['01.Q2', '02.Q2', '03.Q1'].map(leafOf)).toEqual(Array(3).fill('PG Ch 16 — Window functions'));
+    expect(count('SQL', 'Advanced', 'PG Ch 16 — Window functions')).toBe(8);
   });
 
   it('fails the build when a question is unmapped or a group is empty', () => {

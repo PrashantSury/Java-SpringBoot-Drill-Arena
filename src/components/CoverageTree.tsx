@@ -352,7 +352,7 @@ export const CoverageTree: React.FC<Props> = ({ questions, records, onSelectQues
       <SectionHeader
         eyebrow="Coverage"
         title="Your question map"
-        description="DSA and Buggy: pattern → problem → questions. Spring Boot: lab chapters, course practice, or the bank project. PostgreSQL: by topic. Tap a chip to drill down. Answers stay locked until you attempt the question."
+        description="DSA and Buggy: pattern → problem → questions. Spring Boot: lab chapters, course practice, or the bank project. PostgreSQL: level → chapter. Tap a chip to drill down. Answers stay locked until you attempt the question."
       />
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">

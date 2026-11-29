@@ -1,6 +1,6 @@
 # Model answers (sidecar files)
 
-One file per track: `dsa.md`, `buggy.md`, `spring-boot.md`, `sql.md`. Every question in `QUESTION-BANK.md` has an entry here (354/354).
+One file per track: `dsa.md`, `buggy.md`, `spring-boot.md`, `sql.md`. Every question in `QUESTION-BANK.md` has an entry here (522/522).
 
 **The app keeps each answer hidden until you submit your own attempt on that question.** After that, it's shown on that question (in the drill and on the question page) every time you open it.
 

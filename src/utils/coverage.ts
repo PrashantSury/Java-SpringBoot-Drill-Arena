@@ -23,6 +23,8 @@ export interface CoverageConfig {
   trackLabels: Record<string, string>;
   trackEmoji: Record<string, string>;
   topicOnlyTracks?: string[];
+  /** Optional explicit leaf order per track (e.g. chapter order); unlisted leaves keep first-seen order after these. */
+  leafOrder?: Record<string, string[]>;
   groupOrder: Record<string, string[]>;
   rules: CoverageRule[];
 }
@@ -213,6 +215,15 @@ export function buildCoverageTree(questions: Question[], config: CoverageConfig)
           byLeaf.set(leaf, []);
         }
         byLeaf.get(leaf)!.push(q);
+      }
+      const explicit = config.leafOrder?.[track];
+      if (explicit?.length) {
+        const rank = (leaf: string) => {
+          const i = explicit.indexOf(leaf);
+          return i === -1 ? explicit.length : i;
+        };
+        // Array.prototype.sort is stable, so unlisted leaves keep their first-seen order.
+        leafOrder.sort((a, b) => rank(a) - rank(b));
       }
       const leaves: CoverageLeafNode[] = leafOrder.map((leaf) => ({
           id: `${track}|${group}|${leaf}`,

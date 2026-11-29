@@ -2,7 +2,7 @@
 
 Questions asked in chat or assigned as “answer in chat / letters only”, through **Day 36** (graded **27 Nov 2026, IST**).
 
-Sources: `PrashantSury/java-switch-journey` `main`, and `PrashantSury/spring-boot-labs` `my-solutions` **Ch 1–3 + L1–L8** only. Labs **Ch 4–41** interview questions and letters-only checks (from each chapter's `TASKS.md` / `interview-answer.md`) are included as `⬜` **not asked yet**, one topic per chapter; items that repeat a question already in this bank are left out. Banking-app Tasks **1.2–1.8** have not been asked yet, so they are out.
+Sources: `PrashantSury/java-switch-journey` `main`, and `PrashantSury/spring-boot-labs` `my-solutions` **Ch 1–3 + L1–L8** only. Labs **Ch 4–41** interview questions and letters-only checks (from each chapter's `TASKS.md` / `interview-answer.md`) are included as `⬜` **not asked yet**, one topic per chapter; items that repeat a question already in this bank are left out. Banking-app Tasks **1.2–1.8** have not been asked yet, so they are out. The **🐘 PostgreSQL** syllabus (Ch 1–32, beginner → backend integration) was added on **29 Nov 2026** as `⬜` **not asked yet**, one topic per chapter.
 
 Carry-over questions are listed once, at the day they were first asked. Later repeats are noted, not counted again. **No answers in this file.**
 
@@ -17,10 +17,10 @@ Carry-over questions are listed once, at the day they were first asked. Later re
 | 🧩 DSA | 5 | 1 | 0 | 44 | **50** |
 | 🐞 Buggy | 3 | 2 | 0 | 12 | **17** |
 | 🌱 Spring Boot | 13 | 5 | 1 | 260 | **279** |
-| Other (SQL, retired) | 0 | 0 | 0 | 8 | **8** |
-| **All** | **21** | **8** | **1** | **324** | **354** |
+| 🐘 PostgreSQL | 0 | 0 | 0 | 176 | **176** |
+| **All** | **21** | **8** | **1** | **492** | **522** |
 
-Not yet answered (`⬜`) by track: **DSA 44** · **Buggy 12** · **Spring Boot 260** · **SQL 8**.
+Not yet answered (`⬜`) by track: **DSA 44** · **Buggy 12** · **Spring Boot 260** · **PostgreSQL 176**.
 
 ---
 
@@ -792,9 +792,407 @@ Day 33 numbered these Q8–Q11. From Day 34 they were Q4–Q7. Graded **27 Nov**
 
 ---
 
-## Other (SQL, retired)
+## 🐘 PostgreSQL
 
-The SQL track was retired **31 Oct 2026**. Learn lessons 01–02 were completed as exercises (5/5 each). Formal questions in `archive/sql/day01-test.sql`–`day04.sql` had no answers file when the track stopped (`sql/day03-answers.md` was still missing; logs said “5 SQL unanswered”). All of the questions below stay `⬜`.
+A 32-chapter path from beginner to advanced, plus backend integration with Spring Boot (written **29 Nov 2026**, not asked yet). Levels: **Beginner** Ch 1–7 · **Intermediate** Ch 8–15 · **Advanced** Ch 16–27 · **Backend integration** Ch 28–32. Topics that the Spring labs already cover (N+1 basics, `@Version`, self-invocation, adding V3 vs editing V2) are asked from a different angle here.
+
+The last table (`General`) holds the 8 practice problems from the old SQL track (retired 31 Oct 2026; `archive/sql/day01-test.sql`–`day04.sql`, never graded, so all `⬜`). Their keys are unchanged; the app files them under the matching chapters (01.Q1 → Ch 9, 02.Q1 → Ch 8, 03.Q2 → Ch 12, 04.Q1 → Ch 7, 01.Q2 → Ch 16, 02.Q2 → Ch 16, 03.Q1 → Ch 16, 04.Q2 → Ch 10).
+
+### PG Ch 1 — Setup & tools
+
+Level: **Beginner**. PostgreSQL syllabus chapter 1 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What is the difference between a PostgreSQL cluster, a database and a schema, and what is the `public` schema? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | In `psql`, which meta-command lists the tables you can see? A. `\l` · B. `\dt` · C. `\du` · D. `\c` | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | What is a role in PostgreSQL, and how are a "user" and a "group" both just roles? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | What goes wrong if your Spring Boot app connects to production as the `postgres` superuser, and what should it use instead? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Which file decides which hosts and users may connect and with which authentication method, and what must you do after editing it? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 2 — Data types
+
+Level: **Beginner**. PostgreSQL syllabus chapter 2 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | For account balances, why use `numeric(19,2)` and not `double precision` (or the `money` type)? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | Which is true about `timestamp` and `timestamptz`? A. `timestamptz` stores the client's time zone next to each value · B. `timestamptz` stores an absolute instant (UTC internally) and shows it in the session's `TimeZone` · C. `timestamp` converts input to UTC · D. They are identical | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | What does `SELECT 7 / 2, 7 / 2.0, 7::numeric / 2;` return? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | In PostgreSQL, what is the real difference between `varchar(n)`, `text` and `char(n)`? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | What does `SELECT DATE '2026-03-31' + INTERVAL '1 month';` return, and what is the type of the result? | PG syllabus (not asked yet) | | ⬜ |
+| Q6 | `bigint` identity or `uuid` as a primary key: give one advantage of each, and the catch with random UUIDs. | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 3 — Creating tables
+
+Level: **Beginner**. PostgreSQL syllabus chapter 3 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Why prefer `GENERATED ALWAYS AS IDENTITY` over `serial` for a new table? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | Table `t (id int GENERATED ALWAYS AS IDENTITY, name text)`. What does `INSERT INTO t (id, name) VALUES (5, 'x');` do? A. Inserts id 5 · B. Fails unless you add `OVERRIDING SYSTEM VALUE` · C. Ignores 5 and uses the next sequence value · D. Inserts 5 and moves the sequence to 6 | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | On a 50-million-row table, is `ALTER TABLE accounts ADD COLUMN status text NOT NULL DEFAULT 'ACTIVE';` fast or slow in PostgreSQL 11+? When would it be slow? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | `DROP TABLE customers;` fails with "cannot drop table customers because other objects depend on it". Why, and what does `DROP TABLE customers CASCADE` actually remove? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Why do many schemas use a surrogate primary key (`id bigint`) *and* a `UNIQUE` constraint on the natural key, such as `account_number`? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 4 — Constraints
+
+Level: **Beginner**. PostgreSQL syllabus chapter 4 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Name the five main constraint types in PostgreSQL and what each one guarantees. | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | Table `users (email text UNIQUE)`. You insert two rows whose `email` is NULL. What happens? A. The second insert fails · B. Both succeed, because NULLs are not equal to each other · C. Both succeed only if the column is `NOT NULL` · D. PostgreSQL forbids NULL in a UNIQUE column | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | Explain `ON DELETE CASCADE`, `SET NULL`, `RESTRICT` and `NO ACTION`. Which would you use from `accounts` to `transactions` in a bank, and why? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | `orders.customer_id` references `customers(id)` but has no index. Deleting one customer takes seconds and blocks other work. Why? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Two withdrawals run at the same moment on an account with balance 100, each taking 80. With `CHECK (balance >= 0)` and `UPDATE accounts SET balance = balance - 80 WHERE id = 1`, what happens? | PG syllabus (not asked yet) | | ⬜ |
+| Q6 | How do you add a foreign key to a huge existing table without blocking writes for the whole validation? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 5 — CRUD & RETURNING
+
+Level: **Beginner**. PostgreSQL syllabus chapter 5 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What does `RETURNING` do, and why is it handy from Java? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | `accounts (id, balance)` has rows (1, 100) and (2, 50). What does `UPDATE accounts SET balance = balance - 30 WHERE balance >= 60 RETURNING id, balance;` return? | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | In `psql` you run `UPDATE accounts SET status = 'CLOSED';` and forget the `WHERE`. What happens? A. `psql` asks you to confirm · B. Every row is updated and committed at once (autocommit) · C. PostgreSQL rejects an `UPDATE` without `WHERE` · D. Only the first row changes | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | `DELETE FROM audit_log;` vs `TRUNCATE audit_log;`: give three differences. | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | You need to load 100,000 rows. Rank these from slowest to fastest and say why: 100,000 single `INSERT`s in autocommit; one transaction of batched multi-row `INSERT`s; `COPY`. | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 6 — Filtering & sorting
+
+Level: **Beginner**. PostgreSQL syllabus chapter 6 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What do `LIKE`, `ILIKE`, `%` and `_` do? Does `name LIKE 'a%'` match `Asha`? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | Which rows does `WHERE status = 'ACTIVE' OR status = 'FROZEN' AND balance > 1000` return? A. ACTIVE or FROZEN accounts with balance over 1000 · B. All ACTIVE accounts, plus FROZEN ones with balance over 1000 · C. An error · D. No rows | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | What goes wrong with `WHERE created_at BETWEEN '2026-10-01' AND '2026-10-31'` on a `timestamptz` column, and what is the fix? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | A query has `LIMIT 10` but no `ORDER BY`. What order do you get? And where do NULLs go in `ORDER BY balance DESC`? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Why does `ORDER BY created_at DESC LIMIT 20 OFFSET 100000` get slow, and what is keyset pagination? | PG syllabus (not asked yet) | | ⬜ |
+| Q6 | "Top 3 balances" with `ORDER BY balance DESC LIMIT 3`, and the 3rd and 4th accounts tie. What do you get, and how do you include all tied rows? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 7 — NULL handling
+
+Level: **Beginner**. PostgreSQL syllabus chapter 7 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What does `NULL = NULL` evaluate to, and which rows does a `WHERE` clause keep? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | Table `t(x)` has rows 1, NULL, 3. What does `SELECT COUNT(*), COUNT(x), SUM(x), AVG(x) FROM t;` return? | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | With rows x = 1, NULL, 3, what does `SELECT x FROM t WHERE x <> 1;` return? A. NULL and 3 · B. Only 3 · C. All three rows · D. An error | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | What do `COALESCE` and `NULLIF` do? Write a safe "average amount per order" for a total and a count that may be 0. | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | `first_name` is 'Asha' and `middle_name` is NULL. What do `first_name \|\| ' ' \|\| middle_name` and `concat_ws(' ', first_name, middle_name)` return? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 8 — Joins
+
+Level: **Intermediate**. PostgreSQL syllabus chapter 8 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | In one sentence each: what do `INNER JOIN`, `LEFT JOIN`, `RIGHT JOIN` and `FULL JOIN` return? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | `customers`: (1, Asha), (2, Ravi), (3, Meera). `orders (id, customer_id)`: (10, 1), (11, 1), (12, 3). What does `SELECT c.name, o.id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id ORDER BY c.id, o.id;` return? | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | You write `customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.status = 'PAID'`. What happens? A. All customers are kept · B. It silently behaves like an inner join and drops customers without a paid order · C. A syntax error · D. Customers are duplicated | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | `employees (id, name, manager_id)`. Write a query that lists each employee with their manager's name, including the CEO, who has no manager. | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | `branches` has 3 rows and `months` has 12. How many rows does `branches CROSS JOIN months` return, what is it useful for, and how do you create one by accident? | PG syllabus (not asked yet) | | ⬜ |
+| Q6 | An order has 3 items. `SELECT o.id, SUM(o.amount) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.id` shows 3× the real amount. Why, and how do you fix it? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 9 — Aggregation
+
+Level: **Intermediate**. PostgreSQL syllabus chapter 9 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What is the difference between `WHERE` and `HAVING`? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | `orders (customer_id, amount)`: (1, 100), (1, 50), (2, 30), (3, NULL). What does `SELECT customer_id, SUM(amount) FROM orders GROUP BY customer_id HAVING SUM(amount) > 40 ORDER BY 1;` return? | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | In PostgreSQL, what does `SELECT dept_id, name, MAX(salary) FROM employees GROUP BY dept_id;` do? A. Returns the name of the top earner in each department · B. Raises an error: `name` must appear in `GROUP BY` or be used in an aggregate · C. Returns a random name per department · D. Works only on PostgreSQL 16+ | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | When do `COUNT(*)`, `COUNT(col)` and `COUNT(DISTINCT col)` give different numbers? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | How do you get one row per customer with all their account numbers in a single comma-separated, sorted string? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 10 — Subqueries & EXISTS
+
+Level: **Intermediate**. PostgreSQL syllabus chapter 10 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What is the difference between a scalar subquery, an `IN` subquery and a correlated `EXISTS` subquery? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | `SELECT id FROM customers WHERE id NOT IN (SELECT customer_id FROM orders);` and one order has `customer_id` NULL. What do you get? A. Customers with no orders · B. No rows at all · C. An error · D. Every customer | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | Write "customers who have never placed an order" with `NOT EXISTS`, and say why it's the safe default for anti-joins. | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | A query uses `WHERE balance > (SELECT balance FROM accounts WHERE owner = 'Asha')` and suddenly fails with "more than one row returned by a subquery used as an expression". Why, and what are your options? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Does `EXISTS (SELECT * ...)` read more data than `EXISTS (SELECT 1 ...)`? And are `IN (subquery)` and `EXISTS` usually different in speed in PostgreSQL? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 11 — Set operations
+
+Level: **Intermediate**. PostgreSQL syllabus chapter 11 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What is the difference between `UNION` and `UNION ALL`, and which should be your default? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | `a(x)` has 1, 2, 2, 3 and `b(x)` has 2, 4. What do `a UNION b`, `a UNION ALL b`, `a EXCEPT b` and `a INTERSECT b` return (each as `SELECT x FROM ...`)? | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | How does PostgreSQL match columns in `SELECT ... UNION SELECT ...`? A. By column name · B. By position; the number of columns must match and the types must be compatible · C. Any number of columns is allowed · D. Only text columns can be combined | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | `a` has 2, 2, 5 and `b` has 2. What do `a EXCEPT b` and `a EXCEPT ALL b` return? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | You want the 5 newest rows from `deposits` and the 5 newest from `withdrawals` in one result. Why does `SELECT ... FROM deposits ORDER BY created_at DESC LIMIT 5 UNION ALL SELECT ... FROM withdrawals ...` not do it, and how do you write it? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 12 — CASE & conditional aggregation
+
+Level: **Intermediate**. PostgreSQL syllabus chapter 12 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | How does a `CASE` expression pick its result, and what does it return when nothing matches and there is no `ELSE`? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | What does `CASE WHEN score >= 50 THEN 'PASS' WHEN score >= 80 THEN 'DISTINCTION' END` return for a score of 90? A. DISTINCTION · B. PASS · C. NULL · D. An error | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | `tx (type, amount)`: ('CREDIT', 100), ('DEBIT', 30), ('CREDIT', NULL), ('DEBIT', 20). What does `SELECT SUM(amount) FILTER (WHERE type = 'CREDIT'), SUM(amount) FILTER (WHERE type = 'DEBIT'), COUNT(*) FILTER (WHERE type = 'CREDIT') FROM tx;` return? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | Write one query that shows, per branch, how many accounts are ACTIVE, FROZEN and CLOSED as three columns (a pivot). | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | How do you sort tickets so that `URGENT` comes first, then `HIGH`, then everything else, newest first within each? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 13 — String, date & math functions
+
+Level: **Intermediate**. PostgreSQL syllabus chapter 13 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What do `SELECT round(2.5), round(-2.5), round(2.345, 2), trunc(2.99), 7 % 3, ceil(1.1);` return? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | You call `now()` at the start and at the end of a 10-second transaction. What do you get? A. Two different times · B. The same time, because `now()` is the transaction start time · C. An error · D. The server's boot time | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | How do you total transactions per calendar month, and why does the session time zone matter for a `timestamptz` column? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | What do `SELECT length('café'), octet_length('café'), upper('café'), split_part('a,b,c', ',', 2);` return in a UTF-8 database? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | What do `SELECT age(DATE '2026-11-29', DATE '2000-05-15');` and `SELECT TIMESTAMPTZ '2026-11-29 09:00+05:30' AT TIME ZONE 'UTC';` return? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 14 — CTEs & views
+
+Level: **Intermediate**. PostgreSQL syllabus chapter 14 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What is a CTE (`WITH ... AS (...)`), and why use one instead of nested subqueries? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | In PostgreSQL 12+, what happens to a CTE that is referenced once and has no side effects? A. It is always computed first and stored · B. It is inlined into the main query, so outer filters can be pushed into it; `AS MATERIALIZED` forces the old behaviour · C. It runs twice · D. It is cached for the whole session | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | View, materialized view, table: what does each store, and when is each one's data up to date? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | You create `CREATE VIEW v AS SELECT * FROM accounts;`, then add a column to `accounts`. Does the view show it? And what happens if you try to drop a column the view uses? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Write one statement that moves processed rows from `outbox` into `outbox_archive` atomically. | PG syllabus (not asked yet) | | ⬜ |
+| Q6 | `CREATE VIEW active_accounts AS SELECT * FROM accounts WHERE status = 'ACTIVE';` Can you `INSERT` through it, and what does `WITH CHECK OPTION` add? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 15 — Upsert (ON CONFLICT)
+
+Level: **Intermediate**. PostgreSQL syllabus chapter 15 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What does `INSERT ... ON CONFLICT` do, what does it need on the table, and what is `EXCLUDED`? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | `counters (key primary key, n)` has ('a', 1). What does `INSERT INTO counters VALUES ('a', 1), ('b', 1) ON CONFLICT (key) DO UPDATE SET n = counters.n + EXCLUDED.n RETURNING key, n;` return? | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | What does `INSERT INTO counters VALUES ('a', 1), ('a', 2) ON CONFLICT (key) DO UPDATE SET n = EXCLUDED.n;` do? A. The second row wins · B. It fails: ON CONFLICT DO UPDATE cannot affect the same row twice in one command · C. It adds them up · D. The first row wins | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | Why is "SELECT, and INSERT if it's missing" in Java not safe for creating a customer by email, and what does `ON CONFLICT` change? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | You use `ON CONFLICT DO NOTHING RETURNING id` to store a payment by idempotency key. A retry hits the conflict. What does `RETURNING` give you, and how do you get the existing id? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 16 — Window functions
+
+Level: **Advanced**. PostgreSQL syllabus chapter 16 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | How is a window function (`... OVER (PARTITION BY ...)`) different from `GROUP BY`? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | Scores: Asha 90, Ravi 90, Meera 80, Dev 70. What do `ROW_NUMBER()`, `RANK()` and `DENSE_RANK()` `OVER (ORDER BY score DESC)` give each person? | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | `daily_balance (account_id, day, balance)`. Write a query that shows each day's change from the previous day for the same account. What does the first day show? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | A running balance uses `SUM(amount) OVER (PARTITION BY account_id ORDER BY created_at)`. Two transactions share the same `created_at`, and both rows show the same running total. Why, and how do you fix it? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Can you write `WHERE ROW_NUMBER() OVER (PARTITION BY dept_id ORDER BY salary DESC) = 1` to keep the top earner per department? A. Yes · B. No: window functions are computed after `WHERE`, so rank in a subquery or CTE and filter outside it · C. Only with `HAVING` · D. Only in PostgreSQL 17 | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 17 — Recursive CTEs
+
+Level: **Advanced**. PostgreSQL syllabus chapter 17 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What are the two parts of a `WITH RECURSIVE` query, and when does it stop? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | What does `WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 5) SELECT sum(i) FROM n;` return? | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | `employees (id, name, manager_id)`. Write a query that returns everyone who reports to manager 1, directly or indirectly, with their depth. | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | Bad data creates a cycle (A manages B, B manages A), and your recursive org-chart query never finishes. Give two ways to protect it. | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | You need a daily report for November that includes days with no transactions as 0. How do you generate the days and fill the gaps? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 18 — Indexes
+
+Level: **Advanced**. PostgreSQL syllabus chapter 18 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What does a B-tree index speed up, and what does every extra index cost? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | There is an index on `(customer_id, created_at)`. Which query can't use it as a normal index range scan? A. `WHERE customer_id = 5` · B. `WHERE customer_id = 5 AND created_at > '2026-11-01'` · C. `WHERE created_at > '2026-11-01'` alone · D. `WHERE customer_id = 5 ORDER BY created_at DESC LIMIT 10` | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | What is a partial index? Give one example for speed and one for enforcing a business rule. | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | Login runs `WHERE lower(email) = lower(:email)` and there is an index on `email`. Is the index used? What do you create instead? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Give five common reasons PostgreSQL ignores an index you expected it to use. | PG syllabus (not asked yet) | | ⬜ |
+| Q6 | When do you reach for a GIN index and when for a GiST index? Give an example of each. | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 19 — EXPLAIN & ANALYZE
+
+Level: **Advanced**. PostgreSQL syllabus chapter 19 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What is the difference between `EXPLAIN` and `EXPLAIN ANALYZE`, and why be careful running `EXPLAIN ANALYZE` on an `UPDATE`? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | Explain each number in `Seq Scan on orders (cost=0.00..1834.00 rows=100000 width=40) (actual time=0.010..12.300 rows=100000 loops=1)`. | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | A plan node shows `rows=1` estimated but `rows=50000` actual, and the planner chose a nested loop. What's the most likely cause and your first step? A. Add more RAM · B. The statistics are stale or misleading, so run `ANALYZE` (or create extended statistics for correlated columns) · C. Drop the index · D. Increase `work_mem` | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | Nested loop, hash join, merge join: when does the planner prefer each? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | `EXPLAIN ANALYZE` shows `Sort Method: external merge  Disk: 120MB`. What does it mean, and what are two fixes? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 20 — Transactions & ACID
+
+Level: **Advanced**. PostgreSQL syllabus chapter 20 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What do the four letters of ACID mean, and how does PostgreSQL provide the D? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | In `psql`: `BEGIN; INSERT INTO t VALUES (1); SELECT 1/0; COMMIT;`. What happens to the insert? A. It is committed · B. After the error the transaction is aborted, and `COMMIT` actually rolls back · C. Only the SELECT is rolled back · D. `psql` retries automatically | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | `BEGIN; INSERT a; SAVEPOINT s1; INSERT b; (b fails on a unique key) ROLLBACK TO SAVEPOINT s1; INSERT c; COMMIT;` Which rows are saved? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | Is DDL (`CREATE TABLE`, `ALTER TABLE`) transactional in PostgreSQL? Name a command that can't run inside a transaction block. | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Monitoring shows sessions in state `idle in transaction` for 40 minutes. Why is that harmful, and what setting helps? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 21 — Isolation levels & MVCC
+
+Level: **Advanced**. PostgreSQL syllabus chapter 21 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What is MVCC in PostgreSQL, and why don't readers block writers? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | Which is true for PostgreSQL? A. The default is READ COMMITTED, and READ UNCOMMITTED behaves like READ COMMITTED, so dirty reads never happen · B. The default is SERIALIZABLE · C. READ UNCOMMITTED allows dirty reads · D. The default is REPEATABLE READ | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | T1: `BEGIN; SELECT balance FROM accounts WHERE id = 1;` (100). T2 then runs `UPDATE accounts SET balance = 50 WHERE id = 1;` and commits. T1 runs the same `SELECT` again. What does it see under READ COMMITTED, and under REPEATABLE READ? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | Name the read anomalies (dirty read, non-repeatable read, phantom read, write skew) and say which PostgreSQL level first prevents each. | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Rule: at least one doctor must stay on call. Asha and Ravi are on call. Each runs "if on-call count ≥ 2, set myself off call" at the same time under REPEATABLE READ. What happens, and what does SERIALIZABLE change? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 22 — Locking
+
+Level: **Advanced**. PostgreSQL syllabus chapter 22 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What does `SELECT ... FOR UPDATE` do, and when is the lock released? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | Several workers pull jobs from a `jobs` table. How do you make each worker grab different jobs without waiting on each other? | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | Two transactions each hold a row lock that the other one needs. What does PostgreSQL do? A. Both wait forever · B. After `deadlock_timeout` (1 s by default) the deadlock detector aborts one with SQLSTATE 40P01, and the other continues · C. Both are rolled back · D. PostgreSQL makes deadlocks impossible | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | A migration runs `ALTER TABLE accounts ADD COLUMN note text;`, which is normally instant, but the whole app freezes for minutes. What happened, and how do you protect against it? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Without JPA, how do you implement optimistic locking for an account update in plain SQL, and how does the app detect a conflict? | PG syllabus (not asked yet) | | ⬜ |
+| Q6 | What is a PostgreSQL advisory lock, and when would you use `pg_advisory_xact_lock`? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 23 — JSONB
+
+Level: **Advanced**. PostgreSQL syllabus chapter 23 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | `json` vs `jsonb`: what is the difference, and which should you normally use? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | What do `SELECT '{"a":{"b":[10,20]}}'::jsonb -> 'a' -> 'b' ->> 1;` and `... #>> '{a,b,0}'` return, and what is the type of each result? | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | Which operator tests "this JSON document contains this one" and can use a GIN index? A. `->>` · B. `@>` · C. `?` · D. `#-` | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | A team stores every customer field (name, email, kyc_status) in one `jsonb` column "for flexibility". What do they lose? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Queries filter on `WHERE data ->> 'status' = 'PAID'`. Which index helps, and how do you change only the nested `address.city` to Pune? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 24 — Functions, procedures & triggers
+
+Level: **Advanced**. PostgreSQL syllabus chapter 24 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What is the difference between a function and a procedure in PostgreSQL 11+? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | Write a trigger that sets `updated_at` to the current time on every update of `accounts`. | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | A `BEFORE INSERT ... FOR EACH ROW` trigger function returns `NULL`. What happens? A. The transaction is aborted · B. That row's insert is silently skipped · C. A row of NULLs is inserted · D. An error is raised | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | What do `IMMUTABLE`, `STABLE` and `VOLATILE` mean on a function, and what breaks if you wrongly mark a function `IMMUTABLE`? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Name one good use for a trigger and three downsides of putting business logic (e.g. "apply interest") in triggers. | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 25 — Materialized views & partitioning
+
+Level: **Advanced**. PostgreSQL syllabus chapter 25 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What is a materialized view, how do you update it, and what does `REFRESH ... CONCURRENTLY` need? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | While users query `daily_totals`, you run `REFRESH MATERIALIZED VIEW daily_totals;` without `CONCURRENTLY`. What happens? A. Readers see old data and are never blocked · B. It takes an `ACCESS EXCLUSIVE` lock, so readers wait until the refresh finishes · C. The data is deleted for good · D. An error | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | `transactions` grows by 50 million rows a month and queries usually ask for one month. Show how you'd partition it, and name two benefits. | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | Why does `PRIMARY KEY (id)` fail on a table partitioned by `created_at`, and what is the usual fix? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Give two situations where partitioning makes things worse, not better. | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 26 — Performance & maintenance
+
+Level: **Advanced**. PostgreSQL syllabus chapter 26 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Why does PostgreSQL need `VACUUM` at all? Name three things it does. | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | A table is 40 GB but holds only 5 GB of live data. Does a plain `VACUUM` give the 35 GB back to the operating system? A. Yes, always · B. No: it makes the space reusable inside the table, and only `VACUUM FULL` (exclusive lock, full rewrite) or a tool like `pg_repack` shrinks the files · C. Only on PostgreSQL 17 · D. Yes, if you run it twice | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | What does `ANALYZE` do, and when should you run it by hand even though autovacuum exists? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | What does HikariCP do, what does PgBouncer do, and why might you use both? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | 10 pods each run HikariCP with `maximumPoolSize = 50`, and Postgres has `max_connections = 200`. What goes wrong, and what's a better setup? | PG syllabus (not asked yet) | | ⬜ |
+| Q6 | How do you find which queries are slowest or most expensive overall on a PostgreSQL server? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 27 — Security & row-level security
+
+Level: **Advanced**. PostgreSQL syllabus chapter 27 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Set up least privilege: the app role `bank_app` must read and write tables in schema `bank` but not create or drop anything. Which grants? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | On PostgreSQL 15+, can a newly created, non-owner role create tables in the `public` schema of a new database by default? A. Yes, everyone can · B. No: PostgreSQL 15 removed the default `CREATE` privilege on `public` for everyone · C. Only superusers can read `public` · D. Only if the role has `LOGIN` | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | You ran `GRANT SELECT ON ALL TABLES IN SCHEMA bank TO reporting;`. Next week a migration creates a new table, and `reporting` can't read it. Why, and how do you fix it for the future? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | What is row-level security? Write a policy so that each tenant only sees its own rows of `accounts`, and say who bypasses it. | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | A PL/pgSQL function runs `EXECUTE 'SELECT count(*) FROM ' \|\| tbl \|\| ' WHERE owner = ''' \|\| who \|\| '''';`. What's wrong, and how do you write it safely? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 28 — Flyway migrations
+
+Level: **Backend integration**. PostgreSQL syllabus chapter 28 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | How does Flyway know which migrations have already run on a database, and what does it check on every startup? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | You fix a typo in a *comment* inside `V3__accounts.sql`, which was already applied on staging. What happens on the next staging deploy? A. Nothing, because Flyway ignores comments · B. Validation fails with a checksum mismatch; restore the original file (or, only if you're sure the schema is right, run `flyway repair` to realign the checksum) · C. V3 runs again · D. Flyway creates V3.1 automatically | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | Flyway Community has no `undo`. What is a realistic rollback strategy for a bad schema change in production? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | A migration contains `CREATE INDEX CONCURRENTLY ...` and fails with "cannot run inside a transaction block". Why, and how do you run it with Flyway? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | What are Flyway repeatable migrations (`R__...sql`), and what are they good for? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 29 — JPA/Hibernate with PostgreSQL
+
+Level: **Backend integration**. PostgreSQL syllabus chapter 29 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | `@GeneratedValue(strategy = IDENTITY)` vs `SEQUENCE` on PostgreSQL: why does the choice matter for bulk inserts? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | An entity uses `@SequenceGenerator(name = "acc_seq", sequenceName = "acc_seq", allocationSize = 50)`, but the migration created the sequence with `INCREMENT BY 1`. What's the risk? A. None · B. Hibernate assumes each `nextval` reserves 50 ids, while the database hands out consecutive numbers, so different app instances can get overlapping id ranges and hit duplicate keys · C. Inserts become slower but stay correct · D. PostgreSQL rejects the sequence | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | Which settings turn on real JDBC batching for Hibernate on PostgreSQL, and how do you check it's working? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | A paged repository query uses `JOIN FETCH c.accounts` with `Pageable`, and Hibernate logs a warning that it's applying pagination in memory (HHH90003004). What's happening, and how do you fix it? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | What are the default fetch types of `@ManyToOne` and `@OneToMany`, why do many teams change one of them, and what is `spring.jpa.open-in-view`? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 30 — @Transactional, isolation & the transfer race
+
+Level: **Backend integration**. PostgreSQL syllabus chapter 30 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | A transfer service reads the balance with `findById`, checks `balance >= amount` in Java, then saves the new balance, all inside `@Transactional` at READ COMMITTED. Two transfers from the same account run at once. What can go wrong, and name three PostgreSQL-level fixes. | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | With `@Transactional(isolation = Isolation.REPEATABLE_READ)` on PostgreSQL, two transfers update the same account row at the same time. What happens to the second one? A. It silently overwrites the first · B. It waits for the first to commit, then fails with "could not serialize access due to concurrent update" (SQLSTATE 40001), and you must retry · C. Both always deadlock · D. It reads uncommitted data | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | You decide to handle SQLSTATE 40001 by retrying. Why must the retry wrap the *whole* `@Transactional` method, not happen inside it? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | What does `@Transactional(readOnly = true)` actually do with Hibernate and PostgreSQL? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Why is it a bad idea to call an external payment API (2–5 s) inside the `@Transactional` method that also locks the account row? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 31 — Testcontainers
+
+Level: **Backend integration**. PostgreSQL syllabus chapter 31 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | Why test repositories against PostgreSQL in Testcontainers instead of an in-memory H2 database? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | In Spring Boot 3.1+, what does `@ServiceConnection` do in `@Container @ServiceConnection static PostgreSQLContainer<?> pg = new PostgreSQLContainer<>("postgres:16-alpine");`? | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | In a JUnit 5 test class, the `@Container PostgreSQLContainer` field is declared **without** `static`. What happens? A. One container is shared by every test class · B. A new container starts for every test method, which is very slow · C. It doesn't compile · D. The container never starts | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | Your concurrency test for the transfer race passes even with the buggy code. The test class is annotated `@Transactional`. Why can that hide the bug? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | Which image tag should Testcontainers use for PostgreSQL, and why not `postgres:latest`? | PG syllabus (not asked yet) | | ⬜ |
+
+### PG Ch 32 — Backup, restore & replication
+
+Level: **Backend integration**. PostgreSQL syllabus chapter 32 of 32 (not asked yet).
+
+| # | Question | First asked | Repeated | Status |
+|---|---|---|---|---|
+| Q1 | What is the difference between a logical backup (`pg_dump`) and a physical backup (`pg_basebackup` plus WAL archiving)? | PG syllabus (not asked yet) | | ⬜ |
+| Q2 | You made a backup with `pg_dump -Fc bank > bank.dump`. How do you restore it? A. `psql -d bank -f bank.dump` · B. `pg_restore -d bank bank.dump` (custom format: restore can be selective, `-t accounts`, and parallel, `-j 4`) · C. Copy the file into the data directory · D. `COPY bank FROM 'bank.dump'` | PG syllabus (not asked yet) | | ⬜ |
+| Q3 | At 14:05 IST someone runs `DELETE FROM transactions;` without a `WHERE`. You have a nightly base backup and continuous WAL archiving. How do you recover? | PG syllabus (not asked yet) | | ⬜ |
+| Q4 | What is streaming replication, what is the difference between asynchronous and synchronous, and what bug do you get when the app reads from a replica? | PG syllabus (not asked yet) | | ⬜ |
+| Q5 | How is logical replication (publications and subscriptions) different from streaming replication, and when is it the right tool? | PG syllabus (not asked yet) | | ⬜ |
+
+### General (first asked SQL days 01–04)
+
+Practice problems from the retired SQL track. The app shows each one inside its matching chapter, after that chapter's own questions.
 
 | # | Question | First asked | Repeated | Status |
 |---|---|---|---|---|
@@ -811,11 +1209,12 @@ The SQL track was retired **31 Oct 2026**. Learn lessons 01–02 were completed 
 
 ## Not yet answered (`⬜`), by track
 
-Counts only: **DSA 44** · **Buggy 12** · **Spring Boot 260** · **SQL 8**.
+Counts only: **DSA 44** · **Buggy 12** · **Spring Boot 260** · **PostgreSQL 176**.
 
 Highest-priority open items already on the daily backlog:
 
 - 🧩 Two Sum put question (Day 33 Q1); Score of Parentheses Q1–Q3; CarFleet follow-ups (the single-pair prompt is 🔶, the rest ⬜); Daily Temperatures, Generate Parentheses, Contains Duplicate, Valid Anagram, and Group Anagrams follow-ups; frequency-pack `int[26]` vs `HashMap`
 - 🐞 Day04 interview follow-ups and knowledge checks; Day05 Decode String checks; general buggy-method checks
+- 🐘 PostgreSQL syllabus Ch 1–32 (168 new `⬜` items, one topic per chapter, grouped Beginner → Backend integration)
 - 🌱 Labs Ch 4–41 (219 new `⬜` items, one topic per chapter, `I*` = interview task, `K*` = letters-only checks)
 - 🌱 Day 02 Q1 + Q3 and Day 03 Q1 + Q2 re-answers; B2 Q3, Q6 and the catch-all sentence (plus the rest of the B2 set); Ch 3 re-answer (Q1 parts 2–3, Q2, Q3, L1–L8, floor vs cap); Ch 2 extra practice Q1–Q3 and the Ch 2 knowledge checks

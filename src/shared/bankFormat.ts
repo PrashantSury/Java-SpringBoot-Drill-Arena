@@ -7,6 +7,7 @@ const TRACK_NORMALIZATION: Record<string, string> = {
   '🧩 DSA': 'DSA',
   '🐞 Buggy': 'Buggy',
   '🌱 Spring Boot': 'Spring Boot',
+  '🐘 PostgreSQL': 'SQL',
   'Other (SQL, retired)': 'SQL',
 };
 
