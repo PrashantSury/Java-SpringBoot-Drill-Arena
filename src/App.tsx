@@ -16,10 +16,18 @@ import {
 import questionsData from './data/questions.json';
 import rawBankMd from '../QUESTION-BANK.md?raw';
 import { Question } from './types';
+<<<<<<< HEAD
+=======
+import { trackDisplayName } from './components/ui';
+>>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
 import { LocalProgressStorage, exportUpdatedMarkdown } from './storage/LocalProgressStorage';
 import { EMPTY_STATE, Rating, UserProgressState } from './storage/ProgressStorage';
 import { buildPriorityQueue, isDueForReview } from './utils/queue';
 import { Dashboard } from './components/Dashboard';
+<<<<<<< HEAD
+=======
+import { CoverageDrillFilter } from './components/CoverageTree';
+>>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
 import { DrillView } from './components/DrillView';
 import { TopicMap } from './components/TopicMap';
 import { QuestionDetail } from './components/QuestionDetail';
@@ -60,6 +68,11 @@ export default function App() {
   const [trackFilter, setTrackFilter] = useState('');
   const [topicFilter, setTopicFilter] = useState('');
   const [conceptFilter, setConceptFilter] = useState('');
+<<<<<<< HEAD
+=======
+  const [coverageGroup, setCoverageGroup] = useState('');
+  const [coverageLeaf, setCoverageLeaf] = useState('');
+>>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
   const [todaysTen, setTodaysTen] = useState(false);
   const [sessionNonce, setSessionNonce] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -103,6 +116,7 @@ export default function App() {
       if (trackFilter && q.track !== trackFilter) return false;
       if (topicFilter && q.topic !== topicFilter) return false;
       if (conceptFilter && !q.concepts.includes(conceptFilter)) return false;
+<<<<<<< HEAD
       return true;
     });
     return todaysTen ? base.slice(0, 10) : base;
@@ -114,6 +128,23 @@ export default function App() {
     setTrackFilter(f?.track ?? '');
     setTopicFilter(f?.topic ?? '');
     setConceptFilter(f?.concept ?? '');
+=======
+      if (coverageGroup && q.coverage?.group !== coverageGroup) return false;
+      if (coverageLeaf && q.coverage?.leaf !== coverageLeaf) return false;
+      return true;
+    });
+    return todaysTen ? base.slice(0, 10) : base;
+  }, [state.records, trackFilter, topicFilter, conceptFilter, coverageGroup, coverageLeaf, todaysTen]);
+
+  const sessionKey = `${trackFilter}|${topicFilter}|${conceptFilter}|${coverageGroup}|${coverageLeaf}|${todaysTen}|${sessionNonce}`;
+
+  const startDrill = (f?: CoverageDrillFilter) => {
+    setTrackFilter(f?.track ?? '');
+    setTopicFilter(f?.topic ?? '');
+    setConceptFilter(f?.concept ?? '');
+    setCoverageGroup(f?.coverageGroup ?? '');
+    setCoverageLeaf(f?.coverageLeaf ?? '');
+>>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
     setTodaysTen(Boolean(f?.todaysTen));
     setSessionNonce((n) => n + 1);
     setSelectedKey(null);
@@ -300,7 +331,11 @@ export default function App() {
                   <option value="">All tracks</option>
                   {tracks.map((t) => (
                     <option key={t} value={t}>
+<<<<<<< HEAD
                       {t}
+=======
+                      {trackDisplayName(t)}
+>>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
                     </option>
                   ))}
                 </select>

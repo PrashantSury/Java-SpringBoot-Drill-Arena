@@ -5,13 +5,22 @@ import { QuestionProgress } from '../storage/ProgressStorage';
 import { getEffectiveStatus, isDueForReview } from '../utils/queue';
 import { hasAttempted } from '../utils/gating';
 import { InlineMarkdown } from './Markdown';
+<<<<<<< HEAD
 import { EmptyState, SectionHeader, STATUS_META, TRACK_EMOJI } from './ui';
+=======
+import { CoverageTree, CoverageDrillFilter } from './CoverageTree';
+import { EmptyState, SectionHeader, STATUS_META, TRACK_EMOJI, trackDisplayName } from './ui';
+>>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
 
 interface Props {
   questions: Question[];
   records: Record<string, QuestionProgress>;
   streakDays: number;
+<<<<<<< HEAD
   onStartDrill: (filter?: { track?: string; topic?: string; concept?: string; todaysTen?: boolean }) => void;
+=======
+  onStartDrill: (filter?: CoverageDrillFilter) => void;
+>>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
   onSelectQuestion: (key: string) => void;
 }
 
@@ -25,6 +34,7 @@ export const Dashboard: React.FC<Props> = ({ questions, records, streakDays, onS
   const tracks = Array.from(new Set(questions.map((q) => q.track)));
   const weakSpots = statuses.filter((s) => s.status === 'wrong' || s.status === 'partial');
 
+<<<<<<< HEAD
   const topicStats = new Map<string, { track: string; topic: string; total: number; open: number }>();
   for (const { question, status } of statuses) {
     const id = `${question.track}|${question.topic}`;
@@ -35,6 +45,8 @@ export const Dashboard: React.FC<Props> = ({ questions, records, streakDays, onS
   }
   const topics = Array.from(topicStats.values()).sort((a, b) => b.open / b.total - a.open / a.total);
 
+=======
+>>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
   const r = 42;
   const circ = 2 * Math.PI * r;
 
@@ -140,7 +152,11 @@ export const Dashboard: React.FC<Props> = ({ questions, records, streakDays, onS
               >
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-2 font-semibold">
+<<<<<<< HEAD
                     <span aria-hidden>{TRACK_EMOJI[track] ?? '•'}</span> {track}
+=======
+                    <span aria-hidden>{TRACK_EMOJI[track] ?? '•'}</span> {trackDisplayName(track)}
+>>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
                     <span className="text-xs font-normal text-muted">{items.length} questions</span>
                   </span>
                   <ArrowRight className="h-4 w-4 text-subtle transition group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden />
@@ -194,7 +210,11 @@ export const Dashboard: React.FC<Props> = ({ questions, records, streakDays, onS
                     <meta.Icon className={`mt-0.5 h-4 w-4 shrink-0 ${status === 'wrong' ? 'text-bad' : 'text-warn'}`} aria-label={meta.label} />
                     <div className="min-w-0 space-y-1">
                       <div className="text-xs text-muted">
+<<<<<<< HEAD
                         {question.track} · {question.topic} · <span className="font-mono">{question.id}</span>
+=======
+                        {trackDisplayName(question.track)} · {question.topic} · <span className="font-mono">{question.id}</span>
+>>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
                       </div>
                       <div className="line-clamp-2 text-sm font-medium">
                         <InlineMarkdown text={question.text} />
@@ -209,6 +229,7 @@ export const Dashboard: React.FC<Props> = ({ questions, records, streakDays, onS
         )}
       </section>
 
+<<<<<<< HEAD
       {/* Topic heatmap */}
       <section className="space-y-3">
         <SectionHeader eyebrow="Coverage" title="Topics by share still unanswered" />
@@ -238,6 +259,9 @@ export const Dashboard: React.FC<Props> = ({ questions, records, streakDays, onS
           })}
         </div>
       </section>
+=======
+      <CoverageTree questions={questions} records={records} onSelectQuestion={onSelectQuestion} onStartDrill={onStartDrill} />
+>>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
     </div>
   );
 };

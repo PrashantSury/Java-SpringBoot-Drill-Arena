@@ -36,6 +36,7 @@ export const TRACK_EMOJI: Record<string, string> = {
   DSA: '🧩',
   Buggy: '🐞',
   'Spring Boot': '🌱',
+<<<<<<< HEAD
   SQL: '🗄️',
 };
 
@@ -43,6 +44,26 @@ export const TrackChip: React.FC<{ track: string }> = ({ track }) => (
   <span className={`chip ${TRACK_STYLE[track] ?? 'bg-raised text-muted'}`}>
     <span aria-hidden>{TRACK_EMOJI[track] ?? '•'}</span>
     {track}
+=======
+  SQL: '🐘',
+};
+
+export const TRACK_LABEL: Record<string, string> = {
+  DSA: 'DSA',
+  Buggy: 'Buggy',
+  'Spring Boot': 'Spring Boot',
+  SQL: 'PostgreSQL',
+};
+
+export function trackDisplayName(track: string): string {
+  return TRACK_LABEL[track] ?? track;
+}
+
+export const TrackChip: React.FC<{ track: string }> = ({ track }) => (
+  <span className={`chip ${TRACK_STYLE[track] ?? 'bg-raised text-muted'}`}>
+    <span aria-hidden>{TRACK_EMOJI[track] ?? '•'}</span>
+    {trackDisplayName(track)}
+>>>>>>> 049939cff620279282aba74e112d73e8a6a16b9f
   </span>
 );
 
