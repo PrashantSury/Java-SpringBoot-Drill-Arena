@@ -28,6 +28,8 @@ interface Props {
   onRated?: (rating: Rating) => void;
   /** Show the 60-second answer timer for open questions. */
   timed?: boolean;
+  /** Bump to open "Try again" from outside (the re-answer step after a miss). */
+  retryNonce?: number;
 }
 
 const RATINGS: { rating: Rating; label: string; hint: string; className: string; shortcut: string }[] = [
@@ -42,7 +44,7 @@ function optionText(q: Question, label: string | null): string {
   return opt ? `${opt.label}. ${opt.text}` : '';
 }
 
-export const AttemptPanel: React.FC<Props> = ({ question, record, onAttempt, onRate, onRated, timed }) => {
+export const AttemptPanel: React.FC<Props> = ({ question, record, onAttempt, onRate, onRated, timed, retryNonce = 0 }) => {
   const unlocked = canRevealAnswer(record);
   const isMcq = Boolean(question.options);
   const { model, loading: answerLoading } = useModelAnswer(question);
@@ -56,6 +58,11 @@ export const AttemptPanel: React.FC<Props> = ({ question, record, onAttempt, onR
   const [secondsLeft, setSecondsLeft] = useState(60);
   const [timerOn, setTimerOn] = useState(true);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (retryNonce > 0 && unlocked) setRetrying(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [retryNonce]);
 
   const answering = !unlocked || retrying;
   const submission = isMcq ? optionText(question, selected) : draft.trim();

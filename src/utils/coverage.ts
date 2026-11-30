@@ -1,6 +1,6 @@
 import { Question } from '../types';
 import { QuestionProgress } from '../storage/ProgressStorage';
-import { getEffectiveStatus } from './queue';
+import { getEffectiveStatus } from './status';
 
 export interface CoverageRef {
   trackLabel: string;

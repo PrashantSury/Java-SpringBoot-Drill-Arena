@@ -1,26 +1,22 @@
-import { Question, QuestionStatus } from '../types';
+import { Question } from '../types';
 import { QuestionProgress } from '../storage/ProgressStorage';
+import { getEffectiveStatus, isDueForReview } from './status';
+import { pathIndexFor, PathIndex } from './path';
 
-export function getEffectiveStatus(
-  q: Question,
-  record?: QuestionProgress
-): QuestionStatus {
-  if (!record?.rating) return q.status;
-  if (record.rating === 'got_it') return 'right';
-  if (record.rating === 'shaky') return 'partial';
-  return 'wrong';
-}
+export { getEffectiveStatus, isDueForReview };
 
-export function isDueForReview(record?: QuestionProgress, now = new Date()): boolean {
-  if (!record?.nextReviewAt) return false;
-  return new Date(record.nextReviewAt).getTime() <= now.getTime();
-}
-
+/**
+ * The full priority queue, all tracks: wrong, due, partial, unanswered, then the rest.
+ * Inside a rank, questions follow the learning path (track order, group order, leaf order, id),
+ * so an empty save starts at DSA · Arrays & Hashing · Contains Duplicate. Today's 10 is built
+ * separately (see buildTodaysTen in ./path).
+ */
 export function buildPriorityQueue(
   questions: Question[],
-  records: Record<string, QuestionProgress>
+  records: Record<string, QuestionProgress>,
+  path: PathIndex = pathIndexFor(questions),
+  now: Date = new Date()
 ): Question[] {
-  const now = new Date();
 
   const priorityRank = (q: Question): number => {
     const rec = records[q.key];
@@ -36,9 +32,7 @@ export function buildPriorityQueue(
   return [...questions].sort((a, b) => {
     const rankDiff = priorityRank(a) - priorityRank(b);
     if (rankDiff !== 0) return rankDiff;
-    const topicCompare = `${a.track}|${a.topic}`.localeCompare(`${b.track}|${b.topic}`);
-    if (topicCompare !== 0) return topicCompare;
-    return a.id.localeCompare(b.id);
+    return path.compare(a, b);
   });
 }
 

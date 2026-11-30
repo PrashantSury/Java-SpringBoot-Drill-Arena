@@ -6,9 +6,8 @@ import { getEffectiveStatus } from '../utils/queue';
 import { AttemptPanel } from './AttemptPanel';
 import { InlineMarkdown, Markdown } from './Markdown';
 import { EmptyState, StatusBadge, TrackChip } from './ui';
-import { IdeaOffer } from './IdeaOffer';
-import { cardForQuestion } from '../utils/cards';
-import type { CardIndexEntry } from '../content/types';
+import { RecoveryPanel } from './Steps';
+import type { LeafSteps, StepId } from '../utils/steps';
 
 interface Props {
   queue: Question[];
@@ -19,6 +18,9 @@ interface Props {
   onRate: (key: string, rating: Rating, answerText: string) => Promise<void>;
   onSelectQuestion: (key: string) => void;
   onReadIdea?: (cardId: string) => void;
+  /** Read → Practice → Answer for a question's topic (for the recovery panel after a miss). */
+  stepsFor?: (q: Question) => LeafSteps | undefined;
+  onStep?: (steps: LeafSteps, id: StepId) => void;
 }
 
 /**
@@ -33,11 +35,13 @@ export const DrillView: React.FC<Props> = ({
   onAttempt,
   onRate,
   onSelectQuestion,
-  onReadIdea,
+  stepsFor,
+  onStep,
 }) => {
   const [cards, setCards] = useState<Question[]>(() => queue);
-  /** After a Missed/Shaky rating: a light offer to read the idea behind that question. */
-  const [offer, setOffer] = useState<{ card: CardIndexEntry; rating: Rating } | null>(null);
+  /** After a Missed/Shaky rating: stay on the card and offer the loop back (read, practice, re-answer). */
+  const [recovery, setRecovery] = useState<{ key: string; rating: Rating } | null>(null);
+  const [retryNonce, setRetryNonce] = useState(0);
   const [index, setIndex] = useState(0);
   const [done, setDone] = useState<Record<string, Rating>>({});
 
@@ -45,7 +49,7 @@ export const DrillView: React.FC<Props> = ({
     setCards(queue);
     setIndex(0);
     setDone({});
-    setOffer(null);
+    setRecovery(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionKey]);
 
@@ -109,8 +113,15 @@ export const DrillView: React.FC<Props> = ({
             <button type="button" onClick={() => onSelectQuestion(current.key)} className="btn-ghost min-h-[36px] px-2.5 text-xs">
               <History className="h-3.5 w-3.5" /> Details
             </button>
-            <button type="button" onClick={() => setIndex((i) => i + 1)} className="btn-ghost min-h-[36px] px-2.5 text-xs">
-              Skip <SkipForward className="h-3.5 w-3.5" />
+            <button
+              type="button"
+              onClick={() => {
+                setRecovery(null);
+                setIndex((i) => i + 1);
+              }}
+              className="btn-ghost min-h-[36px] px-2.5 text-xs"
+            >
+              {recovery ? 'Next' : 'Skip'} <SkipForward className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
@@ -125,10 +136,6 @@ export const DrillView: React.FC<Props> = ({
           <div className="h-full rounded-full bg-brand transition-all duration-300" style={{ width: `${progress}%` }} />
         </div>
       </div>
-
-      {offer && onReadIdea && (
-        <IdeaOffer card={offer.card} rating={offer.rating} onRead={() => onReadIdea(offer.card.id)} onDismiss={() => setOffer(null)} />
-      )}
 
       <article key={current.key} className="card animate-fade-up space-y-5 p-5 sm:p-7">
         <header className="space-y-3">
@@ -162,14 +169,40 @@ export const DrillView: React.FC<Props> = ({
           onAttempt={onAttempt}
           onRate={onRate}
           timed
+          retryNonce={recovery?.key === current.key ? retryNonce : 0}
           onRated={(rating) => {
-            const card = rating === 'got_it' ? undefined : cardForQuestion(current);
-            setOffer(card ? { card, rating } : null);
             setDone((d) => ({ ...d, [current.key]: rating }));
+            const steps = rating === 'got_it' ? undefined : stepsFor?.(current);
+            if (steps?.card && onStep) {
+              setRecovery({ key: current.key, rating });
+              return;
+            }
+            setRecovery(null);
             setIndex((i) => i + 1);
           }}
         />
       </article>
+
+      {recovery?.key === current.key && onStep && (() => {
+        const steps = stepsFor?.(current);
+        if (!steps) return null;
+        return (
+          <RecoveryPanel
+            question={current}
+            rating={recovery.rating}
+            steps={steps}
+            onStep={(id) => onStep(steps, id)}
+            onReanswer={() => {
+              setRetryNonce((n) => n + 1);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onNext={() => {
+              setRecovery(null);
+              setIndex((i) => i + 1);
+            }}
+          />
+        );
+      })()}
     </div>
   );
 };

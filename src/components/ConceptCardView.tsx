@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, BookOpen, ChevronDown, ChevronRight, ChevronUp, Lock, Pin, Play, Unlock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, ChevronUp, Gamepad2, ListOrdered, Lock, Pin, Play, Unlock } from 'lucide-react';
 import type { ConceptCard } from '../content/types';
 import { Question } from '../types';
 import { QuestionProgress, Rating } from '../storage/ProgressStorage';
-import { cardById, loadCard, unattemptedForCard } from '../utils/cards';
+import { cardById, loadCard } from '../utils/cards';
+import type { LeafSteps, StepId } from '../utils/steps';
+import { StepRow } from './Steps';
 import { hasAttempted } from '../utils/gating';
 import { AttemptPanel } from './AttemptPanel';
 import { InlineMarkdown } from './Markdown';
@@ -26,6 +28,16 @@ interface Props {
   onBack: () => void;
   onCrumb: (focus: CoverageFocus) => void;
   onStartDrill: (filter: CoverageDrillFilter) => void;
+  /** The topic this card is read for (Read → Practice → Answer). */
+  steps?: LeafSteps;
+  /** Frames of the picture already walked (UI hint only). */
+  walked?: number[];
+  /** Scroll to a step when the card opens (Practice = walk the picture, Answer = the checks). */
+  focus?: StepId;
+  onOpened?: (cardId: string) => void;
+  onFrame?: (cardId: string, frame: number, total: number) => void;
+  /** Practice in Arcade (DSA patterns with a playable level); a problem id for the optional warm-up. */
+  onPractice?: (problemId?: string) => void;
 }
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
@@ -84,7 +96,22 @@ function FrameSwitch({ card, active, setActive }: { card: ConceptCard; active: n
   );
 }
 
-export const ConceptCardView: React.FC<Props> = ({ cardId, questions, records, onAttempt, onRate, onBack, onCrumb, onStartDrill }) => {
+export const ConceptCardView: React.FC<Props> = ({
+  cardId,
+  questions,
+  records,
+  onAttempt,
+  onRate,
+  onBack,
+  onCrumb,
+  onStartDrill,
+  steps,
+  walked = [],
+  focus,
+  onOpened,
+  onFrame,
+  onPractice,
+}) => {
   const entry = cardById(cardId);
   const [card, setCard] = useState<ConceptCard | null>(null);
   const [failed, setFailed] = useState(false);
@@ -93,6 +120,18 @@ export const ConceptCardView: React.FC<Props> = ({ cardId, questions, records, o
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
   const pinRef = useRef<HTMLDivElement | null>(null);
   const frameRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const walkRef = useRef<HTMLDivElement | null>(null);
+  const practiceRef = useRef<HTMLDivElement | null>(null);
+  const answerRef = useRef<HTMLDivElement | null>(null);
+  const topRef = useRef<HTMLDivElement | null>(null);
+  const total = card?.frames.length ?? 0;
+  // Walking a frame is a UI hint for the Practice step. It never records an attempt.
+  const walk = (i: number) => {
+    setActive(i);
+    if (card) onFrame?.(cardId, i, card.frames.length);
+  };
+  const walkRefFn = useRef(walk);
+  walkRefFn.current = walk;
 
   // Desktop: keep the active frame visible inside the pinned column (scrolls the column only, never the page).
   useEffect(() => {
@@ -125,7 +164,7 @@ export const ConceptCardView: React.FC<Props> = ({ cardId, questions, records, o
         for (const e of entries) {
           if (e.isIntersecting) {
             const i = Number((e.target as HTMLElement).dataset.step);
-            if (!Number.isNaN(i)) setActive(i);
+            if (!Number.isNaN(i)) walkRefFn.current(i);
           }
         }
       },
@@ -135,15 +174,20 @@ export const ConceptCardView: React.FC<Props> = ({ cardId, questions, records, o
     return () => io.disconnect();
   }, [card]);
 
+  // Opening the card is the Read step (a hint in the path key only; it never unlocks an answer).
+  useEffect(() => {
+    if (!card) return;
+    onOpened?.(cardId);
+    const el = focus === 'practice' ? walkRef.current : focus === 'answer' ? answerRef.current : null;
+    if (el) window.setTimeout(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [card, cardId]);
+
   const checks = useMemo(
     () => (entry?.checkKeys ?? []).map((k) => questions.find((q) => q.key === k)).filter(Boolean) as Question[],
     [entry, questions]
   );
 
-  const pending = useMemo(
-    () => (entry ? unattemptedForCard(entry, questions, (k) => hasAttempted(records[k])) : { total: 0, byTrack: {} }),
-    [entry, questions, records]
-  );
 
   if (!entry) {
     return (
@@ -183,7 +227,12 @@ export const ConceptCardView: React.FC<Props> = ({ cardId, questions, records, o
     </nav>
   );
 
-  const drill = () => onStartDrill({ track: entry.track, coverageGroup: entry.group, coverageLeaf: entry.leaf });
+  const drill = () =>
+    steps
+      ? onStartDrill({ track: steps.leaf.track, coverageGroup: steps.leaf.group, coverageLeaf: steps.leaf.leaf })
+      : onStartDrill({ track: entry.track, coverageGroup: entry.group, coverageLeaf: entry.leaf });
+  const topic = steps?.leaf.leaf ?? entry.leaf ?? entry.group;
+  const answerCount = steps?.total;
 
   if (!card) {
     return (
@@ -233,7 +282,7 @@ export const ConceptCardView: React.FC<Props> = ({ cardId, questions, records, o
               <div className="max-h-[27vh] overflow-y-auto overscroll-contain pr-1">
                 <FrameBody frame={frame} size="sm" />
               </div>
-              <FrameSwitch card={card} active={active} setActive={setActive} />
+              <FrameSwitch card={card} active={active} setActive={walk} />
             </div>
           )}
         </div>
@@ -252,7 +301,7 @@ export const ConceptCardView: React.FC<Props> = ({ cardId, questions, records, o
                 key={i}
                 ref={(el) => (frameRefs.current[i] = el)}
                 type="button"
-                onClick={() => setActive(i)}
+                onClick={() => walk(i)}
                 aria-pressed={i === active}
                 className={`block w-full rounded-xl border p-3 text-left transition ${
                   i === active ? 'border-brand/60 bg-brand-soft/25' : 'border-line bg-canvas/50 hover:border-brand/40'
@@ -272,29 +321,33 @@ export const ConceptCardView: React.FC<Props> = ({ cardId, questions, records, o
         </div>
 
         <article className="mt-5 space-y-7 lg:mt-0">
-          <header>
-            <p className="eyebrow">
-              Concept card · {trackDisplayName(card.track)} · {entry.leaf ? shortLeaf(entry.leaf) : card.group}
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight">{card.title}</h1>
-            <p className="mt-1 text-sm text-muted">About 2 minutes. The picture follows the step you're reading. Reading never unlocks an answer.</p>
+          <header ref={topRef} className="space-y-3">
+            <div>
+              <p className="eyebrow">
+                Concept card · {trackDisplayName(card.track)} · {entry.leaf ? shortLeaf(entry.leaf) : card.group}
+              </p>
+              <h1 className="mt-1 text-2xl font-semibold tracking-tight">{card.title}</h1>
+              <p className="mt-1 text-sm text-muted">
+                About 2 minutes{steps ? (
+                  <>
+                    , for your current topic <span className="font-semibold text-ink">{topic}</span>
+                  </>
+                ) : null}
+                . The picture follows the step you're reading. Reading never unlocks an answer.
+              </p>
+            </div>
+            {steps && (
+              <StepRow
+                steps={{ ...steps, read: 'done', opened: true, missedBeforeRead: false, primary: steps.practiceKind === 'none' ? 'answer' : 'practice' }}
+                answerHint={`${checks.length} checks + ${answerCount ?? 0} questions`}
+                onStep={(id) =>
+                  (id === 'read' ? topRef : id === 'practice' ? practiceRef : answerRef).current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+                }
+              />
+            )}
           </header>
 
-          {pending.total > 0 && (
-            <div className="flex flex-col gap-2 rounded-2xl border border-warn/40 bg-warn-soft/40 p-3.5 text-sm sm:flex-row sm:items-center sm:justify-between">
-              <span className="leading-relaxed">
-                <strong className="font-semibold">
-                  {pending.total} question{pending.total === 1 ? '' : 's'} here {pending.total === 1 ? 'is' : 'are'} still unattempted
-                </strong>
-                {pending.byTrack.Buggy && entry.track === 'DSA' ? ` (incl. ${pending.byTrack.Buggy} Buggy snippet${pending.byTrack.Buggy === 1 ? '' : 's'})` : ''}. This card explains
-                their ideas, so try them first if you want an honest read of what you know.
-              </span>
-              <button type="button" className="btn-ghost min-h-[40px] shrink-0 border border-line px-3 text-xs" onClick={drill}>
-                <Play className="h-3.5 w-3.5" /> Try them first
-              </button>
-            </div>
-          )}
-
+          <p className="eyebrow -mb-4">Step 1 · Read</p>
           <Section title="Why it matters">
             <p className="text-[15px] leading-relaxed">
               <InlineMarkdown text={card.why} />
@@ -305,6 +358,7 @@ export const ConceptCardView: React.FC<Props> = ({ cardId, questions, records, o
               <InlineMarkdown text={card.idea} />
             </p>
           </Section>
+          <div ref={walkRef} className="scroll-mt-24" aria-hidden />
           <Section title="Walk the picture">
             <p className="text-[15px] leading-relaxed text-muted lg:hidden">
               <InlineMarkdown text={card.intro} />
@@ -314,17 +368,17 @@ export const ConceptCardView: React.FC<Props> = ({ cardId, questions, records, o
                 <li key={i} ref={(el) => (stepRefs.current[i] = el)} data-step={i}>
                   <button
                     type="button"
-                    onClick={() => setActive(i)}
+                    onClick={() => walk(i)}
                     className={`flex w-full gap-2.5 rounded-xl px-2 py-2 text-left text-[15px] leading-relaxed transition ${
                       i === active ? 'bg-brand-soft/40' : 'hover:bg-raised/60'
                     }`}
                   >
                     <span
                       className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${
-                        i === active ? 'bg-brand text-white dark:text-canvas' : 'bg-raised text-muted'
+                        i === active ? 'bg-brand text-white dark:text-canvas' : walked.includes(i) ? 'bg-good-soft text-good-ink' : 'bg-raised text-muted'
                       }`}
                     >
-                      {i + 1}
+                      {walked.includes(i) && i !== active ? <Check className="h-3.5 w-3.5" aria-label="walked" /> : i + 1}
                     </span>
                     <span className={i === active ? 'text-ink' : 'text-muted'}>
                       <strong className="font-semibold text-ink">{f.title}.</strong> <InlineMarkdown text={f.caption} />
@@ -354,7 +408,49 @@ export const ConceptCardView: React.FC<Props> = ({ cardId, questions, records, o
               </pre>
             )}
           </Section>
-          <Section title="Check yourself">
+          <div ref={practiceRef} className="scroll-mt-24 space-y-3">
+            <p className="eyebrow">Step 2 · Practice</p>
+            {steps?.practiceKind === 'arcade' && steps.arcade && onPractice ? (
+              <div className="card space-y-3 border-brand/40 p-4 sm:p-5">
+                <h2 className="text-[17px] font-semibold tracking-tight">Practice it: {steps.arcade.title} in Arcade</h2>
+                <p className="text-sm text-muted">
+                  {steps.arcade.level} · short traces. Predict each move before the picture changes. Arcade never unlocks a bank answer or counts as a drill attempt.
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button type="button" className="btn-primary" onClick={() => onPractice()}>
+                    <Gamepad2 className="h-4 w-4" /> Practice in Arcade <ArrowRight className="h-4 w-4" />
+                  </button>
+                  <button type="button" className="btn-ghost text-sm text-brand-ink" onClick={() => onPractice('lifo')}>
+                    Optional: LIFO warm-up
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="card space-y-3 p-4 sm:p-5">
+                <h2 className="text-[17px] font-semibold tracking-tight">Practice it: walk the picture</h2>
+                <p className="text-sm text-muted">
+                  {walked.length} of {total} frame{total === 1 ? '' : 's'} walked. Step through every frame and say what changes before you look.
+                  {trackDisplayName(card.track) === 'DSA' ? ' This pattern has no Arcade level yet.' : ` ${trackDisplayName(card.track)} has no Arcade.`}
+                </p>
+                <button
+                  type="button"
+                  className={walked.length >= total ? 'btn-outline' : 'btn-primary'}
+                  onClick={() => {
+                    const next = card.frames.findIndex((_, i) => !walked.includes(i));
+                    walk(next === -1 ? 0 : next);
+                    walkRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+                  }}
+                >
+                  <ListOrdered className="h-4 w-4" /> {walked.length >= total ? 'Walk it again' : walked.length ? 'Walk the remaining frames' : 'Walk the picture'}
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div ref={answerRef} className="scroll-mt-24">
+            <p className="eyebrow">Step 3 · Answer</p>
+          </div>
+          <Section title="Check yourself, then answer the topic">
             <p className="text-sm text-muted">Pick an option and submit. The answer and the why unlock only after your attempt.</p>
             <div className="space-y-3">
               {checks.map((q, i) => {
@@ -386,7 +482,8 @@ export const ConceptCardView: React.FC<Props> = ({ cardId, questions, records, o
           </Section>
           <div className="card flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
             <span className="flex items-center gap-2 text-sm text-muted">
-              <BookOpen className="h-4 w-4 text-brand" aria-hidden /> Ready? Drill {entry.leaf ? shortLeaf(entry.leaf) : entry.group}.
+              <BookOpen className="h-4 w-4 text-brand" aria-hidden /> Then {shortLeaf(topic)}
+              {answerCount ? ` · ${answerCount} question${answerCount === 1 ? '' : 's'}` : ''}.
             </span>
             <button type="button" className="btn-primary" onClick={drill}>
               <Play className="h-4 w-4" /> Start drill

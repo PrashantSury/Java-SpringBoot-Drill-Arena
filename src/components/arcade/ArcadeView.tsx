@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
   Check,
   ChevronDown,
   ChevronRight,
@@ -37,6 +38,19 @@ import {
 import { GRADE_LABEL, LEVELS, MODES, MODE_LABEL, Grade, Mode, PatternId, Problem } from '../../arcade/types';
 import { checkJava, checkPseudo, CheckResult } from '../../arcade/checker';
 import { playSfx, Sfx } from '../../arcade/sound';
+import { arcadeStartHere, arcadeWarmUp } from '../../arcade/startHere';
+import type { LeafSteps } from '../../utils/steps';
+import { StepRow } from '../Steps';
+
+/** Arcade opened as the Practice step of a topic. Arcade still writes only its own key. */
+export interface ArcadeContext {
+  /** "DSA · Arrays & Hashing · Contains Duplicate" */
+  label: string;
+  problemId: string;
+  steps: LeafSteps;
+  onBack: () => void;
+  onAnswer: () => void;
+}
 
 type View =
   | { kind: 'home' }
@@ -50,6 +64,7 @@ interface Props {
   save: ArcadeSave;
   setSave: (fn: (s: ArcadeSave) => ArcadeSave) => void;
   onTitle: (t: string) => void;
+  context?: ArcadeContext | null;
 }
 
 const LETTERS = 'ABCDEF';
@@ -85,9 +100,17 @@ const Crumbs: React.FC<{ items: { label: string; onClick?: () => void }[] }> = (
   </nav>
 );
 
-export function ArcadeView({ save, setSave, onTitle }: Props) {
+export function ArcadeView({ save, setSave, onTitle, context }: Props) {
   const [view, setView] = useState<View>({ kind: 'home' });
-  const [pattern, setPattern] = useState<PatternId>(save.sitting?.pattern ?? 'stack');
+  const ctxProblem = context ? problemById(context.problemId) : undefined;
+  const [pattern, setPattern] = useState<PatternId>(ctxProblem?.pattern ?? save.sitting?.pattern ?? 'stack');
+  // Opened from a topic: preselect that pattern (PATTERNS keeps its order).
+  useEffect(() => {
+    if (ctxProblem) {
+      setPattern(ctxProblem.pattern);
+      setView({ kind: 'home' });
+    }
+  }, [ctxProblem]);
   const sfx = (k: Sfx) => playSfx(k, save.sound);
 
   useEffect(() => {
@@ -105,6 +128,17 @@ export function ArcadeView({ save, setSave, onTitle }: Props) {
   const startSitting = (p: PatternId) => {
     sfx('tap');
     setSave((s) => buildSitting(s, p).save);
+    setView({ kind: 'round' });
+  };
+  /** Every round of one problem, in mode order: the Practice step for a topic, or Start here. */
+  const startProblem = (id: string) => {
+    const prob = problemById(id);
+    if (!prob) return;
+    sfx('tap');
+    setSave((s) => ({
+      ...s,
+      sitting: { pattern: prob.pattern, items: MODES.map((mode) => ({ problemId: id, mode })), index: 0, progress: emptyProgress(), earned: 0 },
+    }));
     setView({ kind: 'round' });
   };
   const startSingle = (ref: RoundRef) => {
@@ -134,6 +168,8 @@ export function ArcadeView({ save, setSave, onTitle }: Props) {
   }
   if (view.kind === 'done') {
     return (
+      <div className="space-y-5">
+      {context && <NextAnswer context={context} />}
       <DoneScreen
         save={save}
         earned={view.earned}
@@ -143,6 +179,7 @@ export function ArcadeView({ save, setSave, onTitle }: Props) {
         onHome={() => setView({ kind: 'home' })}
         onLibrary={() => setView({ kind: 'library', pattern: view.pattern ?? pattern })}
       />
+      </div>
     );
   }
   if (view.kind === 'library') {
@@ -200,7 +237,27 @@ export function ArcadeView({ save, setSave, onTitle }: Props) {
         setView({ kind: 'round' });
       }}
       onLibrary={() => setView({ kind: 'library', pattern })}
+      context={context ?? null}
+      onStartProblem={startProblem}
     />
+  );
+}
+
+function NextAnswer({ context }: { context: ArcadeContext }) {
+  const n = context.steps.total;
+  return (
+    <section className="card flex flex-col gap-3 border-good/40 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5" aria-label="Next step">
+      <div className="min-w-0">
+        <p className="eyebrow text-good-ink">Next · Step 3 · Answer</p>
+        <h2 className="mt-1 font-semibold">Next: answer the questions</h2>
+        <p className="mt-0.5 text-sm text-muted">
+          {context.steps.leaf.leaf} · {n} question{n === 1 ? '' : 's'} in the bank. This round does not unlock them, change Today's 10 or count as an attempt.
+        </p>
+      </div>
+      <button type="button" className="btn-outline shrink-0" onClick={context.onAnswer}>
+        Answer the questions <ArrowRight className="h-4 w-4" />
+      </button>
+    </section>
   );
 }
 
@@ -214,6 +271,8 @@ function HomeScreen({
   onPlay,
   onResume,
   onLibrary,
+  context,
+  onStartProblem,
 }: {
   save: ArcadeSave;
   setSave: Props['setSave'];
@@ -222,7 +281,11 @@ function HomeScreen({
   onPlay: () => void;
   onResume: () => void;
   onLibrary: () => void;
+  context: ArcadeContext | null;
+  onStartProblem: (id: string) => void;
 }) {
+  const featured = context ? problemById(context.problemId) : arcadeStartHere(save);
+  const warm = arcadeWarmUp(save);
   const info = PATTERNS.find((p) => p.id === pattern)!;
   const playable = problemsOf(pattern);
   const planned = plannedOf(pattern);
@@ -242,6 +305,24 @@ function HomeScreen({
         <p className="text-sm text-muted">Five short traces. Predict the next move before the picture changes. No countdown and no streak.</p>
       </header>
 
+      {context && (
+        <section className="card space-y-3 border-brand/50 p-4 sm:p-5" aria-label="Practice step">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="eyebrow text-brand-ink">Step 2 · Practice</p>
+              <h2 className="mt-1 font-semibold">For your topic: {context.label}</h2>
+            </div>
+            <button type="button" className="btn-ghost min-h-[40px] px-2 text-sm" onClick={context.onBack}>
+              <ArrowLeft className="h-4 w-4" /> Back to the idea
+            </button>
+          </div>
+          <StepRow
+            steps={{ ...context.steps, practice: context.steps.practice === 'done' ? 'done' : 'now', primary: 'practice' }}
+            onStep={(id) => (id === 'read' ? context.onBack() : id === 'answer' ? context.onAnswer() : undefined)}
+          />
+        </section>
+      )}
+
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Pattern">
         {PATTERNS.map((p) => (
           <button
@@ -259,6 +340,29 @@ function HomeScreen({
         ))}
       </div>
 
+      {featured && (
+        <section className="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5" aria-label={context ? 'Practice this problem' : 'Start here'}>
+          <div className="min-w-0">
+            <p className="eyebrow">
+              {context ? '' : 'Start here · '}
+              {patternLabel(featured.pattern)} · {featured.level}
+            </p>
+            <h2 className="mt-1 text-lg font-semibold">{featured.title}</h2>
+            <p className="mt-0.5 text-sm text-muted">{featured.summary} Four short traces, one per round type. Predict the next move before the picture changes.</p>
+            {warm && warm.id !== featured.id && (
+              <button type="button" className="mt-1 min-h-[32px] text-xs font-medium text-brand-ink hover:underline" onClick={() => onStartProblem(warm.id)}>
+                {context ? 'Optional extra' : 'or try the'}: {warm.title} warm-up ({patternLabel(warm.pattern)})
+              </button>
+            )}
+          </div>
+          <button type="button" className="btn-primary shrink-0" onClick={() => onStartProblem(featured.id)}>
+            <Play className="h-4 w-4" /> Play {featured.title}
+          </button>
+        </section>
+      )}
+
+      {context && <NextAnswer context={context} />}
+
       <section className="card space-y-3 p-4 sm:p-5" aria-label={`${info.label} pattern`}>
         <p className="text-sm text-muted">{info.line}</p>
         <p className="text-sm text-muted">
@@ -269,7 +373,7 @@ function HomeScreen({
           {' · '}
           {touched} of {playable.length} tried · coverage counted by problem, not by rounds
         </p>
-        <button type="button" className="btn-primary w-full" onClick={onPlay} disabled={playable.length === 0}>
+        <button type="button" className={`${featured ? 'btn-outline' : 'btn-primary'} w-full`} onClick={onPlay} disabled={playable.length === 0}>
           <Play className="h-4 w-4" /> Play 5 minutes
         </button>
         {playable.length === 0 && (

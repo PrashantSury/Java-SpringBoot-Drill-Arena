@@ -20,6 +20,10 @@ import { InlineMarkdown } from './Markdown';
 import { EmptyState, SectionHeader, STATUS_META } from './ui';
 import { cardForGroup, cardForLeaf } from '../utils/cards';
 import type { CardIndexEntry } from '../content/types';
+import type { ArcadeSave } from '../arcade/state';
+import { frontierOf, PathIndex, PathLeaf, pathPositionLabel, PathState } from '../utils/path';
+import { leafSteps, LeafSteps, StepId } from '../utils/steps';
+import { StepLine, StepPanel } from './Steps';
 
 const CONFIG = coverageConfig as CoverageConfig;
 
@@ -28,6 +32,8 @@ export type CoverageDrillFilter = {
   topic?: string;
   concept?: string;
   todaysTen?: boolean;
+  /** Continue on the current track's path (same rules as Today's 10, without the limit). */
+  continuePath?: boolean;
   coverageGroup?: string;
   coverageLeaf?: string;
 };
@@ -41,9 +47,20 @@ interface Props {
   onReadIdea?: (cardId: string) => void;
   /** Where the drill-down starts (track key, group label, leaf label), e.g. when coming back from a card. */
   initialPath?: { track?: string; group?: string; leaf?: string };
+  path?: PathIndex;
+  pathState?: PathState;
+  arcade?: ArcadeSave;
+  onStep?: (steps: LeafSteps, id: StepId) => void;
 }
 
-interface CardsProps {
+interface PathProps {
+  path?: PathIndex;
+  pathState?: PathState;
+  arcade?: ArcadeSave;
+  onStep?: (steps: LeafSteps, id: StepId) => void;
+}
+
+interface CardsProps extends PathProps {
   visible: CoverageTrackNode[];
   records: Record<string, QuestionProgress>;
   onSelectQuestion: (key: string) => void;
@@ -194,7 +211,35 @@ function Ring({ value, size = 64, stroke = 7 }: { value: number; size?: number; 
   );
 }
 
-function CoverageCards({ visible, records, onSelectQuestion, startFor, onReadIdea, initialPath }: CardsProps) {
+function NextPanel({
+  steps,
+  onStep,
+  onAnswer,
+}: {
+  steps: LeafSteps;
+  onStep: (steps: LeafSteps, id: StepId) => void;
+  onAnswer: () => void;
+}) {
+  const n = steps.total;
+  const missed = steps.wrong[0];
+  return (
+    <StepPanel
+      steps={steps}
+      title={`Next: ${steps.leaf.leaf}`}
+      badge="Next"
+      subtitle="Read, practice, then answer. Reading never unlocks an answer, and neither does practice."
+      answerLabel={`Answer: ${n} question${n === 1 ? '' : 's'}`}
+      answerSub={`${steps.answered} of ${n} answered${missed ? ` · ${missed.id} missed, it comes back first.` : '.'}`}
+      onStep={(id) => (id === 'answer' ? onAnswer() : onStep(steps, id))}
+    />
+  );
+}
+
+function CoverageCards({ visible, records, onSelectQuestion, startFor, onReadIdea, initialPath, path: pathIdx, pathState, arcade, onStep }: CardsProps) {
+  const pathOn = Boolean(pathIdx && pathState && onStep);
+  const frontierFor = (trackId: string): PathLeaf | undefined => (pathIdx ? frontierOf(pathIdx, records, trackId) : undefined);
+  const pathLeaf = (id: string) => pathIdx?.leaves.find((l) => l.id === id);
+  const stepsOf = (l?: PathLeaf) => (l && pathState ? leafSteps(l, records, pathState, arcade) : undefined);
   const [path, setPath] = useState<{ track?: string; group?: string; leaf?: string }>(() => {
     const t = initialPath?.track;
     if (!t) return {};
@@ -262,22 +307,29 @@ function CoverageCards({ visible, records, onSelectQuestion, startFor, onReadIde
                       <span className="font-semibold text-ink">{tc.answered}</span> of {tc.total} answered
                       {tc.wrong + tc.partial > 0 && <span className="text-warn-ink"> · {tc.wrong + tc.partial} to fix</span>}
                     </div>
+                    {pathIdx && <div className="text-[11px] text-subtle">{pathPositionLabel(pathIdx, frontierFor(t.id))}</div>}
                   </div>
                   <PlayBtn label={t.label} onClick={() => startFor(t)} />
                 </div>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {t.groups.map((g) => {
                     const gc = countStatuses(flattenTreeQuestions(t, g), records);
+                    const isNext = frontierFor(t.id)?.group === g.label;
                     return (
                       <button
                         key={g.id}
                         type="button"
                         onClick={() => setPath({ track: t.id, group: g.id })}
                         aria-label={ariaFor(`${t.label} › ${g.label}`, gc)}
-                        className="flex min-h-[44px] flex-col justify-center gap-1.5 rounded-xl border border-line bg-raised/40 px-3 py-2 text-left transition hover:border-brand/50"
+                        className={`flex min-h-[44px] flex-col justify-center gap-1.5 rounded-xl border bg-raised/40 px-3 py-2 text-left transition hover:border-brand/50 ${
+                          isNext ? 'border-brand/60' : 'border-line'
+                        }`}
                       >
                         <span className="flex items-baseline justify-between gap-2 text-xs">
-                          <span className="font-medium leading-tight text-ink">{g.label}</span>
+                          <span className="font-medium leading-tight text-ink">
+                            {g.label}
+                            {isNext && <span className="ml-1.5 rounded-full bg-brand-soft px-1.5 py-px text-[10px] font-semibold text-brand-ink">Next</span>}
+                          </span>
                           <span className="tabular-nums text-muted">{gc.answered}/{gc.total}</span>
                         </span>
                         <MiniBar c={gc} className="h-1" />
@@ -296,11 +348,19 @@ function CoverageCards({ visible, records, onSelectQuestion, startFor, onReadIde
   if (leaf) {
     const lc = countStatuses(leaf.questions, records);
     const leafCard = cardForLeaf(track.id, leaf.group, leaf.label);
+    const frontier = frontierFor(track.id);
+    const isNext = pathOn && frontier?.id === leaf.id;
+    const pl = pathLeaf(leaf.id);
     return (
       <div className="space-y-3">
         {anchor}
         {Breadcrumb}
-        {leafCard && onReadIdea && <IdeaBanner card={leafCard} onRead={() => onReadIdea(leafCard.id)} />}
+        {pathIdx && pl && <p className="text-sm text-muted">{pathPositionLabel(pathIdx, pl)}</p>}
+        {isNext && pl ? (
+          <NextPanel steps={stepsOf(pl)!} onStep={onStep!} onAnswer={() => startFor(track, group, leaf)} />
+        ) : (
+          leafCard && onReadIdea && <IdeaBanner card={leafCard} onRead={() => onReadIdea(leafCard.id)} />
+        )}
         <div className="card overflow-hidden">
           <div className="flex items-center gap-3 border-b border-line p-4">
             <div className="min-w-0 flex-1 space-y-2">
@@ -316,10 +376,25 @@ function CoverageCards({ visible, records, onSelectQuestion, startFor, onReadIde
   }
 
   const groups = group ? [group] : track.groups;
+  const frontier = frontierFor(track.id);
+  const showNext = pathOn && frontier && (!group || group.label === frontier.group);
   return (
     <div className="space-y-3">
       {anchor}
       {Breadcrumb}
+      {pathIdx && frontier && <p className="text-sm text-muted">{pathPositionLabel(pathIdx, frontier)}</p>}
+      {showNext && frontier && (
+        <NextPanel
+          steps={stepsOf(frontier)!}
+          onStep={onStep!}
+          onAnswer={() => {
+            const g = track.groups.find((x) => x.label === frontier.group);
+            const l = g?.leaves.find((x) => x.id === frontier.id);
+            startFor(track, g, l);
+          }}
+        />
+      )}
+      {group && <div className="eyebrow pt-1">{track.id === 'SQL' || /^Chapter/.test(group.leaves[0]?.label ?? '') ? 'Chapters in path order' : 'In path order'}</div>}
       {groups.map((g) => {
         const groupCard = cardForGroup(track.id, g.label);
         return (
@@ -334,13 +409,15 @@ function CoverageCards({ visible, records, onSelectQuestion, startFor, onReadIde
               )}
             </div>
           )}
-          {group && groupCard && onReadIdea && <IdeaBanner card={groupCard} onRead={() => onReadIdea(groupCard.id)} />}
+          {group && groupCard && onReadIdea && !showNext && <IdeaBanner card={groupCard} onRead={() => onReadIdea(groupCard.id)} />}
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {g.leaves.map((l) => {
               const lc = countStatuses(l.questions, records);
               const chapterCard = groupCard ? undefined : cardForLeaf(track.id, g.label, l.label);
+              const isNext = pathOn && frontier?.id === l.id;
+              const ls = pathOn ? stepsOf(pathLeaf(l.id)) : undefined;
               return (
-                <div key={l.id} className="card flex items-center transition hover:border-brand/50">
+                <div key={l.id} className={`card flex items-center transition hover:border-brand/50 ${isNext ? 'border-brand/60 ring-1 ring-brand/30' : ''}`}>
                   <button
                     type="button"
                     onClick={() => setPath({ track: track.id, group: g.id, leaf: l.id })}
@@ -349,7 +426,15 @@ function CoverageCards({ visible, records, onSelectQuestion, startFor, onReadIde
                     <Ring value={pct(lc)} size={44} stroke={5} />
                     <span className="min-w-0 flex-1">
                       <span className="line-clamp-2 text-sm font-medium leading-snug">{shortLeaf(l.label)}</span>
-                      <span className="text-xs text-muted">{lc.answered}/{lc.total} answered</span>
+                      <span className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
+                        {isNext && <span className="chip bg-brand-soft px-1.5 py-0 text-[10px] text-brand-ink">Next</span>}
+                        {lc.answered}/{lc.total} answered
+                      </span>
+                      {ls && (
+                        <span className="mt-0.5 block">
+                          <StepLine steps={ls} />
+                        </span>
+                      )}
                     </span>
                   </button>
                   {chapterCard && onReadIdea && (
@@ -379,7 +464,7 @@ function CoverageCards({ visible, records, onSelectQuestion, startFor, onReadIde
  * Coverage map: one card per track (progress ring + group chips). Tapping a chip drills down
  * with breadcrumbs: track › group › problem/chapter/topic › questions.
  */
-export const CoverageTree: React.FC<Props> = ({ questions, records, onSelectQuestion, onStartDrill, onReadIdea, initialPath }) => {
+export const CoverageTree: React.FC<Props> = ({ questions, records, onSelectQuestion, onStartDrill, onReadIdea, initialPath, path, pathState, arcade, onStep }) => {
   const [filter, setFilter] = useState<'all' | 'unanswered'>('all');
   const [query, setQuery] = useState('');
 
@@ -475,6 +560,10 @@ export const CoverageTree: React.FC<Props> = ({ questions, records, onSelectQues
             startFor={startFor}
             onReadIdea={onReadIdea}
             initialPath={initialPath}
+            path={path}
+            pathState={pathState}
+            arcade={arcade}
+            onStep={onStep}
           />
           {term && (
             <div className="card overflow-hidden">

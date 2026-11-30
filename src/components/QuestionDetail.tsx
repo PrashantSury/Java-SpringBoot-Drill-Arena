@@ -7,8 +7,8 @@ import { hasAttempted } from '../utils/gating';
 import { AttemptPanel } from './AttemptPanel';
 import { InlineMarkdown, Markdown } from './Markdown';
 import { StatusBadge, TrackChip } from './ui';
-import { IdeaOffer } from './IdeaOffer';
-import { cardForQuestion } from '../utils/cards';
+import { RecoveryPanel } from './Steps';
+import type { LeafSteps, StepId } from '../utils/steps';
 
 interface Props {
   question: Question;
@@ -17,13 +17,15 @@ interface Props {
   onAttempt: (key: string, answerText: string) => Promise<void>;
   onRate: (key: string, rating: Rating, answerText: string) => Promise<void>;
   onReadIdea?: (cardId: string) => void;
+  steps?: LeafSteps;
+  onStep?: (steps: LeafSteps, id: StepId) => void;
 }
 
 const fmt = (iso?: string) =>
   iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : null;
 
-export const QuestionDetail: React.FC<Props> = ({ question, record, onBack, onAttempt, onRate, onReadIdea }) => {
-  const card = cardForQuestion(question);
+export const QuestionDetail: React.FC<Props> = ({ question, record, onBack, onAttempt, onRate, steps, onStep }) => {
+  const [retryNonce, setRetryNonce] = React.useState(0);
   const status = getEffectiveStatus(question, record);
   const meta = [
     { icon: CalendarClock, label: 'First asked', value: question.firstAsked || '—' },
@@ -88,11 +90,21 @@ export const QuestionDetail: React.FC<Props> = ({ question, record, onBack, onAt
           record={record}
           onAttempt={onAttempt}
           onRate={onRate}
+          retryNonce={retryNonce}
         />
-        {card && onReadIdea && (record?.rating === 'missed' || record?.rating === 'shaky') && (
-          <IdeaOffer card={card} rating={record.rating} onRead={() => onReadIdea(card.id)} />
-        )}
       </article>
+      {steps?.card && onStep && (record?.rating === 'missed' || record?.rating === 'shaky') && (
+        <RecoveryPanel
+          question={question}
+          rating={record.rating}
+          steps={steps}
+          onStep={(id) => onStep(steps, id)}
+          onReanswer={() => {
+            setRetryNonce((n) => n + 1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      )}
     </div>
   );
 };

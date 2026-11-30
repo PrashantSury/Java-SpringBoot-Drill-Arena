@@ -22,6 +22,23 @@ import { trackDisplayName } from './components/ui';
 import { LocalProgressStorage, exportUpdatedMarkdown } from './storage/LocalProgressStorage';
 import { EMPTY_STATE, Rating, UserProgressState } from './storage/ProgressStorage';
 import { buildPriorityQueue, isDueForReview } from './utils/queue';
+import {
+  buildPathPlan,
+  choosePathTrack,
+  clearPathChoice,
+  leafForCard,
+  leafLabel,
+  markCardOpened,
+  markFrameWalked,
+  pathIndexFor,
+  PathLeaf,
+  PathState,
+  readPathState,
+  writePathState,
+} from './utils/path';
+import { leafSteps, LeafSteps, StepId } from './utils/steps';
+import { cardById } from './utils/cards';
+import { PathStrip } from './components/Steps';
 import { Dashboard } from './components/Dashboard';
 import { CoverageDrillFilter } from './components/CoverageTree';
 import { DrillView } from './components/DrillView';
@@ -30,11 +47,12 @@ import { QuestionDetail } from './components/QuestionDetail';
 import { AddQuestionModal } from './components/AddQuestionModal';
 import { SearchView } from './components/SearchView';
 import { ConceptCardView, CoverageFocus } from './components/ConceptCardView';
-import { ArcadeView } from './components/arcade/ArcadeView';
+import { ArcadeContext, ArcadeView } from './components/arcade/ArcadeView';
 import { ArcadeSave, readSave, writeSave } from './arcade/state';
 
 const questions = questionsData as Question[];
 const storage = new LocalProgressStorage();
+const pathIndex = pathIndexFor(questions);
 const THEME_KEY = 'drill_arena_theme';
 
 type Tab = 'dashboard' | 'drill' | 'topics' | 'arcade' | 'search';
@@ -73,6 +91,19 @@ export default function App() {
   const [coverageGroup, setCoverageGroup] = useState('');
   const [coverageLeaf, setCoverageLeaf] = useState('');
   const [todaysTen, setTodaysTen] = useState(false);
+  /** Continue: the current track's path queue (same rules as Today's 10, no limit of 10). */
+  const [continuePath, setContinuePath] = useState(false);
+  // Path hints (chosen track, cards opened, frames walked) live under their own key; never bank progress.
+  const [pathState, setPathStateRaw] = useState<PathState>(readPathState);
+  const setPath = useCallback((fn: (s: PathState) => PathState) => {
+    setPathStateRaw((s) => {
+      const next = fn(s);
+      if (next !== s) writePathState(next);
+      return next;
+    });
+  }, []);
+  const [cardCtx, setCardCtx] = useState<{ leafId?: string; focus?: StepId }>({});
+  const [arcadeCtx, setArcadeCtx] = useState<{ leafId: string; problemId: string } | null>(null);
   const [sessionNonce, setSessionNonce] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -136,8 +167,14 @@ export default function App() {
   const allConcepts = useMemo(() => Array.from(new Set(questions.flatMap((q) => q.concepts))).sort(), []);
   const dueCount = useMemo(() => Object.values(state.records).filter((r) => isDueForReview(r)).length, [state.records]);
 
+  const plan = useMemo(() => buildPathPlan(pathIndex, state.records, pathState, { limit: 10 }), [state.records, pathState]);
+  const pathMode = todaysTen || continuePath;
+
   const priorityQueue = useMemo(() => {
-    const base = buildPriorityQueue(questions, state.records).filter((q) => {
+    if (todaysTen || continuePath) {
+      return buildPathPlan(pathIndex, state.records, pathState, { limit: todaysTen ? 10 : undefined }).items;
+    }
+    const base = buildPriorityQueue(questions, state.records, pathIndex).filter((q) => {
       if (trackFilter && q.track !== trackFilter) return false;
       if (topicFilter && q.topic !== topicFilter) return false;
       if (conceptFilter && !q.concepts.includes(conceptFilter)) return false;
@@ -145,27 +182,51 @@ export default function App() {
       if (coverageLeaf && q.coverage?.leaf !== coverageLeaf) return false;
       return true;
     });
-    return todaysTen ? base.slice(0, 10) : base;
-  }, [state.records, trackFilter, topicFilter, conceptFilter, coverageGroup, coverageLeaf, todaysTen]);
+    return base;
+  }, [state.records, trackFilter, topicFilter, conceptFilter, coverageGroup, coverageLeaf, todaysTen, continuePath, pathState]);
 
-  const sessionKey = `${trackFilter}|${topicFilter}|${conceptFilter}|${coverageGroup}|${coverageLeaf}|${todaysTen}|${sessionNonce}`;
+  const sessionKey = `${trackFilter}|${topicFilter}|${conceptFilter}|${coverageGroup}|${coverageLeaf}|${todaysTen}|${continuePath}|${pathMode ? pathState.track ?? '' : ''}|${sessionNonce}`;
 
   const startDrill = (f?: CoverageDrillFilter) => {
+    // Start here, Continue and a Coverage drill on a track make it the current track.
+    if (f?.track) setPath((s) => choosePathTrack(s, f.track!));
+    setContinuePath(Boolean(f?.continuePath));
+    setArcadeCtx(null);
     setTrackFilter(f?.track ?? '');
     setTopicFilter(f?.topic ?? '');
     setConceptFilter(f?.concept ?? '');
     setCoverageGroup(f?.coverageGroup ?? '');
     setCoverageLeaf(f?.coverageLeaf ?? '');
-    setTodaysTen(Boolean(f?.todaysTen));
+    setTodaysTen(Boolean(f?.todaysTen) && !f?.continuePath);
     setSessionNonce((n) => n + 1);
     setSelectedKey(null);
     setCardId(null);
     setTab('drill');
   };
 
-  const openCard = (id: string) => {
+  const openCard = (id: string, leaf?: PathLeaf, focus?: StepId) => {
     setSelectedKey(null);
+    setCardCtx({ leafId: leaf?.id, focus });
     setCardId(id);
+  };
+  const stepsOf = (leaf?: PathLeaf) => (leaf ? leafSteps(leaf, state.records, pathState, arcade) : undefined);
+  const stepsForQuestion = (q: Question) => stepsOf(pathIndex.leafOf(q.key));
+  const continueTrack = (track: string) => startDrill({ track, continuePath: true });
+  const drillLeaf = (leaf: PathLeaf) => startDrill({ track: leaf.track, coverageGroup: leaf.group, coverageLeaf: leaf.leaf });
+  const openArcadeFor = (leaf: PathLeaf, problemId: string) => {
+    setSelectedKey(null);
+    setCardId(null);
+    setArcadeCtx({ leafId: leaf.id, problemId });
+    setTab('arcade');
+  };
+  /** Read / Practice / Answer for a topic. Reading, walking the picture and Arcade never touch bank progress. */
+  const doStep = (steps: LeafSteps, id: StepId) => {
+    if (id === 'read' && steps.card) return openCard(steps.card.id, steps.leaf);
+    if (id === 'practice') {
+      if (steps.practiceKind === 'arcade' && steps.arcade) return openArcadeFor(steps.leaf, steps.arcade.id);
+      if (steps.card) return openCard(steps.card.id, steps.leaf, 'practice');
+    }
+    return drillLeaf(steps.leaf);
   };
   const focusCoverage = (focus: CoverageFocus) => {
     setCardId(null);
@@ -199,6 +260,8 @@ export default function App() {
     if (!file) return;
     try {
       setState(await storage.importState(await file.text()));
+      // The imported attempts decide the current track from now on.
+      setPath(clearPathChoice);
       flash('Progress imported');
     } catch (err) {
       flash(err instanceof Error ? err.message : 'Import failed');
@@ -209,8 +272,29 @@ export default function App() {
   const goTab = (id: Tab) => {
     setSelectedKey(null);
     setCardId(null);
+    setArcadeCtx(null);
     setTab(id);
   };
+
+  const cardEntry = cardId ? cardById(cardId) : undefined;
+  const cardLeaf = cardEntry
+    ? (cardCtx.leafId && pathIndex.leaves.find((l) => l.id === cardCtx.leafId)) || leafForCard(pathIndex, state.records, cardEntry)
+    : undefined;
+  const cardSteps = stepsOf(cardLeaf);
+  const arcadeLeaf = arcadeCtx ? pathIndex.leaves.find((l) => l.id === arcadeCtx.leafId) : undefined;
+  const arcadeSteps = stepsOf(arcadeLeaf);
+  const arcadeContext: ArcadeContext | null =
+    arcadeCtx && arcadeLeaf && arcadeSteps
+      ? {
+          label: leafLabel(arcadeLeaf),
+          problemId: arcadeCtx.problemId,
+          steps: arcadeSteps,
+          onBack: () => arcadeSteps.card && openCard(arcadeSteps.card.id, arcadeLeaf),
+          onAnswer: () => drillLeaf(arcadeLeaf),
+        }
+      : null;
+  const stripSteps = pathMode ? stepsOf(plan.frontier) : coverageLeaf ? stepsOf(pathIndex.leaves.find((l) => l.track === trackFilter && l.group === coverageGroup && l.leaf === coverageLeaf)) : undefined;
+  const pathLabel = pathMode ? `${todaysTen ? "Today's 10" : 'Continue'} · ${plan.frontier ? leafLabel(plan.frontier) : ''}` : '';
 
   return (
     <div className="min-h-screen lg:flex">
@@ -314,6 +398,8 @@ export default function App() {
               onAttempt={handleAttempt}
               onRate={handleRate}
               onReadIdea={openCard}
+              steps={stepsForQuestion(selectedQuestion)}
+              onStep={doStep}
             />
           ) : cardId ? (
             <ConceptCardView
@@ -325,6 +411,16 @@ export default function App() {
               onBack={() => setCardId(null)}
               onCrumb={focusCoverage}
               onStartDrill={startDrill}
+              steps={cardSteps}
+              walked={pathState.frames[cardId]?.walked}
+              focus={cardCtx.focus}
+              onOpened={(id) => setPath((s) => markCardOpened(s, id))}
+              onFrame={(id, i, total) => setPath((s) => markFrameWalked(s, id, i, total))}
+              onPractice={(problemId) => {
+                if (!cardLeaf) return;
+                const pid = problemId ?? cardSteps?.arcade?.id;
+                if (pid) openArcadeFor(cardLeaf, pid);
+              }}
             />
           ) : tab === 'dashboard' ? (
             <div className="space-y-8">
@@ -336,6 +432,12 @@ export default function App() {
                 onSelectQuestion={setSelectedKey}
                 onReadIdea={openCard}
                 coverageFocus={coverageFocus}
+                path={pathIndex}
+                pathState={pathState}
+                plan={plan}
+                arcade={arcade}
+                onStep={doStep}
+                onContinue={continueTrack}
               />
               <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
@@ -371,7 +473,7 @@ export default function App() {
               </section>
             </div>
           ) : tab === 'drill' ? null : tab === 'arcade' ? (
-            <ArcadeView save={arcade} setSave={setArcade} onTitle={setArcadeTitle} />
+            <ArcadeView save={arcade} setSave={setArcade} onTitle={setArcadeTitle} context={arcadeContext} />
           ) : tab === 'topics' ? (
             <TopicMap
               questions={questions}
@@ -388,12 +490,20 @@ export default function App() {
             // Kept mounted while a question or a card is open, so the session keeps its place.
             <div className={selectedQuestion || cardId ? 'hidden' : ''}>
             <div className="space-y-5">
+              {stripSteps && <PathStrip steps={stripSteps} onStep={(id) => doStep(stripSteps, id)} />}
               <div className="card flex flex-wrap items-center gap-2 p-3">
                 <select
-                  value={trackFilter}
+                  value={pathMode ? plan.track : trackFilter}
                   onChange={(e) => {
-                    setTrackFilter(e.target.value);
+                    const t = e.target.value;
+                    setTrackFilter(t);
                     setTopicFilter('');
+                    // Picking a track in the Drill filter makes it the current track.
+                    if (t) setPath((s) => choosePathTrack(s, t));
+                    else {
+                      setTodaysTen(false);
+                      setContinuePath(false);
+                    }
                   }}
                   aria-label="Filter by track"
                   className="field w-auto min-w-[140px] flex-1 sm:flex-none"
@@ -406,8 +516,12 @@ export default function App() {
                   ))}
                 </select>
                 <select
-                  value={topicFilter}
-                  onChange={(e) => setTopicFilter(e.target.value)}
+                  value={pathMode ? '' : topicFilter}
+                  onChange={(e) => {
+                    setTopicFilter(e.target.value);
+                    setTodaysTen(false);
+                    setContinuePath(false);
+                  }}
                   aria-label="Filter by topic"
                   className="field w-auto min-w-[140px] flex-1 sm:max-w-[260px]"
                 >
@@ -419,8 +533,12 @@ export default function App() {
                   ))}
                 </select>
                 <select
-                  value={conceptFilter}
-                  onChange={(e) => setConceptFilter(e.target.value)}
+                  value={pathMode ? '' : conceptFilter}
+                  onChange={(e) => {
+                    setConceptFilter(e.target.value);
+                    setTodaysTen(false);
+                    setContinuePath(false);
+                  }}
                   aria-label="Filter by concept"
                   className="field w-auto min-w-[140px] flex-1 sm:max-w-[240px]"
                 >
@@ -433,12 +551,28 @@ export default function App() {
                 </select>
                 <button
                   type="button"
-                  onClick={() => setTodaysTen((t) => !t)}
+                  onClick={() => {
+                    const on = !todaysTen;
+                    setTodaysTen(on);
+                    setContinuePath(false);
+                    if (on) {
+                      setTopicFilter('');
+                      setConceptFilter('');
+                      setCoverageGroup('');
+                      setCoverageLeaf('');
+                    }
+                  }}
                   aria-pressed={todaysTen}
                   className={`btn min-h-[44px] border ${todaysTen ? 'border-brand bg-brand-soft text-brand-ink' : 'border-line text-muted hover:text-ink'}`}
                 >
                   <Zap className="h-4 w-4" /> Today's 10
                 </button>
+                {pathMode && (
+                  <span className="min-w-0 basis-full text-xs text-muted sm:basis-auto" data-testid="path-label">
+                    {pathLabel}
+                    {plan.fellThrough && ` · ${trackDisplayName(plan.current)} is clear`}
+                  </span>
+                )}
               </div>
               <DrillView
                 queue={priorityQueue}
@@ -448,6 +582,8 @@ export default function App() {
                 onRate={handleRate}
                 onSelectQuestion={setSelectedKey}
                 onReadIdea={openCard}
+                stepsFor={stepsForQuestion}
+                onStep={doStep}
               />
             </div>
             </div>
@@ -507,7 +643,7 @@ const Brand: React.FC<{ compact?: boolean }> = ({ compact }) => (
       <div className="font-semibold tracking-tight">Drill Arena</div>
       {!compact && (
         <div className="flex items-center gap-1 text-xs text-muted">
-          <BookOpenCheck className="h-3 w-3" aria-hidden /> attempt first, then learn
+          <BookOpenCheck className="h-3 w-3" aria-hidden /> Read. Practice. Answer.
         </div>
       )}
     </div>
