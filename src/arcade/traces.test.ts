@@ -4,6 +4,7 @@ import { buildRound, keySteps } from './state';
 import { MODES } from './types';
 import questions from '../data/questions.json';
 import answers from '../data/answers.json';
+import { levelOrder, randomTreeText } from './problems/kit';
 
 /** Small deterministic RNG so fuzz inputs are the same every run. */
 function rng(seed: number) {
@@ -160,6 +161,154 @@ FUZZ['valid-sudoku'] = (r) => {
 for (const id of ['next-greater', 'daily-temperatures', 'next-smaller', 'what-the-pop-is-for', 'stock-span', 'largest-rectangle']) {
   FUZZ[id] = (r) => `[${list(r, ri(r, 2, 7), 1, 9).join(', ')}]`;
 }
+
+// ---------- Sliding Window
+const word = (r: () => number, n: number, abc: string) => Array.from({ length: n }, () => abc[ri(r, 0, abc.length - 1)]).join('');
+FUZZ['max-sum-k'] = (r) => { const a = list(r, ri(r, 1, 8), -9, 15); return `[${a.join(', ')}] ; ${ri(r, 1, a.length)}`; };
+FUZZ['buy-sell-stock'] = (r) => `[${list(r, ri(r, 1, 8), 0, 30).join(', ')}]`;
+FUZZ['longest-unique'] = (r) => word(r, ri(r, 1, 10), 'abcde');
+FUZZ['min-subarray-sum'] = (r) => `[${list(r, ri(r, 1, 8), 1, 9).join(', ')}] ; ${ri(r, 1, 25)}`;
+FUZZ['permutation-in-string'] = (r) => { const s = word(r, ri(r, 2, 9), 'abcd'); const m = ri(r, 1, Math.min(4, s.length)); const i = ri(r, 0, s.length - m); const p = r() < 0.5 ? [...s.slice(i, i + m)].sort(() => r() - 0.5).join('') : word(r, m, 'abcd'); return `${p} ; ${s}`; };
+FUZZ['char-replacement'] = (r) => `${word(r, ri(r, 1, 9), 'ABC')} ; ${ri(r, 0, 3)}`;
+FUZZ['when-to-record'] = (r) => `[${list(r, ri(r, 1, 8), 1, 9).join(', ')}] ; ${ri(r, 1, 20)}`;
+FUZZ['min-window'] = (r) => `${word(r, ri(r, 1, 9), 'abcd')} ; ${word(r, ri(r, 1, 3), 'abcd')}`;
+FUZZ['window-max'] = FUZZ['max-sum-k'];
+
+// ---------- Linked List
+const sortedL = (r: () => number, n: number) => list(r, n, -5, 15).sort((a, b) => a - b);
+const lst = (a: number[]) => `[${a.join(', ')}]`;
+FUZZ['reverse-list'] = (r) => lst(list(r, ri(r, 1, 7), -9, 20));
+FUZZ['merge-two'] = (r) => `${lst(sortedL(r, ri(r, 0, 5)))} ; ${lst(sortedL(r, ri(r, 0, 5)))}`;
+FUZZ['list-cycle'] = (r) => { const n = ri(r, 1, 8); return `${lst(list(r, n, 0, 20))} ; ${r() < 0.4 ? -1 : ri(r, 0, n - 1)}`; };
+FUZZ['reorder-list'] = (r) => lst(list(r, ri(r, 2, 8), -9, 20));
+FUZZ['remove-nth'] = (r) => { const n = ri(r, 1, 7); return `${lst(list(r, n, 0, 20))} ; ${ri(r, 1, n)}`; };
+FUZZ['copy-random'] = (r) => { const n = ri(r, 1, 5); return `[${Array.from({ length: n }, () => `[${ri(r, -9, 20)}, ${r() < 0.3 ? 'null' : ri(r, 0, n - 1)}]`).join(', ')}]`; };
+FUZZ['add-two'] = (r) => { const d = () => { const a = list(r, ri(r, 1, 5), 0, 9); if (a.length > 1 && a[a.length - 1] === 0) a[a.length - 1] = ri(r, 1, 9); return lst(a); }; return `${d()} ; ${d()}`; };
+FUZZ['lru-cache'] = (r) => { const ops = Array.from({ length: ri(r, 1, 8) }, () => (r() < 0.55 ? `put ${ri(r, 0, 4)} ${ri(r, 0, 99)}` : `get ${ri(r, 0, 4)}`)); if (!ops.some((o) => o.startsWith('get'))) ops[ops.length - 1] = `get ${ri(r, 0, 4)}`; return `${ri(r, 1, 3)} ; ${ops.join(', ')}`; };
+FUZZ['merge-k'] = (r) => Array.from({ length: ri(r, 2, 4) }, () => lst(sortedL(r, ri(r, 0, 3)))).join(' ; ');
+FUZZ['reverse-k-group'] = (r) => { const n = ri(r, 1, 8); return `${lst(list(r, n, 0, 20))} ; ${ri(r, 1, n)}`; };
+
+// ---------- Trees
+const tr = (r: () => number, lo = 1, hi = 30) => randomTreeText(r, { levels: r() < 0.7 ? 3 : 4, lo, hi, fill: r() < 0.7 ? 0.6 : 0.4 });
+const bstHeap = (r: () => number, n: number) => {
+  const h: (number | null)[] = Array(15).fill(null);
+  const used = new Set<number>();
+  for (let k = 0; k < n; k++) {
+    const v = ri(r, 1, 30);
+    if (used.has(v)) continue;
+    let i = 0;
+    while (i < 15 && h[i] !== null) i = v < (h[i] as number) ? 2 * i + 1 : 2 * i + 2;
+    if (i < 15) {
+      h[i] = v;
+      used.add(v);
+    }
+  }
+  return h;
+};
+const bst = (r: () => number) => levelOrder(bstHeap(r, ri(r, 1, 8)));
+const bstVals = (s: string) => s.replace(/[[\]]/g, '').split(',').map((x) => x.trim()).filter((x) => x && x !== 'null');
+FUZZ['invert-tree'] = (r) => tr(r);
+FUZZ['max-depth'] = (r) => tr(r);
+FUZZ['diameter'] = (r) => tr(r);
+FUZZ['balanced-tree'] = (r) => tr(r);
+FUZZ['same-tree'] = (r) => { const a = tr(r, 1, 4); return `${a} ; ${r() < 0.4 ? a : tr(r, 1, 4)}`; };
+FUZZ['subtree-of'] = (r) => { const a = tr(r, 1, 5); const b = randomTreeText(r, { levels: ri(r, 1, 2), lo: 1, hi: 5 }); return `${a} ; ${b}`; };
+FUZZ['lca-bst'] = (r) => { const t = bst(r); const v = bstVals(t); const p = v[ri(r, 0, v.length - 1)]; const q = v[ri(r, 0, v.length - 1)]; return `${t} ; ${p} ; ${q}`; };
+FUZZ['level-order'] = (r) => tr(r);
+FUZZ['right-side'] = (r) => tr(r);
+FUZZ['good-nodes'] = (r) => tr(r, 1, 9);
+FUZZ['validate-bst'] = (r) => (r() < 0.5 ? bst(r) : tr(r));
+FUZZ['kth-smallest'] = (r) => { const t = bst(r); return `${t} ; ${ri(r, 1, bstVals(t).length)}`; };
+FUZZ['build-tree'] = (r) => {
+  const vals = [...new Set(list(r, 9, 1, 30))];
+  const h = randomTreeText(r, { levels: r() < 0.6 ? 3 : 4, lo: 1, hi: 1, fill: 0.5 });
+  const heap = h.replace(/[[\]]/g, '').split(',').map((x) => x.trim());
+  let k = 0;
+  const lab = heap.map((x) => (x === 'null' ? 'null' : String(vals[k++] ?? 99 + k)));
+  // rebuild as nodes from level order to get pre/in
+  type N = { v: string; l: N | null; r: N | null };
+  const root: N = { v: lab[0], l: null, r: null };
+  const q: N[] = [root];
+  let i = 1;
+  while (q.length && i < lab.length) {
+    const n = q.shift()!;
+    for (const side of ['l', 'r'] as const) {
+      if (i < lab.length && lab[i] !== 'null') { n[side] = { v: lab[i], l: null, r: null }; q.push(n[side]!); }
+      i++;
+    }
+  }
+  const pre = (n: N | null): string[] => (n ? [n.v, ...pre(n.l), ...pre(n.r)] : []);
+  const ino = (n: N | null): string[] => (n ? [...ino(n.l), n.v, ...ino(n.r)] : []);
+  const p = pre(root);
+  const o = ino(root);
+  if (r() < 0.1) o.reverse();
+  return `[${p.join(', ')}] ; [${o.join(', ')}]`;
+};
+FUZZ['max-path-sum'] = (r) => tr(r, -9, 9);
+FUZZ['serialize-tree'] = (r) => tr(r);
+
+// ---------- Heap
+FUZZ['kth-stream'] = (r) => { const k = ri(r, 1, 4); const n = ri(r, k - 1, 5); return `${k} ; ${lst(list(r, n, -20, 30))} ; ${lst(list(r, ri(r, 1, 9 - n), -20, 30))}`; };
+FUZZ['last-stone'] = (r) => lst(list(r, ri(r, 1, 8), 1, 20));
+FUZZ['k-closest'] = (r) => {
+  const pts: [number, number][] = [];
+  const seen = new Set<number>();
+  for (let t = 0; t < 40 && pts.length < ri(r, 1, 6); t++) { const p: [number, number] = [ri(r, -6, 6), ri(r, -6, 6)]; const d = p[0] * p[0] + p[1] * p[1]; if (!seen.has(d)) { seen.add(d); pts.push(p); } }
+  return `[${pts.map((p) => `[${p[0]}, ${p[1]}]`).join(', ')}] ; ${ri(r, 1, pts.length)}`;
+};
+FUZZ['kth-largest'] = (r) => { const n = ri(r, 1, 8); return `${lst(list(r, n, -20, 30))} ; ${ri(r, 1, n)}`; };
+FUZZ['task-scheduler'] = (r) => `${Array.from({ length: ri(r, 1, 12) }, () => 'ABCDE'[ri(r, 0, ri(r, 0, 4))]).join('')} ; ${ri(r, 0, 4)}`;
+FUZZ['design-twitter'] = (r) => {
+  const ops: string[] = [];
+  let id = 1;
+  for (let k = ri(r, 1, 7); k > 0; k--) {
+    const x = r();
+    if (x < 0.45) ops.push(`post ${ri(r, 1, 3)} ${(id += ri(r, 1, 9))}`);
+    else if (x < 0.65) { const a = ri(r, 1, 3); ops.push(`follow ${a} ${(a % 3) + 1}`); }
+    else if (x < 0.75) { const a = ri(r, 1, 3); ops.push(`unfollow ${a} ${(a % 3) + 1}`); }
+    else ops.push(`feed ${ri(r, 1, 3)}`);
+  }
+  ops.push(`feed ${ri(r, 1, 3)}`);
+  return ops.join(', ');
+};
+FUZZ['find-median'] = (r) => lst(list(r, ri(r, 1, 8), -20, 30));
+
+// ---------- Backtracking
+const distinct = (r: () => number, n: number, lo: number, hi: number) => { const s = new Set<number>(); for (let t = 0; t < 30 && s.size < n; t++) s.add(ri(r, lo, hi)); return [...s]; };
+FUZZ['subsets'] = (r) => lst(distinct(r, ri(r, 1, 3), -20, 20));
+FUZZ['combination-sum'] = (r) => `${lst(distinct(r, ri(r, 1, 3), 2, 9))} ; ${ri(r, 1, 10)}`;
+FUZZ['permutations'] = (r) => lst(distinct(r, ri(r, 1, 3), -20, 20));
+FUZZ['subsets-ii'] = (r) => lst(list(r, ri(r, 1, 4), 1, 3));
+FUZZ['combination-sum-ii'] = (r) => `${lst(list(r, ri(r, 1, 5), 1, 5))} ; ${ri(r, 1, 9)}`;
+FUZZ['word-search'] = (r) => {
+  const R = ri(r, 1, 3);
+  const C = ri(r, 1, 4);
+  const rows = Array.from({ length: R }, () => Array.from({ length: C }, () => 'abc'[ri(r, 0, 2)]).join(''));
+  return `${rows.join(', ')} ; ${Array.from({ length: ri(r, 2, 4) }, () => 'abc'[ri(r, 0, 2)]).join('')}`;
+};
+FUZZ['palindrome-partition'] = (r) => Array.from({ length: ri(r, 1, 4) }, () => 'ab'[ri(r, 0, 1)]).join('');
+FUZZ['phone-letters'] = (r) => Array.from({ length: ri(r, 1, 2) }, () => String(ri(r, 2, 9))).join('');
+FUZZ['n-queens'] = (r) => String(ri(r, 1, 4));
+
+// ---------- Tries
+const tw = (r: () => number, lo: number, hi: number) => Array.from({ length: ri(r, lo, hi) }, () => 'abc'[ri(r, 0, 2)]).join('');
+FUZZ['implement-trie'] = (r) => {
+  const ops = Array.from({ length: ri(r, 1, 6) }, () => { const x = r(); return `${x < 0.5 ? 'insert' : x < 0.8 ? 'search' : 'startsWith'} ${tw(r, 1, 3)}`; });
+  ops.push(`search ${tw(r, 1, 3)}`);
+  return ops.join(', ');
+};
+FUZZ['add-search-words'] = (r) => {
+  const ops = Array.from({ length: ri(r, 1, 4) }, () => `add ${tw(r, 1, 3)}`);
+  for (let k = ri(r, 1, 2); k > 0; k--) ops.push(`search ${Array.from({ length: ri(r, 1, 3) }, () => 'abc.'[ri(r, 0, 3)]).join('')}`);
+  return ops.join(', ');
+};
+FUZZ['word-search-ii'] = (r) => {
+  const R = ri(r, 1, 2);
+  const C = ri(r, 1, 3);
+  const rows = Array.from({ length: R }, () => Array.from({ length: C }, () => 'abcd'[ri(r, 0, 3)]).join(''));
+  const words = [...new Set(Array.from({ length: ri(r, 1, 3) }, () => Array.from({ length: ri(r, 2, 3) }, () => 'abcd'[ri(r, 0, 3)]).join('')))];
+  return `${rows.join(', ')} ; ${words.join(', ')}`;
+};
 
 describe('arcade catalog', () => {
   it('has ten patterns in the agreed order', () => {

@@ -20,7 +20,7 @@ describe('Arcade Start here and topic practice', () => {
     expect(arcadeForLeaf('DSA', 'Arrays & Hashing', 'Contains Duplicate')?.id).toBe('contains-duplicate');
     expect(arcadeForLeaf('DSA', 'Arrays & Hashing', 'Two Sum')?.id).toBe('two-sum');
     expect(arcadeForLeaf('DSA', 'Arrays & Hashing', 'Concept checks')?.pattern).toBe('hashing');
-    expect(arcadeForLeaf('DSA', 'Trees', 'Invert Binary Tree')).toBeUndefined();
+    expect(arcadeForLeaf('DSA', 'Trees', 'Invert Binary Tree')?.id).toBe('invert-tree');
     expect(arcadeForLeaf('Buggy', 'Arrays & Hashing', 'Contains Duplicate')).toBeUndefined();
     expect(arcadeForLeaf('SQL', 'Beginner', 'PG Ch 1 — Setup & tools')).toBeUndefined();
   });
