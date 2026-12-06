@@ -1,5 +1,5 @@
-// Drill Arena service worker. Paths are relative to this file, so it works under any base
-// (e.g. GitHub Pages at /drill-arena/).
+// Java-SpringBoot-Drill-Arena service worker. Paths are relative to this file, so it works under any base
+// (e.g. GitHub Pages at /Java-SpringBoot-Drill-Arena/).
 const CACHE_NAME = 'drill-arena-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 

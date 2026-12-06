@@ -1,6 +1,6 @@
 {
-  "name": "Drill Arena: Interview Prep",
-  "short_name": "Drill Arena",
+  "name": "Java-SpringBoot-Drill-Arena: Interview Prep",
+  "short_name": "JSB Drill Arena",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

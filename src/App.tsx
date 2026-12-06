@@ -361,7 +361,7 @@ export default function App() {
           }`}
         >
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
-            <div className="lg:hidden">
+            <div className="min-w-0 lg:hidden">
               <Brand compact />
             </div>
             <div className="hidden text-sm font-medium text-muted lg:block">
@@ -477,7 +477,7 @@ export default function App() {
                   <button
                     type="button"
                     className="btn-outline"
-                    onClick={async () => downloadFile(await storage.exportState(), 'drill-arena-progress.json', 'application/json')}
+                    onClick={async () => downloadFile(await storage.exportState(), 'java-springboot-drill-arena-progress.json', 'application/json')}
                   >
                     <Download className="h-4 w-4" /> JSON
                   </button>
@@ -653,13 +653,23 @@ export default function App() {
 }
 
 const Brand: React.FC<{ compact?: boolean }> = ({ compact }) => (
-  <div className="flex items-center gap-2.5">
-    <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="h-9 w-9 rounded-lg" />
-    <div className="leading-tight">
-      <div className="font-brand text-lg font-medium tracking-tight">Drill Arena</div>
+  <div className={`flex min-w-0 items-center ${compact ? 'gap-2' : 'gap-2.5'}`}>
+    <img
+      src={`${import.meta.env.BASE_URL}icon.svg`}
+      alt=""
+      className={`shrink-0 rounded-lg ${compact ? 'h-8 w-8' : 'h-9 w-9'}`}
+    />
+    <div className="min-w-0 leading-tight">
+      <div
+        className={`font-brand font-medium tracking-tight ${
+          compact ? 'text-[12px] leading-[1.2]' : 'text-sm leading-snug'
+        }`}
+      >
+        Java-SpringBoot-<br />Drill-Arena
+      </div>
       {!compact && (
-        <div className="flex items-center gap-1 text-xs text-muted">
-          <BookOpenCheck className="h-3 w-3" aria-hidden /> Read. Practice. Answer.
+        <div className="mt-0.5 flex items-center gap-1 text-xs text-muted">
+          <BookOpenCheck className="h-3 w-3 shrink-0" aria-hidden /> Read. Practice. Answer.
         </div>
       )}
     </div>
