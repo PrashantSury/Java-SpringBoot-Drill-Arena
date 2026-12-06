@@ -454,7 +454,6 @@ export default function App() {
                 arcade={arcade}
                 onStep={doStep}
                 onContinue={continueTrack}
-                onGoTab={goTab}
               />
               <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">

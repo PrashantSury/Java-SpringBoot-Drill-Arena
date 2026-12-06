@@ -3,12 +3,13 @@ import { ArrowRight, ChevronDown } from 'lucide-react';
 import { StepRow } from '../Steps';
 import { TRACK_EMOJI } from '../ui';
 import { buildHomeModel, HomeProps } from './model';
-import { PrimaryAction, StackBar, TodaysTenButton, TopicTree, WeakList } from './parts';
+import { PrimaryAction, StackBar, TodaysTenButton, TopicTree, TrackRoad, WeakList } from './parts';
 
-/** Option A · Focus: one calm column. One topic, one button, then a quiet list of tracks. */
+/** Focus home: one calm column, one next topic, and a small path road for the current track. */
 export const HomeFocus: React.FC<HomeProps> = (p) => {
   const m = buildHomeModel(p);
   const hs = m.heroSteps;
+  const hereTrack = m.tracks.find((t) => t.track === m.here);
   const facts = [
     { label: 'right', value: `${m.right} of ${m.total}` },
     { label: 'due', value: String(m.due) },
@@ -39,6 +40,7 @@ export const HomeFocus: React.FC<HomeProps> = (p) => {
             Full priority queue
           </button>
         </div>
+        {hereTrack && <TrackRoad t={hereTrack} p={p} />}
       </section>
 
       <section aria-label="Stats">

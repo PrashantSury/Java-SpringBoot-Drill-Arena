@@ -1,6 +1,6 @@
 /**
- * Shared, read-only view model for the Home page options. It only derives numbers from the same
- * inputs the current Dashboard uses; nothing here writes progress, gating, path or Arcade state.
+ * Shared, read-only view model for the Home page. It only derives numbers from the same
+ * inputs the previous Home used; nothing here writes progress, gating, path or Arcade state.
  */
 import { Question, QuestionStatus } from '../../types';
 import { QuestionProgress } from '../../storage/ProgressStorage';
@@ -11,8 +11,6 @@ import { leafSteps, LeafSteps, StepId } from '../../utils/steps';
 import type { ArcadeSave } from '../../arcade/state';
 import { trackDisplayName } from '../ui';
 import type { CoverageDrillFilter } from '../CoverageTree';
-
-export type HomeTab = 'drill' | 'topics' | 'arcade' | 'search';
 
 export interface HomeProps {
   questions: Question[];
@@ -28,8 +26,6 @@ export interface HomeProps {
   arcade: ArcadeSave;
   onStep: (steps: LeafSteps, id: StepId) => void;
   onContinue: (track: string) => void;
-  /** Open another tab (Arcade, Concepts, Browse). */
-  onGoTab?: (tab: HomeTab) => void;
 }
 
 export type StatusCounts = Record<QuestionStatus, number>;

@@ -1,42 +1,11 @@
-import React from 'react';
-import { ArrowUpRight, BookOpen, Trophy, Zap } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { ArrowUpRight, BookOpen, Check, RotateCcw, Trophy, Zap } from 'lucide-react';
 import { InlineMarkdown } from '../Markdown';
 import { CoverageTree } from '../CoverageTree';
 import { EmptyState, STATUS_META, trackDisplayName } from '../ui';
-import type { HomeModel, HomeProps, StatusCounts } from './model';
-
-/** Mastery ring: right / total. */
-export const Ring: React.FC<{ pct: number; size?: number; stroke?: number; label?: string; className?: string }> = ({
-  pct,
-  size = 120,
-  stroke = 9,
-  label = 'mastery',
-  className = '',
-}) => {
-  const r = 50 - stroke / 2 - 1;
-  const circ = 2 * Math.PI * r;
-  return (
-    <div className={`relative shrink-0 ${className}`} style={{ width: size, height: size }} role="img" aria-label={`${pct}% ${label}`}>
-      <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden>
-        <circle cx="50" cy="50" r={r} strokeWidth={stroke} className="fill-none stroke-line" />
-        <circle
-          cx="50"
-          cy="50"
-          r={r}
-          strokeWidth={stroke}
-          strokeDasharray={circ}
-          strokeDashoffset={circ - (pct / 100) * circ}
-          strokeLinecap="round"
-          className="fill-none stroke-brand transition-all duration-700"
-        />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-2xl font-semibold tabular-nums">{pct}%</span>
-        <span className="text-[11px] text-muted">{label}</span>
-      </div>
-    </div>
-  );
-};
+import { leafSteps, LeafSteps } from '../../utils/steps';
+import { PathLeaf } from '../../utils/path';
+import type { HomeModel, HomeProps, StatusCounts, TrackModel } from './model';
 
 /** Stacked right / partial / wrong bar. */
 export const StackBar: React.FC<{ counts: StatusCounts; total: number; label: string; className?: string }> = ({
@@ -112,6 +81,88 @@ export const WeakList: React.FC<{ m: HomeModel; p: HomeProps; limit?: number }> 
         );
       })}
     </ul>
+  );
+};
+
+
+type RoadState = 'done' | 'redo' | 'now' | 'todo';
+const NODE: Record<RoadState, string> = {
+  done: 'border-good text-good',
+  redo: 'border-bad text-bad',
+  now: 'border-brand bg-brand text-canvas',
+  todo: 'border-line text-muted',
+};
+
+/**
+ * A compact, horizontally scrolling road of topic stops for one track.
+ * Stops show topic progress only; tapping a stop never unlocks an answer.
+ */
+export const TrackRoad: React.FC<{ t: TrackModel; p: HomeProps }> = ({ t, p }) => {
+  const leaves = p.path.byTrack.get(t.track) ?? [];
+  const frontierId = t.steps?.leaf.id;
+  const nodes: { leaf: PathLeaf; steps: LeafSteps; state: RoadState }[] = leaves.map((leaf) => {
+    const steps = leafSteps(leaf, p.records, p.pathState, p.arcade);
+    const state: RoadState = leaf.id === frontierId ? 'now' : steps.answer === 'redo' ? 'redo' : steps.answer === 'done' ? 'done' : 'todo';
+    return { leaf, steps, state };
+  });
+  const cleared = nodes.filter((n) => n.state === 'done').length;
+  const rail = useRef<HTMLOListElement>(null);
+  const nowRef = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    const r = rail.current;
+    const n = nowRef.current;
+    if (!r || !n) return;
+    // Use the rail as the frame of reference: offsetLeft can be relative to a
+    // positioned ancestor (the layout column), which over-scrolls on desktop.
+    const rBox = r.getBoundingClientRect();
+    const nBox = n.getBoundingClientRect();
+    r.scrollLeft += nBox.left - rBox.left - r.clientWidth / 2 + nBox.width / 2;
+  }, [frontierId]);
+  if (nodes.length === 0) return null;
+
+  return (
+    <section className="space-y-2" aria-label={`${t.name} path`}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h2 className="eyebrow">{t.name} path</h2>
+        <p className="text-xs tabular-nums text-muted">
+          {cleared} of {nodes.length} topics cleared
+        </p>
+      </div>
+      <ol ref={rail} className="-mx-1 flex snap-x items-start overflow-x-auto px-2 pb-1 pt-5 [scrollbar-width:thin]">
+        {nodes.map((n, i) => {
+          const firstOfGroup = i === 0 || nodes[i - 1].leaf.group !== n.leaf.group;
+          const status =
+            n.state === 'now' ? 'you are here' : n.state === 'done' ? 'cleared' : n.state === 'redo' ? 'needs a redo' : 'not started';
+          return (
+            <li key={n.leaf.id} ref={n.state === 'now' ? nowRef : undefined} className="relative flex shrink-0 snap-center items-center">
+              {firstOfGroup && (
+                <span className="absolute -top-5 left-0 max-w-[9rem] truncate text-[10px] font-medium uppercase tracking-wide text-subtle">
+                  {n.leaf.group}
+                </span>
+              )}
+              {i > 0 && <span className={`h-0.5 w-2 sm:w-3 ${nodes[i - 1].state === 'done' ? 'bg-good/60' : 'bg-line'}`} aria-hidden />}
+              <button
+                type="button"
+                aria-label={`${n.leaf.group}: ${n.leaf.leaf}, ${status}`}
+                title={`${n.leaf.group} · ${n.leaf.leaf}`}
+                aria-current={n.state === 'now' ? 'step' : undefined}
+                onClick={() => p.onStep(n.steps, n.steps.card ? 'read' : 'answer')}
+                className="grid h-11 w-11 place-items-center"
+              >
+                <span
+                  className={`grid h-8 w-8 place-items-center rounded-full border-2 text-[11px] font-bold ${NODE[n.state]} ${n.state === 'now' ? 'ring-4 ring-brand/20' : ''}`}
+                >
+                  {n.state === 'done' ? <Check className="h-4 w-4" /> : n.state === 'redo' ? <RotateCcw className="h-3.5 w-3.5" /> : i + 1}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="text-xs text-subtle">
+        Stops show topic progress only. Reading, practice and Arcade never unlock an answer.
+      </p>
+    </section>
   );
 };
 
