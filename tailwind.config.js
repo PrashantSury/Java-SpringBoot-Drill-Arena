@@ -7,8 +7,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Inter Variable"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: ['"Manrope Variable"', 'Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Montserrat Variable"', 'Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        brand: ['"Onest Variable"', 'Onest', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"Geist Mono Variable"', '"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
         canvas: token('canvas'),
@@ -18,6 +20,7 @@ export default {
         ink: token('ink'),
         muted: token('muted'),
         subtle: token('subtle'),
+        chai: token('chai'),
         brand: {
           DEFAULT: token('brand'),
           strong: token('brand-strong'),
@@ -27,10 +30,6 @@ export default {
         good: { DEFAULT: token('good'), soft: token('good-soft'), ink: token('good-ink') },
         warn: { DEFAULT: token('warn'), soft: token('warn-soft'), ink: token('warn-ink') },
         bad: { DEFAULT: token('bad'), soft: token('bad-soft'), ink: token('bad-ink') },
-      },
-      boxShadow: {
-        card: '0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08)',
-        pop: '0 12px 40px -12px rgb(15 23 42 / 0.35)',
       },
       keyframes: {
         'fade-up': {

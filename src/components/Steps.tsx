@@ -7,16 +7,16 @@ import type { LeafSteps, StepId, StepState } from '../utils/steps';
 export const STEP_LABEL: Record<StepId, string> = { read: 'Read', practice: 'Practice', answer: 'Answer' };
 
 const DOT: Record<StepState, string> = {
-  done: 'bg-good text-white dark:text-canvas',
-  now: 'bg-brand text-white dark:text-canvas',
+  done: 'border border-good text-good',
+  now: 'bg-brand text-canvas',
   todo: 'bg-raised text-muted',
-  redo: 'bg-bad text-white dark:text-canvas',
+  redo: 'border border-bad text-bad',
 };
 const TILE: Record<StepState, string> = {
-  done: 'border-line bg-surface',
-  now: 'border-brand/60 bg-brand-soft/50',
-  todo: 'border-line bg-surface',
-  redo: 'border-bad/50 bg-bad-soft/40',
+  done: 'border-line bg-transparent',
+  now: 'border-brand/50 bg-raised/50',
+  todo: 'border-line bg-transparent',
+  redo: 'border-line',
 };
 
 export function practiceName(s: LeafSteps): string {
@@ -152,15 +152,15 @@ export function StepPanel({
   }
   rows.push({ id: 'answer', title: answerLabel, sub: answerSub, btn: 'Answer', Icon: Target });
   return (
-    <div className="card overflow-hidden border-brand/40">
-      <div className="flex items-start gap-3 bg-brand-soft/40 p-4">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand text-white dark:text-canvas">
+    <div className="card overflow-hidden">
+      <div className="flex items-start gap-3 p-4">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-line text-brand-ink">
           <BookOpen className="h-5 w-5" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2 font-semibold">
+          <div className="flex flex-wrap items-center gap-2 font-display font-semibold">
             {title}
-            {badge && <span className="chip bg-brand-soft text-brand-ink">{badge}</span>}
+            {badge && <span className="chip text-brand-ink">{badge}</span>}
           </div>
           <p className="mt-0.5 text-sm text-muted">{subtitle}</p>
         </div>
@@ -229,9 +229,9 @@ export function RecoveryPanel({
     go: onReanswer,
   });
   return (
-    <section className="card animate-fade-up overflow-hidden border-brand/40" aria-label="Go back round the loop">
-      <div className="flex items-start gap-3 bg-brand-soft/40 p-4">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand text-white dark:text-canvas">
+    <section className="card animate-fade-up overflow-hidden" aria-label="Go back round the loop">
+      <div className="flex items-start gap-3 p-4">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-line text-brand-ink">
           <RotateCcw className="h-5 w-5" aria-hidden />
         </span>
         <div className="min-w-0">

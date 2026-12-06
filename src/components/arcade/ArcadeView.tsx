@@ -71,10 +71,10 @@ const LETTERS = 'ABCDEF';
 const patternLabel = (id: PatternId | null) => PATTERNS.find((p) => p.id === id)?.label ?? 'Arcade';
 
 const GRADE_CLS: Record<Grade | 'none', string> = {
-  none: 'bg-raised text-muted',
-  own: 'bg-good-soft text-good-ink',
-  hint: 'bg-warn-soft text-warn-ink',
-  slip: 'bg-bad-soft text-bad-ink',
+  none: 'text-muted',
+  own: 'border-good/40 text-good-ink',
+  hint: 'border-warn/40 text-warn-ink',
+  slip: 'border-bad/40 text-bad-ink',
 };
 
 export function GradeBadge({ g }: { g?: Grade }) {
@@ -246,7 +246,7 @@ export function ArcadeView({ save, setSave, onTitle, context }: Props) {
 function NextAnswer({ context }: { context: ArcadeContext }) {
   const n = context.steps.total;
   return (
-    <section className="card flex flex-col gap-3 border-good/40 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5" aria-label="Next step">
+    <section className="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5" aria-label="Next step">
       <div className="min-w-0">
         <p className="eyebrow text-good-ink">Next · Step 3 · Answer</p>
         <h2 className="mt-1 font-semibold">Next: answer the questions</h2>
@@ -300,13 +300,13 @@ function HomeScreen({
     <div className="space-y-6">
       <header className="space-y-1.5">
         <p className="eyebrow">Arcade</p>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-[28px]">DSA Pattern Arcade</h1>
-        <p className="text-sm font-medium text-brand-ink">Predict. Trace. Understand.</p>
+        <h1 className="font-display text-2xl font-medium sm:text-3xl">DSA Pattern Arcade</h1>
+        <p className="text-base"><span className="highlight">Predict. Trace. Understand.</span></p>
         <p className="text-sm text-muted">Five short traces. Predict the next move before the picture changes. No countdown and no streak.</p>
       </header>
 
       {context && (
-        <section className="card space-y-3 border-brand/50 p-4 sm:p-5" aria-label="Practice step">
+        <section className="card space-y-3 p-4 sm:p-5" aria-label="Practice step">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="eyebrow text-brand-ink">Step 2 · Practice</p>
@@ -331,8 +331,8 @@ function HomeScreen({
             role="tab"
             aria-selected={p.id === pattern}
             onClick={() => setPattern(p.id)}
-            className={`min-h-[44px] rounded-full border px-3.5 text-sm font-medium transition ${
-              p.id === pattern ? 'border-brand/50 bg-brand-soft text-brand-ink' : 'border-line bg-surface text-muted hover:text-ink'
+            className={`min-h-[44px] rounded-md border px-3.5 text-sm font-medium transition-colors ${
+              p.id === pattern ? 'seg-on border-transparent' : 'border-line text-muted hover:text-chai'
             }`}
           >
             {p.label}
@@ -347,7 +347,7 @@ function HomeScreen({
               {context ? '' : 'Start here · '}
               {patternLabel(featured.pattern)} · {featured.level}
             </p>
-            <h2 className="mt-1 text-lg font-semibold">{featured.title}</h2>
+            <h2 className="mt-1 font-display text-lg font-semibold">{featured.title}</h2>
             <p className="mt-0.5 text-sm text-muted">{featured.summary} Four short traces, one per round type. Predict the next move before the picture changes.</p>
             {warm && warm.id !== featured.id && (
               <button type="button" className="mt-1 min-h-[32px] text-xs font-medium text-brand-ink hover:underline" onClick={() => onStartProblem(warm.id)}>
@@ -355,7 +355,7 @@ function HomeScreen({
               </button>
             )}
           </div>
-          <button type="button" className="btn-primary shrink-0" onClick={() => onStartProblem(featured.id)}>
+          <button type="button" className="btn-solid shrink-0" onClick={() => onStartProblem(featured.id)}>
             <Play className="h-4 w-4" /> Play {featured.title}
           </button>
         </section>
@@ -373,7 +373,7 @@ function HomeScreen({
           {' · '}
           {touched} of {playable.length} tried · coverage counted by problem, not by rounds
         </p>
-        <button type="button" className={`${featured ? 'btn-outline' : 'btn-primary'} w-full`} onClick={onPlay} disabled={playable.length === 0}>
+        <button type="button" className={`${featured ? 'btn-outline' : 'btn-solid'} w-full`} onClick={onPlay} disabled={playable.length === 0}>
           <Play className="h-4 w-4" /> Play 5 minutes
         </button>
         {playable.length === 0 && (
@@ -485,17 +485,17 @@ function LibraryScreen({ save, pattern, onHome, onOpen }: { save: ArcadeSave; pa
                   </div>
                   <p className="mt-1 text-sm text-muted">{p.summary}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-subtle">
-                    <span className="chip bg-raised text-muted">{p.level}</span>
+                    <span className="chip text-muted">{p.level}</span>
                     <span>4 rounds · {MODES.map((m) => MODE_LABEL[m]).join(', ')}</span>
-                    {p.custom && <span className="chip bg-raised text-muted">My example</span>}
+                    {p.custom && <span className="chip text-muted">My example</span>}
                   </div>
                 </button>
               ))}
               {pl.map((p) => (
-                <div key={p.id} className="rounded-2xl border border-dashed border-line p-4 opacity-70" aria-disabled="true">
+                <div key={p.id} className="rounded-xl border border-dashed border-line p-4 opacity-70" aria-disabled="true">
                   <div className="flex items-start justify-between gap-2">
                     <span className="font-semibold">{p.title}</span>
-                    <span className="chip shrink-0 bg-raised text-subtle">Coming soon</span>
+                    <span className="chip shrink-0 text-subtle">Coming soon</span>
                   </div>
                   <p className="mt-1 text-sm text-muted">{p.summary}</p>
                   <div className="mt-2 text-xs text-subtle">{p.level} · not playable until its trace is checked</div>
@@ -552,7 +552,7 @@ function ProblemScreen({
       <header>
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-2xl font-semibold tracking-tight">{p.title}</h1>
-          <span className="chip bg-raised text-muted">{p.level}</span>
+          <span className="chip text-muted">{p.level}</span>
         </div>
         <p className="mt-1 text-sm text-muted">{p.summary}</p>
       </header>
@@ -615,7 +615,7 @@ function ProblemScreen({
         </section>
       )}
 
-      <button type="button" className="btn-primary w-full sm:w-auto" onClick={onWrite}>
+      <button type="button" className="btn-solid w-full sm:w-auto" onClick={onWrite}>
         <PenLine className="h-4 w-4" /> Write it in your own words
       </button>
     </div>
@@ -770,7 +770,7 @@ function RoundScreen({
       <div className="lg:grid lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:items-start lg:gap-6">
         {/* Phone: compact picture pinned under the header, with Hide. */}
         <div
-          className="sticky z-20 -mx-4 border-y border-line bg-surface px-4 py-2.5 shadow-card sm:-mx-6 sm:px-6 lg:hidden"
+          className="sticky z-20 -mx-4 border-y border-line bg-surface px-4 py-2.5 sm:-mx-6 sm:px-6 lg:hidden"
           style={{ top: 'var(--da-header-h, 68px)' }}
         >
           <div className="flex items-center justify-between gap-2">
@@ -800,7 +800,7 @@ function RoundScreen({
         {/* Desktop: picture column pinned on the left. */}
         <div className="hidden lg:block">
           <div
-            className="sticky max-h-[calc(100vh-6rem)] space-y-3 overflow-y-auto rounded-2xl border border-line bg-surface p-4 shadow-card"
+            className="sticky max-h-[calc(100vh-6rem)] space-y-3 overflow-y-auto rounded-xl border border-line bg-surface p-4"
             style={{ top: 'calc(var(--da-header-h, 68px) + 16px)' }}
             data-testid="arcade-picture"
           >
@@ -815,7 +815,7 @@ function RoundScreen({
         <article className="mt-5 space-y-5 lg:mt-0">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="chip bg-brand-soft text-brand-ink">{MODE_LABEL[round.mode]}</span>
+              <span className="chip text-brand-ink">{MODE_LABEL[round.mode]}</span>
               <span className="text-subtle">
                 {counter} · no countdown{practice ? ' · practice, no XP' : ''}
               </span>
@@ -857,17 +857,17 @@ function RoundScreen({
                   }}
                   className={`flex min-h-[48px] w-full items-start gap-3 rounded-xl border p-3 text-left text-sm transition ${
                     isRight
-                      ? 'border-good/70 bg-good-soft text-good-ink'
+                      ? 'border-good text-good-ink'
                       : isWrong
-                        ? 'border-bad/40 bg-bad-soft/50 text-bad-ink line-through decoration-bad/40'
+                        ? 'border-bad/40 text-bad-ink line-through decoration-bad/40'
                         : sel
-                          ? 'border-brand bg-brand-soft/40'
-                          : 'border-line bg-surface hover:border-brand/40'
+                          ? 'border-brand/70 bg-raised/50'
+                          : 'border-line bg-canvas/30 hover:border-brand/40'
                   } ${round.mode === 'visual' ? 'font-mono text-[12.5px]' : ''}`}
                 >
                   <span
                     className={`grid h-6 w-6 shrink-0 place-items-center rounded-md text-xs font-bold ${
-                      isRight ? 'bg-good text-white dark:text-canvas' : sel ? 'bg-brand text-white dark:text-canvas' : 'bg-raised text-muted'
+                      isRight ? 'border border-good text-good' : sel ? 'bg-brand text-canvas' : 'bg-raised text-muted'
                     }`}
                   >
                     {isRight ? <Check className="h-3.5 w-3.5" /> : isWrong ? <X className="h-3.5 w-3.5" /> : LETTERS[k]}
@@ -885,7 +885,7 @@ function RoundScreen({
           )}
 
           {solved && (
-            <div role="status" className="rounded-xl border border-good/50 bg-good-soft/60 p-3.5 text-sm">
+            <div role="status" className="rounded-xl border border-line p-3.5 text-sm">
               <p className="text-xs font-semibold text-good-ink">
                 {practice ? 'Practice · no XP' : `${GRADE_LABEL[prog.grade ?? 'own']} · ${prog.xp ?? 0} XP${(prog.xp ?? 0) < (prog.grade ? { own: 40, hint: 22, slip: 12 }[prog.grade] : 0) ? ' (repeat pays half)' : ''}`}
               </p>
@@ -895,7 +895,7 @@ function RoundScreen({
           )}
 
           {showHint && (
-            <div className="rounded-xl border border-warn/40 bg-warn-soft/50 p-3 text-sm">
+            <div className="rounded-xl border border-line p-3 text-sm">
               <span className="font-semibold text-warn-ink">Hint · </span>
               {p.hint}
             </div>
@@ -921,12 +921,12 @@ function RoundScreen({
           )}
 
           {!solved ? (
-            <button type="button" className="btn-primary w-full" disabled={picked === null} onClick={submit}>
+            <button type="button" className="btn-solid w-full" disabled={picked === null} onClick={submit}>
               See the picture
             </button>
           ) : (
             <div className="space-y-2">
-              <button type="button" className="btn-primary w-full" onClick={next}>
+              <button type="button" className="btn-solid w-full" onClick={next}>
                 {sitting.index + 1 >= sitting.items.length ? 'Finish' : 'Continue'}
               </button>
               <div className="flex flex-wrap gap-2">
@@ -994,7 +994,7 @@ function DoneScreen({
       </ul>
       <div className="flex flex-wrap gap-2">
         {pattern && (
-          <button type="button" className="btn-primary flex-1" onClick={onAgain}>
+          <button type="button" className="btn-solid flex-1" onClick={onAgain}>
             <Play className="h-4 w-4" /> Play 5 more minutes
           </button>
         )}
@@ -1014,7 +1014,7 @@ function DoneScreen({
 function ResultBox({ r, label }: { r: CheckResult | null; label: string }) {
   if (!r) return null;
   return (
-    <div role="status" className={`rounded-xl border p-3 text-sm ${r.ok ? 'border-good/50 bg-good-soft/60' : 'border-bad/40 bg-bad-soft/50'}`}>
+    <div role="status" className="rounded-xl border border-line p-3 text-sm">
       <p className={`font-semibold ${r.ok ? 'text-good-ink' : 'text-bad-ink'}`}>
         {label}: {r.ok ? 'passes' : 'not yet'}
       </p>
@@ -1103,7 +1103,7 @@ function WriteScreen({
         <ResultBox r={jr} label="Java" />
       </div>
 
-      <button type="button" className="btn-primary w-full" onClick={check} disabled={!draft.pseudo.trim() && !draft.java.trim()}>
+      <button type="button" className="btn-solid w-full" onClick={check} disabled={!draft.pseudo.trim() && !draft.java.trim()}>
         Check
       </button>
       <button type="button" className="btn-ghost" onClick={() => setShowJava((v) => !v)} aria-expanded={showJava}>

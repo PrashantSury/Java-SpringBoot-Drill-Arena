@@ -84,7 +84,7 @@ export const DrillView: React.FC<Props> = ({
         action={
           <button
             type="button"
-            className="btn-primary"
+            className="btn-solid"
             onClick={() => {
               setCards(queue);
               setIndex(0);
@@ -126,7 +126,7 @@ export const DrillView: React.FC<Props> = ({
           </div>
         </div>
         <div
-          className="h-1.5 overflow-hidden rounded-full bg-raised"
+          className="h-1.5 overflow-hidden rounded-full bg-line"
           role="progressbar"
           aria-valuenow={progress}
           aria-valuemin={0}
@@ -147,14 +147,14 @@ export const DrillView: React.FC<Props> = ({
               <StatusBadge status={status} />
             </span>
           </div>
-          <h2 className="text-lg font-semibold leading-relaxed tracking-tight sm:text-xl">
+          <h2 className="font-display text-lg font-semibold leading-relaxed tracking-tight sm:text-xl">
             <InlineMarkdown text={current.text} />
           </h2>
           {current.snippet && <Markdown source={current.snippet} className="text-sm" />}
           {current.concepts.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {current.concepts.map((c) => (
-                <span key={c} className="chip bg-brand-soft text-brand-ink">
+                <span key={c} className="chip text-brand-ink">
                   {c}
                 </span>
               ))}

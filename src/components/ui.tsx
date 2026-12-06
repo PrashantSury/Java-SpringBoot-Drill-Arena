@@ -6,10 +6,10 @@ export const STATUS_META: Record<
   QuestionStatus,
   { label: string; className: string; dot: string; Icon: React.FC<{ className?: string }> }
 > = {
-  right: { label: 'Right', className: 'bg-good-soft text-good-ink', dot: 'bg-good', Icon: CheckCircle2 },
-  partial: { label: 'Partial', className: 'bg-warn-soft text-warn-ink', dot: 'bg-warn', Icon: CircleDot },
-  wrong: { label: 'Wrong', className: 'bg-bad-soft text-bad-ink', dot: 'bg-bad', Icon: XCircle },
-  unanswered: { label: 'Not answered', className: 'bg-raised text-muted', dot: 'bg-subtle/60', Icon: CircleDashed },
+  right: { label: 'Right', className: 'border-good/40 text-good-ink', dot: 'bg-good', Icon: CheckCircle2 },
+  partial: { label: 'Partial', className: 'border-warn/40 text-warn-ink', dot: 'bg-warn', Icon: CircleDot },
+  wrong: { label: 'Wrong', className: 'border-bad/40 text-bad-ink', dot: 'bg-bad', Icon: XCircle },
+  unanswered: { label: 'Not answered', className: 'text-muted', dot: 'bg-subtle/60', Icon: CircleDashed },
 };
 
 export const StatusBadge: React.FC<{ status: QuestionStatus; className?: string }> = ({
@@ -26,10 +26,11 @@ export const StatusBadge: React.FC<{ status: QuestionStatus; className?: string 
 };
 
 const TRACK_STYLE: Record<string, string> = {
-  DSA: 'bg-sky-100 text-sky-800 dark:bg-sky-950/70 dark:text-sky-200',
-  Buggy: 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-200',
-  'Spring Boot': 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-200',
-  SQL: 'bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200',
+  // ChaiUI: a track is a neutral outline chip (its emoji tells tracks apart), never a coloured fill.
+  DSA: 'text-ink',
+  Buggy: 'text-ink',
+  'Spring Boot': 'text-ink',
+  SQL: 'text-ink',
 };
 
 export const TRACK_EMOJI: Record<string, string> = {
@@ -51,7 +52,7 @@ export function trackDisplayName(track: string): string {
 }
 
 export const TrackChip: React.FC<{ track: string }> = ({ track }) => (
-  <span className={`chip ${TRACK_STYLE[track] ?? 'bg-raised text-muted'}`}>
+  <span className={`chip ${TRACK_STYLE[track] ?? 'text-muted'}`}>
     <span aria-hidden>{TRACK_EMOJI[track] ?? '•'}</span>
     {trackDisplayName(track)}
   </span>
@@ -64,10 +65,10 @@ export const EmptyState: React.FC<{
   action?: React.ReactNode;
 }> = ({ icon, title, body, action }) => (
   <div className="card flex flex-col items-center gap-3 px-6 py-12 text-center">
-    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand-ink">
+    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-line text-brand-ink">
       {icon}
     </div>
-    <h3 className="text-base font-semibold">{title}</h3>
+    <h3 className="font-display text-base font-semibold">{title}</h3>
     {body && <p className="max-w-sm text-sm text-muted">{body}</p>}
     {action}
   </div>
@@ -82,8 +83,8 @@ export const SectionHeader: React.FC<{
   <div className="flex flex-wrap items-end justify-between gap-3">
     <div className="space-y-1">
       {eyebrow && <div className="eyebrow">{eyebrow}</div>}
-      <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
-      {description && <p className="text-sm text-muted">{description}</p>}
+      <h2 className="font-display text-xl font-medium sm:text-2xl">{title}</h2>
+      {description && <p className="text-sm text-muted sm:text-base">{description}</p>}
     </div>
     {action}
   </div>

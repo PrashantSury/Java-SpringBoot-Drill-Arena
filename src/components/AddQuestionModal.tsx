@@ -52,7 +52,7 @@ export const AddQuestionModal: React.FC<Props> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
@@ -60,11 +60,11 @@ export const AddQuestionModal: React.FC<Props> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="add-question-title"
-        className="max-h-[92vh] w-full max-w-lg animate-fade-up overflow-y-auto rounded-t-3xl border border-line bg-surface p-6 shadow-pop sm:rounded-3xl"
+        className="max-h-[92vh] w-full max-w-lg animate-fade-up overflow-y-auto rounded-t-2xl border border-line bg-surface p-6 sm:rounded-2xl"
       >
         <div className="mb-5 flex items-start justify-between gap-3">
           <div>
-            <h2 id="add-question-title" className="text-lg font-semibold">
+            <h2 id="add-question-title" className="font-display text-lg font-semibold">
               Add a question
             </h2>
             <p className="text-sm text-muted">Builds the Markdown row for QUESTION-BANK.md, plus an answer stub.</p>

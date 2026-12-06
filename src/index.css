@@ -2,53 +2,67 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Theme tokens (RGB triplets). Contrast checked against WCAG AA for body text. */
+/*
+ * ChaiUI tokens (see .agents/skills/chaiui). Dark is the default, neutral greys with chroma 0,
+ * one cream highlight, warm hairlines, and no orange fills. The app's token names stay the same
+ * (canvas, surface, raised, line, ink, muted, subtle, brand, good, warn, bad); only values change.
+ * RGB triples so Tailwind's alpha modifiers keep working. brand = the neutral "primary" (white on
+ * dark, near-black on light), brand-ink = the cream highlight (orange-100 dark, yellow-800 light).
+ */
 @layer base {
   :root {
-    --canvas: 246 246 243;
+    --canvas: 255 255 255;
     --surface: 255 255 255;
-    --raised: 240 240 236;
-    --line: 226 225 219;
-    --ink: 23 23 28;
-    --muted: 82 82 94;
-    --subtle: 120 120 132;
-    --brand: 79 70 229;
-    --brand-strong: 67 56 202;
-    --brand-soft: 236 235 254;
-    --brand-ink: 55 48 163;
-    --good: 5 150 105;
-    --good-soft: 220 247 235;
-    --good-ink: 6 95 70;
-    --warn: 217 119 6;
-    --warn-soft: 254 243 219;
-    --warn-ink: 146 64 14;
-    --bad: 225 29 72;
-    --bad-soft: 255 228 234;
-    --bad-ink: 159 18 57;
+    --raised: 245 245 245;
+    --line: 235 225 219; /* amber-900 at 15% over white */
+    --ink: 10 10 10;
+    --muted: 82 82 82;
+    --subtle: 115 115 115;
+    --brand: 23 23 23;
+    --brand-strong: 0 0 0;
+    --brand-soft: 250 244 232;
+    --brand-ink: 133 77 14; /* yellow-800, the highlight */
+    --good: 22 128 61;
+    --good-soft: 240 248 243;
+    --good-ink: 21 101 52;
+    --warn: 161 98 7;
+    --warn-soft: 253 249 235;
+    --warn-ink: 133 77 14;
+    --bad: 220 38 38;
+    --bad-soft: 253 242 242;
+    --bad-ink: 153 27 27;
+    --chai: 249 115 22; /* the brand orange: hover text on links only, never a fill */
+    --card-edge: 120 53 15 / 0.15;
+    --card-edge-hover: 120 53 15 / 0.3;
+    --card-fill: 255 255 255 / 0.7;
     color-scheme: light;
   }
 
   .dark {
-    --canvas: 11 12 16;
-    --surface: 20 21 27;
-    --raised: 30 31 40;
-    --line: 44 46 58;
-    --ink: 236 236 242;
-    --muted: 168 170 186;
-    --subtle: 128 130 148;
-    --brand: 139 128 255;
-    --brand-strong: 165 156 255;
-    --brand-soft: 37 34 72;
-    --brand-ink: 196 190 255;
-    --good: 52 211 153;
-    --good-soft: 14 46 37;
-    --good-ink: 134 239 192;
-    --warn: 251 191 36;
-    --warn-soft: 51 38 10;
-    --warn-ink: 253 224 138;
-    --bad: 251 113 133;
-    --bad-soft: 56 18 30;
-    --bad-ink: 254 178 192;
+    --canvas: 10 10 10; /* oklch(0.145 0 0) */
+    --surface: 23 23 23; /* oklch(0.205 0 0) */
+    --raised: 38 38 38; /* oklch(0.269 0 0) */
+    --line: 47 46 44; /* orange-50 at 15% over the page */
+    --ink: 250 250 250;
+    --muted: 163 163 163; /* neutral-400 */
+    --subtle: 140 140 140;
+    --brand: 229 229 229; /* primary, light grey */
+    --brand-strong: 255 255 255;
+    --brand-soft: 31 30 29;
+    --brand-ink: 255 237 213; /* orange-100, the highlight */
+    --good: 74 222 128;
+    --good-soft: 14 26 19;
+    --good-ink: 134 239 172;
+    --warn: 250 204 21;
+    --warn-soft: 28 24 10;
+    --warn-ink: 253 224 71;
+    --bad: 248 113 113;
+    --bad-soft: 31 16 16;
+    --bad-ink: 252 165 165;
+    --chai: 251 146 60;
+    --card-edge: 255 247 237 / 0.15;
+    --card-edge-hover: 255 247 237 / 0.3;
+    --card-fill: 0 0 0 / 0.1;
     color-scheme: dark;
   }
 
@@ -58,44 +72,96 @@
 
   body {
     @apply bg-canvas font-sans text-ink antialiased;
-    font-feature-settings: 'cv11', 'ss01';
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-canvas;
+    @apply outline-none ring-2 ring-ink/70 ring-offset-2 ring-offset-canvas;
   }
 
   ::selection {
-    @apply bg-brand/25;
+    @apply bg-brand-ink/25;
+  }
+
+  h1, h2, h3 {
+    @apply tracking-tight;
   }
 }
 
 @layer components {
+  /* The warm hairline card: no shadow, faint fill, a little blur, softer until hovered. */
   .card {
-    @apply rounded-2xl border border-line bg-surface shadow-card;
+    @apply rounded-xl backdrop-blur-sm transition-[border-color,opacity] duration-300;
+    border: 1px solid rgb(var(--card-edge));
+    background: rgb(var(--card-fill));
+  }
+  .card:hover {
+    border-color: rgb(var(--card-edge-hover));
+  }
+  .card-solid {
+    @apply rounded-xl border border-line bg-surface;
   }
   .btn {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 px-4 text-sm font-semibold transition-colors duration-200
       disabled:cursor-not-allowed disabled:opacity-50;
   }
+  /* On cards and in lists: the shadcn default, light grey on dark. */
   .btn-primary {
-    @apply btn bg-brand text-white hover:bg-brand-strong dark:text-canvas;
+    @apply btn rounded-md bg-brand text-canvas hover:bg-brand/90;
+  }
+  /* The one main action on a screen: white, with the top-right and bottom-left corners rounded. */
+  .btn-solid {
+    @apply btn rounded-none rounded-bl-lg rounded-tr-lg bg-ink text-canvas hover:bg-ink/85;
+  }
+  /* Beside it: the mirrored corners. */
+  .btn-outline {
+    @apply btn rounded-md border border-line bg-transparent text-ink hover:bg-raised/70;
+  }
+  .btn-outline-asym {
+    @apply btn rounded-none rounded-br-lg rounded-tl-lg border border-line bg-transparent font-medium text-ink hover:bg-raised/70;
   }
   .btn-ghost {
-    @apply btn text-muted hover:bg-raised hover:text-ink;
-  }
-  .btn-outline {
-    @apply btn border border-line bg-surface text-ink hover:bg-raised;
+    @apply btn rounded-md font-medium text-muted hover:bg-raised/70 hover:text-ink;
   }
   .field {
-    @apply min-h-[44px] w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink placeholder:text-subtle
-      focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30;
+    @apply min-h-[44px] w-full rounded-md border border-line bg-canvas/40 px-3 text-sm text-ink placeholder:text-subtle
+      focus:border-ink/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/60 focus-visible:ring-offset-0;
   }
   .chip {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center gap-1 rounded border border-line px-2 py-0.5 text-xs font-medium;
   }
+  /* Data labels only: the one place small caps are allowed. */
   .eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle;
+    @apply text-xs font-medium text-subtle;
+  }
+  /* The highlight phrase: one per paragraph. */
+  .highlight {
+    @apply font-display font-medium capitalize tracking-tight text-brand-ink;
+  }
+  /* Segmented-control active fill: the one allowed dark-brown fill (orange-100 light, orange-900/40 dark). */
+  .seg-on {
+    background: rgb(255 237 213);
+    color: rgb(124 45 18);
+  }
+  .dark .seg-on {
+    background: rgb(124 45 18 / 0.4);
+    color: rgb(255 237 213);
+  }
+  /* The page background glow. Light mode inverts it and turns the hue back so the browns stay warm. */
+  .chai-backdrop {
+    @apply pointer-events-none absolute left-1/2 top-0 -z-10 w-[2842px] max-w-none -translate-x-1/2 select-none;
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    filter: invert(1) hue-rotate(180deg);
+  }
+  .dark .chai-backdrop {
+    filter: none;
+  }
+  /* Footer-style hairline, faded at both ends. */
+  .chai-hairline {
+    height: 1px;
+    background: rgb(var(--card-edge-hover));
+    mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent);
   }
 }
 
@@ -106,7 +172,7 @@
   }
 }
 
-/* Show code exactly as typed: JetBrains Mono's ligatures turn != into ≠ and <= into ≤,
+/* Show code exactly as typed: Geist Mono ligatures turn != into ≠ and <= into ≤,
    which hides the very characters a buggy-code question is about. */
 code, pre, kbd, samp, .font-mono {
   font-variant-ligatures: none;
