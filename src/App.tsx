@@ -40,7 +40,7 @@ import {
 import { leafSteps, LeafSteps, StepId } from './utils/steps';
 import { cardById } from './utils/cards';
 import { PathStrip } from './components/Steps';
-import { Dashboard } from './components/Dashboard';
+import { Home } from './components/home';
 import { CoverageDrillFilter } from './components/CoverageTree';
 import { DrillView } from './components/DrillView';
 import { TopicMap } from './components/TopicMap';
@@ -440,7 +440,7 @@ export default function App() {
             />
           ) : tab === 'dashboard' ? (
             <div className="space-y-8">
-              <Dashboard
+              <Home
                 questions={questions}
                 records={state.records}
                 streakDays={state.streakDays}
@@ -454,6 +454,7 @@ export default function App() {
                 arcade={arcade}
                 onStep={doStep}
                 onContinue={continueTrack}
+                onGoTab={goTab}
               />
               <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
