@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
 // GitHub Pages serves the app from /<repo>/. Override with BASE_PATH=/ for Vercel/Netlify.
-const base = process.env.BASE_PATH ?? '/drill-arena/';
+const base = process.env.BASE_PATH ?? '/Java-SpringBoot-Drill-Arena/';
 
 export default defineConfig({
   base,

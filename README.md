@@ -1,8 +1,8 @@
-# Drill Arena
+# Java-SpringBoot-Drill-Arena
 
 A spaced-repetition drill app for Java backend interviews: **DSA, buggy-code rounds, Spring Boot and PostgreSQL**. It's built from one Markdown file, `QUESTION-BANK.md` (905 questions), and every question has a model answer that **stays locked until you attempt it**.
 
-**Live:** https://prashantsury.github.io/drill-arena/ (once GitHub Pages is enabled, see [Deploy](#deploy))
+**Live:** https://prashantsury.github.io/Java-SpringBoot-Drill-Arena/ (once GitHub Pages is enabled, see [Deploy](#deploy))
 
 ## How it works
 
@@ -24,7 +24,7 @@ npm install
 npm run dev        # parse the bank + start Vite
 npm test           # parser, gating, storage and export tests
 npm run build      # parse + typecheck + production build to dist/
-npm run preview    # serve dist/ at http://localhost:4173/drill-arena/
+npm run preview    # serve dist/ at http://localhost:4173/Java-SpringBoot-Drill-Arena/
 ```
 
 Node 20+.

@@ -13,7 +13,7 @@ interface Props {
 export const AddQuestionModal: React.FC<Props> = ({
   tracks,
   topicsByTrack,
-  githubRepo = 'PrashantSury/drill-arena',
+  githubRepo = 'PrashantSury/Java-SpringBoot-Drill-Arena',
   onClose,
 }) => {
   const [track, setTrack] = useState(tracks[0] ?? 'Spring Boot');
