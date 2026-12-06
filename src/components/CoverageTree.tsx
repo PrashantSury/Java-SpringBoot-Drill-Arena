@@ -72,13 +72,13 @@ interface CardsProps extends PathProps {
 /** "Read the idea" banner shown above a pattern's or chapter's questions. */
 export function IdeaBanner({ card, onRead }: { card: CardIndexEntry; onRead: () => void }) {
   return (
-    <div className="card overflow-hidden border-brand/40">
-      <div className="flex items-start gap-3 bg-brand-soft/50 p-4">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand text-white dark:text-canvas">
+    <div className="card overflow-hidden">
+      <div className="flex items-start gap-3 p-4">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-line text-brand-ink">
           <BookOpen className="h-5 w-5" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
-          <div className="font-semibold">Read the idea first</div>
+          <div className="font-display font-semibold">Read the idea first</div>
           <p className="mt-0.5 text-sm text-muted">
             {card.title} in about 2 minutes: why it matters, the idea, one picture, the gotcha, {card.checkKeys.length} locked checks.
           </p>
@@ -300,7 +300,7 @@ function CoverageCards({ visible, records, onSelectQuestion, startFor, onReadIde
                 <div className="flex items-center gap-4">
                   <Ring value={pct(tc)} />
                   <div className="min-w-0 flex-1">
-                    <button type="button" onClick={() => setPath({ track: t.id })} className="text-left text-base font-semibold hover:text-brand">
+                    <button type="button" onClick={() => setPath({ track: t.id })} className="text-left text-base font-semibold hover:text-chai">
                       {t.emoji} {t.label}
                     </button>
                     <div className="text-xs text-muted">
@@ -328,7 +328,7 @@ function CoverageCards({ visible, records, onSelectQuestion, startFor, onReadIde
                         <span className="flex items-baseline justify-between gap-2 text-xs">
                           <span className="font-medium leading-tight text-ink">
                             {g.label}
-                            {isNext && <span className="ml-1.5 rounded-full bg-brand-soft px-1.5 py-px text-[10px] font-semibold text-brand-ink">Next</span>}
+                            {isNext && <span className="ml-1.5 rounded border border-line px-1.5 py-px text-[10px] font-semibold text-brand-ink">Next</span>}
                           </span>
                           <span className="tabular-nums text-muted">{gc.answered}/{gc.total}</span>
                         </span>
@@ -417,7 +417,7 @@ function CoverageCards({ visible, records, onSelectQuestion, startFor, onReadIde
               const isNext = pathOn && frontier?.id === l.id;
               const ls = pathOn ? stepsOf(pathLeaf(l.id)) : undefined;
               return (
-                <div key={l.id} className={`card flex items-center transition hover:border-brand/50 ${isNext ? 'border-brand/60 ring-1 ring-brand/30' : ''}`}>
+                <div key={l.id} className={`card flex items-center transition hover:border-brand/50 ${isNext ? '!border-brand/50' : ''}`}>
                   <button
                     type="button"
                     onClick={() => setPath({ track: track.id, group: g.id, leaf: l.id })}
@@ -427,7 +427,7 @@ function CoverageCards({ visible, records, onSelectQuestion, startFor, onReadIde
                     <span className="min-w-0 flex-1">
                       <span className="line-clamp-2 text-sm font-medium leading-snug">{shortLeaf(l.label)}</span>
                       <span className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
-                        {isNext && <span className="chip bg-brand-soft px-1.5 py-0 text-[10px] text-brand-ink">Next</span>}
+                        {isNext && <span className="chip px-1.5 py-0 text-[10px] text-brand-ink">Next</span>}
                         {lc.answered}/{lc.total} answered
                       </span>
                       {ls && (
@@ -506,11 +506,11 @@ export const CoverageTree: React.FC<Props> = ({ questions, records, onSelectQues
       <SectionHeader
         eyebrow="Coverage"
         title="Your question map"
-        description="DSA and Buggy: pattern → problem → questions. Spring Boot: lab chapters, course practice, or the bank project. PostgreSQL: level → chapter. Tap a chip to drill down. Answers stay locked until you attempt the question."
+        description={<>DSA and Buggy: pattern → problem → questions. Spring Boot: lab chapters, course practice, or the bank project. PostgreSQL: level → chapter. Tap a chip to drill down. Answers stay <span className="highlight">locked until you attempt</span> the question.</>}
       />
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="flex rounded-xl border border-line bg-surface p-1" role="group" aria-label="Filter coverage">
+        <div className="flex overflow-hidden rounded-md border border-line bg-canvas/50" role="group" aria-label="Filter coverage">
           {([
             ['all', 'All'],
             ['unanswered', 'Unanswered'],
@@ -520,8 +520,8 @@ export const CoverageTree: React.FC<Props> = ({ questions, records, onSelectQues
               type="button"
               aria-pressed={filter === id}
               onClick={() => setFilter(id)}
-              className={`min-h-[36px] flex-1 rounded-lg px-3 text-sm font-medium transition sm:flex-none ${
-                filter === id ? 'bg-brand-soft text-brand-ink' : 'text-muted hover:text-ink'
+              className={`min-h-[40px] flex-1 px-4 text-sm font-medium transition-colors sm:flex-none ${
+                filter === id ? 'seg-on' : 'text-muted hover:text-chai'
               }`}
             >
               {label}

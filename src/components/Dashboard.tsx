@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlarmClock, ArrowRight, BookOpen, Flame, KeyRound, Play, Target, Trophy, Zap } from 'lucide-react';
+import { AlarmClock, ArrowRight, ArrowUpRight, BookOpen, Flame, KeyRound, Play, Target, Trophy, Zap } from 'lucide-react';
 import { Question } from '../types';
 import { QuestionProgress } from '../storage/ProgressStorage';
 import { getEffectiveStatus, isDueForReview } from '../utils/queue';
@@ -69,32 +69,28 @@ export const Dashboard: React.FC<Props> = ({
   const circ = 2 * Math.PI * r;
 
   const stats = [
-    { icon: KeyRound, label: 'Answers unlocked', value: `${unlocked}/${total}`, tone: 'text-brand-ink bg-brand-soft' },
-    { icon: AlarmClock, label: 'Due for review', value: String(due), tone: 'text-warn-ink bg-warn-soft' },
-    { icon: Flame, label: 'Day streak', value: String(streakDays), tone: 'text-bad-ink bg-bad-soft' },
-    { icon: Target, label: 'Weak spots', value: String(weakSpots.length), tone: 'text-muted bg-raised' },
+    { icon: KeyRound, label: 'Answers unlocked', value: `${unlocked}/${total}`, tone: 'text-brand-ink' },
+    { icon: AlarmClock, label: 'Due for review', value: String(due), tone: 'text-warn-ink' },
+    { icon: Flame, label: 'Day streak', value: String(streakDays), tone: 'text-bad-ink' },
+    { icon: Target, label: 'Weak spots', value: String(weakSpots.length), tone: 'text-muted' },
   ];
 
   return (
     <div className="space-y-8">
       {/* Hero */}
       <section className="card relative overflow-hidden p-6 sm:p-8">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-brand/20 blur-3xl"
-        />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="min-w-0 max-w-xl space-y-3">
             <div className="eyebrow">{started ? `You are here · ${trackDisplayName(here)}` : 'Start here'}</div>
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            <h1 className="text-[28px] font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
               {!started
                 ? 'Read the idea. Practice it. Then answer.'
                 : heroSteps?.wrong.length
                 ? `Back to ${heroSteps.leaf.leaf.replace(/ — .*$/, '')}: read, practice, then re-answer.`
                 : `Continue ${heroSteps?.leaf.leaf ?? trackDisplayName(here)}.`}
             </h1>
-            <p className="text-sm text-muted">
-              Every topic runs in three steps. Read the 2-minute card, practice it (an Arcade trace for DSA, the worked picture
+            <p className="text-base text-muted sm:text-lg">
+              Every topic runs in <span className="highlight">three steps</span>. Read the 2-minute card, practice it (an Arcade trace for DSA, the worked picture
               everywhere else), then answer that topic's questions. Answers still unlock only after you write an attempt of{' '}
               {MIN_ATTEMPT_LENGTH}+ characters and rate yourself.
             </p>
@@ -113,12 +109,12 @@ export const Dashboard: React.FC<Props> = ({
             )}
             <div className="flex flex-wrap items-center gap-2 pt-1">
               {readFirst && heroSteps ? (
-                <button type="button" className="btn-primary" onClick={() => onStep(heroSteps, 'read')}>
-                  <BookOpen className="h-4 w-4" /> Read the idea <ArrowRight className="h-4 w-4" />
+                <button type="button" className="btn-solid" onClick={() => onStep(heroSteps, 'read')}>
+                  <BookOpen className="h-4 w-4" aria-hidden /> Read the idea <ArrowUpRight className="-ml-1 h-4 w-4" aria-hidden />
                 </button>
               ) : (
-                <button type="button" className="btn-primary" onClick={() => onContinue(here)}>
-                  Continue <ArrowRight className="h-4 w-4" />
+                <button type="button" className="btn-solid" onClick={() => onContinue(here)}>
+                  Continue <ArrowUpRight className="-ml-1 h-4 w-4" aria-hidden />
                 </button>
               )}
               {started && !readFirst && heroSteps?.card && (
@@ -126,7 +122,7 @@ export const Dashboard: React.FC<Props> = ({
                   <BookOpen className="h-4 w-4" /> Read the idea
                 </button>
               )}
-              <button type="button" className="btn-outline flex-col items-start gap-0 py-1.5 leading-tight" onClick={() => onStartDrill({ todaysTen: true })}>
+              <button type="button" className="btn-outline-asym flex-col items-start gap-0 py-1.5 leading-tight" onClick={() => onStartDrill({ todaysTen: true })}>
                 <span className="inline-flex items-center gap-2">
                   <Zap className="h-4 w-4" /> Today's 10
                 </span>
@@ -145,7 +141,7 @@ export const Dashboard: React.FC<Props> = ({
           <div className="flex items-center gap-4 self-start md:self-center">
             <div className="relative h-32 w-32">
               <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden>
-                <circle cx="50" cy="50" r={r} strokeWidth="9" className="fill-none stroke-raised" />
+                <circle cx="50" cy="50" r={r} strokeWidth="9" className="fill-none stroke-line" />
                 <circle
                   cx="50"
                   cy="50"
@@ -154,7 +150,7 @@ export const Dashboard: React.FC<Props> = ({
                   strokeDasharray={circ}
                   strokeDashoffset={circ - (pct / 100) * circ}
                   strokeLinecap="round"
-                  className="fill-none stroke-good transition-all duration-700"
+                  className="fill-none stroke-brand transition-all duration-700"
                 />
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -176,11 +172,11 @@ export const Dashboard: React.FC<Props> = ({
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Stats">
         {stats.map((s) => (
           <div key={s.label} className="card flex items-center gap-3 p-4">
-            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${s.tone}`}>
+            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line ${s.tone}`}>
               <s.icon className="h-5 w-5" aria-hidden />
             </span>
             <div className="min-w-0">
-              <div className="text-lg font-semibold tabular-nums">{s.value}</div>
+              <div className="font-display text-xl font-semibold tabular-nums">{s.value}</div>
               <div className="text-xs leading-tight text-muted">{s.label}</div>
             </div>
           </div>
@@ -212,14 +208,14 @@ export const Dashboard: React.FC<Props> = ({
             return (
               <div
                 key={track}
-                className={`card space-y-3 p-4 transition ${lead ? 'border-brand/60 ring-1 ring-brand/30' : 'hover:border-brand/40'}`}
+                className={`card space-y-3 p-4 transition ${lead ? '!border-brand/50' : ''}`}
               >
                 <button type="button" onClick={() => onContinue(track)} className="group flex w-full items-center justify-between text-left" aria-label={`Continue ${trackDisplayName(track)}`}>
-                  <span className="flex items-center gap-2 font-semibold">
+                  <span className="flex items-center gap-2 font-display font-semibold">
                     <span aria-hidden>{TRACK_EMOJI[track] ?? '•'}</span> {trackDisplayName(track)}
                     <span className="text-xs font-normal text-muted">{items.length} questions</span>
                   </span>
-                  <ArrowRight className="h-4 w-4 text-subtle transition group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden />
+                  <ArrowRight className="h-4 w-4 text-subtle transition group-hover:translate-x-0.5 group-hover:text-chai" aria-hidden />
                 </button>
                 <div
                   className="flex h-2.5 w-full overflow-hidden rounded-full bg-raised"
@@ -241,7 +237,7 @@ export const Dashboard: React.FC<Props> = ({
                 {steps && (
                   <>
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-                      <span className={`chip ${lead ? 'bg-brand-soft text-brand-ink' : 'border border-line bg-surface text-muted'}`}>
+                      <span className={`chip ${lead ? 'text-brand-ink' : 'text-muted'}`}>
                         {isHere ? 'You are here' : isDefault ? 'Default start' : 'Start here'}
                       </span>
                       <span>

@@ -28,9 +28,9 @@ export const QuestionDetail: React.FC<Props> = ({ question, record, onBack, onAt
   const [retryNonce, setRetryNonce] = React.useState(0);
   const status = getEffectiveStatus(question, record);
   const meta = [
-    { icon: CalendarClock, label: 'First asked', value: question.firstAsked || '—' },
+    { icon: CalendarClock, label: 'First asked', value: question.firstAsked || 'n/a' },
     { icon: Repeat, label: 'Repeated', value: question.repeated || 'None' },
-    { icon: Trophy, label: 'Recorded score', value: question.score || '—' },
+    { icon: Trophy, label: 'Recorded score', value: question.score || 'n/a' },
     {
       icon: Unlock,
       label: 'Your attempts',
@@ -56,7 +56,7 @@ export const QuestionDetail: React.FC<Props> = ({ question, record, onBack, onAt
               <StatusBadge status={status} />
             </span>
           </div>
-          <h1 className="text-xl font-semibold leading-relaxed tracking-tight">
+          <h1 className="font-display text-xl font-semibold leading-relaxed tracking-tight">
             <InlineMarkdown text={question.text} />
           </h1>
           {question.snippet && <Markdown source={question.snippet} className="text-sm" />}
@@ -64,7 +64,7 @@ export const QuestionDetail: React.FC<Props> = ({ question, record, onBack, onAt
 
         <dl className="grid grid-cols-2 gap-2">
           {meta.map((m) => (
-            <div key={m.label} className="flex items-start gap-2.5 rounded-xl bg-raised/70 px-3 py-2.5">
+            <div key={m.label} className="flex items-start gap-2.5 rounded-xl border border-line px-3 py-2.5">
               <m.icon className="mt-0.5 h-4 w-4 shrink-0 text-subtle" aria-hidden />
               <div className="min-w-0">
                 <dt className="eyebrow">{m.label}</dt>
@@ -75,7 +75,7 @@ export const QuestionDetail: React.FC<Props> = ({ question, record, onBack, onAt
         </dl>
 
         {question.statusNote && (
-          <div className="flex gap-2.5 rounded-xl border border-warn/30 bg-warn-soft/60 p-3.5 text-sm text-warn-ink">
+          <div className="flex gap-2.5 rounded-xl border border-line p-3.5 text-sm text-warn-ink">
             <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
             <p>
               <span className="font-semibold">Grader note: </span>

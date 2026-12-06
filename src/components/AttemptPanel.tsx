@@ -30,12 +30,14 @@ interface Props {
   timed?: boolean;
   /** Bump to open "Try again" from outside (the re-answer step after a miss). */
   retryNonce?: number;
+  /** Style the submit button as a soft card button (several panels on one screen). */
+  softSubmit?: boolean;
 }
 
 const RATINGS: { rating: Rating; label: string; hint: string; className: string; shortcut: string }[] = [
-  { rating: 'missed', label: 'Missed', hint: 'again in 1 day', shortcut: '1', className: 'border-bad/40 bg-bad-soft text-bad-ink hover:border-bad' },
-  { rating: 'shaky', label: 'Shaky', hint: 'again in 3 days', shortcut: '2', className: 'border-warn/40 bg-warn-soft text-warn-ink hover:border-warn' },
-  { rating: 'got_it', label: 'Got it', hint: 'again in 7 days', shortcut: '3', className: 'border-good/40 bg-good-soft text-good-ink hover:border-good' },
+  { rating: 'missed', label: 'Missed', hint: 'again in 1 day', shortcut: '1', className: 'border-bad/40 text-bad-ink hover:border-bad' },
+  { rating: 'shaky', label: 'Shaky', hint: 'again in 3 days', shortcut: '2', className: 'border-warn/40 text-warn-ink hover:border-warn' },
+  { rating: 'got_it', label: 'Got it', hint: 'again in 7 days', shortcut: '3', className: 'border-good/40 text-good-ink hover:border-good' },
 ];
 
 function optionText(q: Question, label: string | null): string {
@@ -44,7 +46,7 @@ function optionText(q: Question, label: string | null): string {
   return opt ? `${opt.label}. ${opt.text}` : '';
 }
 
-export const AttemptPanel: React.FC<Props> = ({ question, record, onAttempt, onRate, onRated, timed, retryNonce = 0 }) => {
+export const AttemptPanel: React.FC<Props> = ({ question, record, onAttempt, onRate, onRated, timed, retryNonce = 0, softSubmit }) => {
   const unlocked = canRevealAnswer(record);
   const isMcq = Boolean(question.options);
   const { model, loading: answerLoading } = useModelAnswer(question);
@@ -140,12 +142,12 @@ export const AttemptPanel: React.FC<Props> = ({ question, record, onAttempt, onR
             const isCorrect = !answering && correct === opt.label;
             const isWrongPick = !answering && isChosen && correct && correct !== opt.label;
             const tone = isCorrect
-              ? 'border-good bg-good-soft'
+              ? 'border-good'
               : isWrongPick
-              ? 'border-bad bg-bad-soft'
+              ? 'border-bad'
               : isChosen
-              ? 'border-brand bg-brand-soft'
-              : 'border-line bg-surface hover:border-brand/50 hover:bg-raised';
+              ? 'border-brand/70 bg-raised/50'
+              : 'border-line bg-canvas/30 hover:border-brand/40 hover:bg-raised/50';
             return (
               <button
                 key={opt.label}
@@ -158,7 +160,7 @@ export const AttemptPanel: React.FC<Props> = ({ question, record, onAttempt, onR
               >
                 <span
                   className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
-                    isCorrect ? 'bg-good text-white dark:text-canvas' : isChosen ? 'bg-brand text-white dark:text-canvas' : 'bg-raised text-muted'
+                    isCorrect ? 'border border-good text-good' : isChosen ? 'bg-brand text-canvas' : 'bg-raised text-muted'
                   }`}
                 >
                   {isCorrect ? <Check className="h-3.5 w-3.5" aria-hidden /> : opt.label}
@@ -218,7 +220,7 @@ export const AttemptPanel: React.FC<Props> = ({ question, record, onAttempt, onR
       {/* Submit row */}
       {answering && (
         <div className="flex flex-wrap items-center gap-3">
-          <button type="button" onClick={submit} disabled={!canSubmit || saving} className="btn-primary">
+          <button type="button" onClick={submit} disabled={!canSubmit || saving} className={softSubmit ? 'btn-primary' : 'btn-solid'}>
             <KeyRound className="h-4 w-4" aria-hidden />
             Submit attempt &amp; unlock answer
           </button>
@@ -241,8 +243,8 @@ export const AttemptPanel: React.FC<Props> = ({ question, record, onAttempt, onR
 
       {/* Locked or unlocked model answer */}
       {!unlocked || retrying ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-dashed border-line bg-raised/60 p-4">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface text-muted">
+        <div className="flex items-start gap-3 rounded-xl border border-dashed border-line bg-raised/60 p-4">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line text-muted">
             <Lock className="h-4 w-4" aria-hidden />
           </span>
           <div className="text-sm">
@@ -257,18 +259,18 @@ export const AttemptPanel: React.FC<Props> = ({ question, record, onAttempt, onR
       ) : (
         <div className="animate-fade-up space-y-4">
           {!retrying && shownAnswer && !isMcq && (
-            <div className="rounded-2xl border border-line bg-raised/50 p-4">
+            <div className="rounded-xl border border-line bg-raised/50 p-4">
               <div className="eyebrow mb-1.5">Your attempt</div>
               <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink/90">{shownAnswer}</p>
             </div>
           )}
 
-          <section aria-label="Model answer" className="rounded-2xl border border-good/30 bg-good-soft/40 p-4 sm:p-5">
+          <section aria-label="Model answer" className="rounded-xl border border-line bg-raised/30 p-4 sm:p-5">
             <div className="mb-3 flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-good text-white dark:text-canvas">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-line text-brand-ink">
                 <Sparkles className="h-4 w-4" aria-hidden />
               </span>
-              <h3 className="text-sm font-semibold">Model answer</h3>
+              <h3 className="font-display text-sm font-semibold">Model answer</h3>
             </div>
             {answerLoading ? (
               <p className="text-sm text-muted">Loading the model answer…</p>
@@ -325,7 +327,7 @@ export const AttemptPanel: React.FC<Props> = ({ question, record, onAttempt, onR
                       onClick={() => rate(r.rating)}
                       disabled={saving}
                       aria-pressed={active}
-                      className={`flex min-h-[60px] flex-col items-center justify-center rounded-xl border-2 px-2 text-sm font-semibold transition ${r.className} ${
+                      className={`flex min-h-[60px] flex-col items-center justify-center rounded-xl border px-2 text-sm font-semibold transition ${r.className} ${
                         active ? 'ring-2 ring-offset-2 ring-offset-surface ring-current' : ''
                       }`}
                     >

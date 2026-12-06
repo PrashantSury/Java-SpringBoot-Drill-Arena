@@ -35,6 +35,12 @@ export const SearchView: React.FC<Props> = ({ questions, records, onSelectQuesti
 
   return (
     <div className="space-y-4">
+      <div className="space-y-3 pb-2 sm:text-center">
+        <h1 className="text-2xl font-medium sm:text-3xl">Browse every question</h1>
+        <p className="mx-auto max-w-3xl text-base text-muted sm:text-lg">
+          Search the whole bank by keyword, topic or ID, then open any question to <span className="highlight">attempt it first</span>.
+        </p>
+      </div>
       <div className="card space-y-3 p-3 sm:p-4">
         <label className="relative block">
           <span className="sr-only">Search questions</span>
@@ -54,8 +60,8 @@ export const SearchView: React.FC<Props> = ({ questions, records, onSelectQuesti
               type="button"
               onClick={() => setTrack(t)}
               aria-pressed={track === t}
-              className={`chip min-h-[32px] border px-3 text-xs transition ${
-                track === t ? 'border-brand bg-brand text-white dark:text-canvas' : 'border-line bg-surface text-muted hover:text-ink'
+              className={`chip min-h-[32px] px-3 text-xs transition-colors ${
+                track === t ? 'seg-on border-transparent' : 'text-muted hover:text-chai'
               }`}
             >
               {t ? `${TRACK_EMOJI[t] ?? ''} ${trackDisplayName(t)}` : 'All tracks'}

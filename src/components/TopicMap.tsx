@@ -45,7 +45,7 @@ export const TopicMap: React.FC<Props> = ({ questions, records, onDrillConcept, 
       <SectionHeader
         eyebrow="Concepts"
         title="Ideas behind the questions"
-        description="Each idea opens a short card: why it matters, the idea, one picture, the gotcha, and 2–3 locked checks. Reading never unlocks an answer."
+        description={<>Each idea opens a short card: <span className="highlight">why it matters</span>, the idea, one picture, the gotcha, and 2–3 locked checks. Reading never unlocks an answer.</>}
       />
 
       <section className="space-y-3">
@@ -58,8 +58,8 @@ export const TopicMap: React.FC<Props> = ({ questions, records, onDrillConcept, 
               <div key={concept} className="card flex flex-col gap-3 p-4">
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-3">
-                    <h4 className="font-semibold leading-snug">{concept}</h4>
-                    <span className="chip shrink-0 bg-brand-soft font-semibold text-brand-ink" title="Questions on this idea">
+                    <h4 className="font-display font-semibold leading-snug">{concept}</h4>
+                    <span className="chip shrink-0 font-semibold text-brand-ink" title="Questions on this idea">
                       {items.length}
                     </span>
                   </div>
@@ -111,7 +111,7 @@ export const TopicMap: React.FC<Props> = ({ questions, records, onDrillConcept, 
           <h3 className="eyebrow">Pattern and chapter cards</h3>
           <span className="text-xs text-subtle">{CARD_INDEX.length} cards in all</span>
         </div>
-        <div className="grid grid-cols-4 gap-1 rounded-xl border border-line bg-surface p-1" role="tablist" aria-label="Track">
+        <div className="grid grid-cols-4 overflow-hidden rounded-md border border-line bg-canvas/50" role="tablist" aria-label="Track">
           {TRACKS.map((t) => (
             <button
               key={t}
@@ -119,8 +119,8 @@ export const TopicMap: React.FC<Props> = ({ questions, records, onDrillConcept, 
               role="tab"
               aria-selected={t === track}
               onClick={() => setTrack(t)}
-              className={`min-h-[40px] truncate rounded-lg px-1 text-xs font-semibold sm:text-sm ${
-                t === track ? 'bg-brand-soft text-brand-ink' : 'text-muted hover:text-ink'
+              className={`min-h-[40px] truncate px-1 text-xs font-semibold transition-colors sm:text-sm ${
+                t === track ? 'seg-on' : 'text-muted hover:text-chai'
               }`}
             >
               {TRACK_EMOJI[t]} {trackDisplayName(t)}

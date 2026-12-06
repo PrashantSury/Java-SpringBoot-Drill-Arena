@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, ChevronUp, Gamepad2, ListOrdered, Lock, Pin, Play, Unlock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, ChevronRight, ChevronUp, Gamepad2, ListOrdered, Lock, Pin, Play, Unlock } from 'lucide-react';
 import type { ConceptCard } from '../content/types';
 import { Question } from '../types';
 import { QuestionProgress, Rating } from '../storage/ProgressStorage';
@@ -42,7 +42,7 @@ interface Props {
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="space-y-3">
-    <h2 className="text-[17px] font-semibold tracking-tight">{title}</h2>
+    <h2 className="font-display text-xl font-medium">{title}</h2>
     {children}
   </section>
 );
@@ -77,7 +77,7 @@ function Legend({ card }: { card: ConceptCard }) {
 
 function FrameSwitch({ card, active, setActive }: { card: ConceptCard; active: number; setActive: (i: number) => void }) {
   return (
-    <div className="flex gap-1 rounded-xl border border-line bg-canvas/50 p-1" role="tablist" aria-label="Picture frames">
+    <div className="flex overflow-hidden rounded-md border border-line bg-canvas/50" role="tablist" aria-label="Picture frames">
       {card.frames.map((f, i) => (
         <button
           key={i}
@@ -85,8 +85,8 @@ function FrameSwitch({ card, active, setActive }: { card: ConceptCard; active: n
           role="tab"
           aria-selected={i === active}
           onClick={() => setActive(i)}
-          className={`min-h-[36px] min-w-0 flex-1 truncate rounded-lg px-2 text-xs font-semibold transition ${
-            i === active ? 'bg-brand-soft text-brand-ink' : 'text-muted hover:text-ink'
+          className={`min-h-[36px] min-w-0 flex-1 truncate px-2 text-xs font-semibold transition-colors ${
+            i === active ? 'seg-on' : 'text-muted hover:text-chai'
           }`}
         >
           {i + 1} · {f.title}
@@ -254,7 +254,7 @@ export const ConceptCardView: React.FC<Props> = ({
 
       <div className="lg:grid lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:gap-6">
         {/* Picture: pinned under the header on phones, a sticky column on desktop. */}
-        <div className="sticky top-[68px] z-20 -mx-4 border-y border-line bg-surface px-4 py-2.5 shadow-card sm:-mx-6 sm:px-6 lg:hidden">
+        <div className="sticky top-[68px] z-20 -mx-4 border-y border-line bg-surface px-4 py-2.5 sm:-mx-6 sm:px-6 lg:hidden">
           <div className="flex items-center justify-between gap-2">
             <span className="flex min-w-0 items-center gap-1.5 truncate text-xs font-semibold text-muted">
               <Pin className="h-3.5 w-3.5 shrink-0 text-subtle" aria-hidden />
@@ -288,7 +288,7 @@ export const ConceptCardView: React.FC<Props> = ({
         </div>
 
         <div className="hidden lg:block">
-          <div ref={pinRef} className="sticky top-20 max-h-[calc(100vh-6rem)] space-y-3 overflow-y-auto rounded-2xl border border-line bg-surface p-4 shadow-card">
+          <div ref={pinRef} className="sticky top-20 max-h-[calc(100vh-6rem)] space-y-3 overflow-y-auto rounded-xl border border-line bg-surface p-4">
             <div className="flex items-center justify-between">
               <p className="eyebrow">Picture · pinned while you read</p>
               <Pin className="h-4 w-4 text-subtle" aria-hidden />
@@ -304,11 +304,11 @@ export const ConceptCardView: React.FC<Props> = ({
                 onClick={() => walk(i)}
                 aria-pressed={i === active}
                 className={`block w-full rounded-xl border p-3 text-left transition ${
-                  i === active ? 'border-brand/60 bg-brand-soft/25' : 'border-line bg-canvas/50 hover:border-brand/40'
+                  i === active ? 'border-brand/50 bg-raised/40' : 'border-line bg-canvas/30 hover:border-brand/40'
                 }`}
               >
                 <div className="mb-2 flex items-center gap-2">
-                  <span className={`grid h-6 w-6 place-items-center rounded-full text-xs font-bold ${i === active ? 'bg-brand text-white dark:text-canvas' : 'bg-raised text-muted'}`}>
+                  <span className={`grid h-6 w-6 place-items-center rounded-full text-xs font-bold ${i === active ? 'bg-brand text-canvas' : 'bg-raised text-muted'}`}>
                     {i + 1}
                   </span>
                   <span className="text-sm font-semibold">{f.title}</span>
@@ -326,9 +326,9 @@ export const ConceptCardView: React.FC<Props> = ({
               <p className="eyebrow">
                 Concept card · {trackDisplayName(card.track)} · {entry.leaf ? shortLeaf(entry.leaf) : card.group}
               </p>
-              <h1 className="mt-1 text-2xl font-semibold tracking-tight">{card.title}</h1>
-              <p className="mt-1 text-sm text-muted">
-                About 2 minutes{steps ? (
+              <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-3xl">{card.title}</h1>
+              <p className="mt-1 text-base text-muted">
+                <span className="highlight">About 2 minutes</span>{steps ? (
                   <>
                     , for your current topic <span className="font-semibold text-ink">{topic}</span>
                   </>
@@ -370,12 +370,12 @@ export const ConceptCardView: React.FC<Props> = ({
                     type="button"
                     onClick={() => walk(i)}
                     className={`flex w-full gap-2.5 rounded-xl px-2 py-2 text-left text-[15px] leading-relaxed transition ${
-                      i === active ? 'bg-brand-soft/40' : 'hover:bg-raised/60'
+                      i === active ? 'bg-raised/60' : 'hover:bg-raised/40'
                     }`}
                   >
                     <span
                       className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${
-                        i === active ? 'bg-brand text-white dark:text-canvas' : walked.includes(i) ? 'bg-good-soft text-good-ink' : 'bg-raised text-muted'
+                        i === active ? 'bg-brand text-canvas' : walked.includes(i) ? 'border border-good/40 text-good-ink' : 'bg-raised text-muted'
                       }`}
                     >
                       {walked.includes(i) && i !== active ? <Check className="h-3.5 w-3.5" aria-label="walked" /> : i + 1}
@@ -392,7 +392,7 @@ export const ConceptCardView: React.FC<Props> = ({
             </div>
           </Section>
           <Section title="The gotcha">
-            <ul className="space-y-2 rounded-2xl border border-warn/40 bg-warn-soft/50 p-4">
+            <ul className="space-y-2 rounded-xl border border-line p-4">
               {card.gotchas.map((g, i) => (
                 <li key={i} className="flex gap-2.5 text-[15px] leading-relaxed">
                   <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-warn" aria-hidden />
@@ -411,14 +411,14 @@ export const ConceptCardView: React.FC<Props> = ({
           <div ref={practiceRef} className="scroll-mt-24 space-y-3">
             <p className="eyebrow">Step 2 · Practice</p>
             {steps?.practiceKind === 'arcade' && steps.arcade && onPractice ? (
-              <div className="card space-y-3 border-brand/40 p-4 sm:p-5">
-                <h2 className="text-[17px] font-semibold tracking-tight">Practice it: {steps.arcade.title} in Arcade</h2>
+              <div className="card space-y-3 p-4 sm:p-5">
+                <h2 className="font-display text-[17px] font-semibold tracking-tight">Practice it: {steps.arcade.title} in Arcade</h2>
                 <p className="text-sm text-muted">
                   {steps.arcade.level} · short traces. Predict each move before the picture changes. Arcade never unlocks a bank answer or counts as a drill attempt.
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
-                  <button type="button" className="btn-primary" onClick={() => onPractice()}>
-                    <Gamepad2 className="h-4 w-4" /> Practice in Arcade <ArrowRight className="h-4 w-4" />
+                  <button type="button" className="btn-solid" onClick={() => onPractice()}>
+                    <Gamepad2 className="h-4 w-4" aria-hidden /> Practice in Arcade <ArrowUpRight className="-ml-1 h-4 w-4" aria-hidden />
                   </button>
                   <button type="button" className="btn-ghost text-sm text-brand-ink" onClick={() => onPractice('lifo')}>
                     Optional: LIFO warm-up
@@ -427,14 +427,14 @@ export const ConceptCardView: React.FC<Props> = ({
               </div>
             ) : (
               <div className="card space-y-3 p-4 sm:p-5">
-                <h2 className="text-[17px] font-semibold tracking-tight">Practice it: walk the picture</h2>
+                <h2 className="font-display text-[17px] font-semibold tracking-tight">Practice it: walk the picture</h2>
                 <p className="text-sm text-muted">
                   {walked.length} of {total} frame{total === 1 ? '' : 's'} walked. Step through every frame and say what changes before you look.
                   {trackDisplayName(card.track) === 'DSA' ? ' This pattern has no Arcade level yet.' : ` ${trackDisplayName(card.track)} has no Arcade.`}
                 </p>
                 <button
                   type="button"
-                  className={walked.length >= total ? 'btn-outline' : 'btn-primary'}
+                  className={walked.length >= total ? 'btn-outline-asym' : 'btn-solid'}
                   onClick={() => {
                     const next = card.frames.findIndex((_, i) => !walked.includes(i));
                     walk(next === -1 ? 0 : next);
@@ -462,11 +462,11 @@ export const ConceptCardView: React.FC<Props> = ({
                         Check {i + 1} of {checks.length}
                       </span>
                       {done ? (
-                        <span className="chip bg-good-soft text-good-ink">
+                        <span className="chip border-good/40 text-good-ink">
                           <Unlock className="h-3 w-3" aria-hidden /> attempted
                         </span>
                       ) : (
-                        <span className="chip bg-raised text-muted">
+                        <span className="chip text-muted">
                           <Lock className="h-3 w-3" aria-hidden /> answer locked
                         </span>
                       )}
@@ -474,7 +474,7 @@ export const ConceptCardView: React.FC<Props> = ({
                     <p className="text-[15px] font-medium leading-relaxed">
                       <InlineMarkdown text={q.text} />
                     </p>
-                    <AttemptPanel question={q} record={records[q.key]} onAttempt={onAttempt} onRate={onRate} />
+                    <AttemptPanel question={q} record={records[q.key]} onAttempt={onAttempt} onRate={onRate} softSubmit />
                   </div>
                 );
               })}
